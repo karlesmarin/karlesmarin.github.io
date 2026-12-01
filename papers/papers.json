@@ -419,6 +419,31 @@
    "serie": ""
   },
   {
+   "rec": "24699411",
+   "concepto": "24699410",
+   "slug": "dyck-divisors-profile",
+   "titulo": "How Many Dyck Words Do the Divisors of an Integer Make? III. A Three-Step Law and the Exact Ambiguity Profile for a=2",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-01",
+   "pdf": "Marin_Dyck_words_of_divisors_III.pdf",
+   "md5": "32aeda6e04311f14d1775b57ecb6e3ee",
+   "pdf_url": "https://karlesmarin.github.io/papers/dyck-divisors-profile/Marin_Dyck_words_of_divisors_III.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/combinatorics",
+    "mathematics/analysis",
+    "proof/lean",
+    "lab/browser-labs"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "24572754",
    "concepto": "24572753",
    "slug": "dyck-divisors-rigidity",
