@@ -419,6 +419,30 @@
    "serie": ""
   },
   {
+   "rec": "24754343",
+   "concepto": "24754342",
+   "slug": "dyck-divisors-general-a",
+   "titulo": "How Many Dyck Words Do the Divisors of an Integer Make? IV. Central Rigidity and the Exact Primary Ambiguity Profile for General a",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-02",
+   "pdf": "Marin_Dyck_words_of_divisors_IV.pdf",
+   "md5": "7f29a5b7dc6e2c4a82c6d0a3c4d3bafd",
+   "pdf_url": "https://karlesmarin.github.io/papers/dyck-divisors-general-a/Marin_Dyck_words_of_divisors_IV.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/combinatorics",
+    "proof/lean",
+    "lab/browser-labs"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "24699411",
    "concepto": "24699410",
    "slug": "dyck-divisors-profile",
