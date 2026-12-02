@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character varieties in the complex q-plane — a lab</title>
+<link rel="icon" href="data:,">
+<script src="i18n.js?v=32"></script>
+<link rel="stylesheet" href="estilo.css?v=32">
+</head>
+<body>
+<header class="barra"><div class="dentro">
+  <div class="logo" aria-hidden="true"></div><span class="nom"><span lang="en">HRV lab · the complex q-plane</span><span lang="es">HRV lab · el plano q complejo</span></span>
+  <button class="btn-demo cab-btn">▶ Demos</button><button class="btn-tour cab-btn"><span lang="en">Guided tour</span><span lang="es">Recorrido guiado</span></button><button class="btn-guia cab-btn">❓ <span lang="en">How to use</span><span lang="es">Cómo se usa</span></button>
+  <span class="idioma"><button data-idioma="en">EN</button><button data-idioma="es">ES</button></span>
+  <span class="ref">Hausel–Rodriguez-Villegas, Invent. Math. 174 (2008) · <a href="https://arxiv.org/abs/math/0612668">arXiv:math/0612668</a></span>
+</div></header>
+<main>
+  <section class="heroe">
+    <div class="tarjeta why">
+      <h1><span lang="en">Four character types share out the complex <i>q</i>-plane. The zeros live on their borders.</span><span lang="es">Cuatro tipos de carácter se reparten el plano complejo <i>q</i>. Los ceros viven en sus fronteras.</span></h1>
+      <p class="sub"><span lang="en">By Katz's theorem, the number of points of the PGL<sub>n</sub> character variety M̃<sub>n</sub> of a genus-<i>g</i> surface over 𝔽<sub>q</sub> is a polynomial Ẽ<sub>n</sub>(q). What happens when <i>q</i> is not the size of a field but any complex number?</span><span lang="es">Por el teorema de Katz, el número de puntos de la variedad de caracteres PGL<sub>n</sub> M̃<sub>n</sub> de una superficie de género <i>g</i> sobre 𝔽<sub>q</sub> es un polinomio Ẽ<sub>n</sub>(q). ¿Qué pasa cuando <i>q</i> no es el tamaño de un cuerpo sino un número complejo cualquiera?</span></p>
+      <ul>
+        <li><span lang="en">For <i>n</i> = 2, HRV (1.1.3) is a sum of four terms, one per type of irreducible character of GL<sub>2</sub>(𝔽<sub>q</sub>), each raised to the power <i>r</i> = 2g − 2.</span><span lang="es">Para <i>n</i> = 2, HRV (1.1.3) es una suma de cuatro términos, uno por cada tipo de carácter irreducible de GL<sub>2</sub>(𝔽<sub>q</sub>), cada uno elevado a la potencia <i>r</i> = 2g − 2.</span></li>
+        <li><span lang="en">Where one term is largest, it wins and there is no cancellation. So for large <i>g</i> the zeros can only accumulate where two types tie.</span><span lang="es">Donde un término es el mayor, gana y no hay cancelación. Así, para <i>g</i> grande los ceros solo pueden acumularse donde dos tipos empatan.</span></li>
+        <li><span lang="en">Five coordinated views show this one object from different angles, each 3D picture next to its 2D counterpart.</span><span lang="es">Cinco vistas coordinadas muestran este único objeto desde ángulos distintos, cada imagen 3D junto a su equivalente 2D.</span></li>
+      </ul>
+      <div class="leyenda-estado"><span><span class="b th"><span lang="en">THEOREM</span><span lang="es">TEOREMA</span></span> <span lang="en">in HRV or proved in the notes</span><span lang="es">en HRV o probado en las notas</span></span><span><span class="b ce"><span lang="en">CERTIFIED</span><span lang="es">CERTIFICADO</span></span> <span lang="en">exact computation</span><span lang="es">cálculo exacto</span></span>
+        <span><span class="b ob"><span lang="en">OBSERVED</span><span lang="es">OBSERVADO</span></span> <span lang="en">pattern, no proof</span><span lang="es">patrón, sin prueba</span></span><span><span class="b pr"><span lang="en">PREDICTED</span><span lang="es">PREDICHO</span></span> <span lang="en">dominance argument</span><span lang="es">argumento de dominancia</span></span></div>
+    </div>
+    <div class="tarjeta">
+      <div class="cifras">
+        <div class="cifra"><b>±φ, ±1/φ, ±i</b><span><span lang="en">the six zeros at g = 2: Ẽ₂ = (q²+1)(q²−q−1)(q²+q−1) <span class="b th">THEOREM</span></span><span lang="es">los seis ceros en g = 2: Ẽ₂ = (q²+1)(q²−q−1)(q²+q−1) <span class="b th">TEOREMA</span></span></span></div>
+        <div class="cifra"><b>Ẽ₂(i) = 0 ⇔ g even</b><span><span lang="en">factor q² + 1 <span class="b th">THEOREM</span></span><span lang="es">factor q² + 1 <span class="b th">TEOREMA</span></span></span></div>
+        <div class="cifra"><b>4 real zeros</b><span><span lang="en">for every g, tending to ±2, ±½ <span class="b th">THEOREM</span></span><span lang="es">para todo g, tendiendo a ±2, ±½ <span class="b th">TEOREMA</span></span></span></div>
+        <div class="cifra"><b>r · gap ≤ log 5</b><span><span lang="en">at every zero, every g: the zeros are squeezed onto the borders <span class="b th">THEOREM</span> (largest seen: 1.2)</span><span lang="es">en cada cero, para todo g: los ceros quedan apretados contra las fronteras <span class="b th">TEOREMA</span> (mayor valor visto: 1.2)</span></span></div>
+        <div class="cifra"><b>ζ₃, ζ₆</b><span><span lang="en">the junctions of the borders are the primitive 3rd and 6th roots of unity <span class="b pr">PREDICTED</span></span><span lang="es">las uniones de las fronteras son las raíces primitivas de la unidad de orden 3 y 6 <span class="b pr">PREDICHO</span></span></span></div>
+        <div class="cifra"><b>((n+1)·4<sup>(n−1)(g−1)</sup> − 1)/n</b><span><span lang="en">= Ẽ<sub>n</sub>(−1) for odd n = 1, 3, 5 <span class="b ob">OBSERVED</span></span><span lang="es">= Ẽ<sub>n</sub>(−1) para n impar = 1, 3, 5 <span class="b ob">OBSERVADO</span></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarjeta" style="margin-bottom:14px">
+    <div id="ejemplos" style="margin-top:0"></div>
+    <div class="acc">
+      <button id="btn-calc" class="primario"><span lang="en">Compute</span><span lang="es">Calcular</span></button><button id="btn-link"><span lang="en">🔗 copy a link with these values</span><span lang="es">🔗 copiar enlace con estos valores</span></button><button id="btn-csv"><span lang="en">⬇ zeros as CSV</span><span lang="es">⬇ ceros en CSV</span></button>
+      <span id="estado"></span>
+    </div>
+    <div id="resumen"></div>
+  </section>
+
+  <section class="tarjeta mando">
+    <div class="ctl">
+      <label><span lang="en">rank n</span><span lang="es">rango n</span> <select id="in-n"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label><span lang="en">genus g</span><span lang="es">género g</span> <input id="in-g" type="range" min="2" max="30" step="1"><b id="v-g"></b><span style="color:var(--tenue)">≤ <span id="v-gmax"></span></span></label>
+      <label><span lang="en">window</span><span lang="es">ventana</span> <input id="in-w" type="range" min="0.8" max="3.6" step="0.1"><b id="v-w"></b></label>
+      <label><span lang="en">roots of unity, order m</span><span lang="es">raíces de la unidad, orden m</span> <input id="in-m" type="range" min="2" max="24" step="1"><b id="v-m"></b></label>
+      <label><span lang="en">colour</span><span lang="es">color</span> <select id="in-color"><option value="tipos" data-es="tipo de carácter (n = 2, 3)">character type (n = 2, 3)</option><option value="arg" data-es="argumento de Ẽ">argument of Ẽ</option></select></label>
+      <label><input id="in-atr" type="checkbox"> <span lang="en">predicted borders</span><span lang="es">fronteras predichas</span></label>
+      <label><input id="in-tienda" type="checkbox"> <span lang="en">limit surface g → ∞</span><span lang="es">superficie límite g → ∞</span></label>
+      <label><input id="in-pp" type="checkbox"> <span lang="en">field sizes 𝔽<sub>q</sub></span><span lang="es">tamaños de cuerpo 𝔽<sub>q</sub></span></label>
+    </div>
+  <nav class="tabs" style="margin-top:10px">
+    <button class="tab" data-v="paisaje"><span class="num">1</span><span lang="en">Landscape</span><span lang="es">Paisaje</span></button>
+    <button class="tab" data-v="torre"><span class="num">2</span><span lang="en">Genus tower</span><span lang="es">Torre de géneros</span></button>
+    <button class="tab" data-v="esfera"><span class="num">3</span><span lang="en">Riemann sphere</span><span lang="es">Esfera de Riemann</span></button>
+    <button class="tab" data-v="trenzas"><span class="num">4</span><span lang="en">Hodge braids</span><span lang="es">Trenzas de Hodge</span></button>
+    <button class="tab" data-v="arit"><span class="num">5</span><span lang="en">Roots of unity</span><span lang="es">Raíces de la unidad</span></button>
+  </nav>
+  </section>
+
+  <section class="tarjeta lectura"><div class="lectura-cab">🧭 <span lang="en">The whole picture</span><span lang="es">Visión de conjunto</span> <span><span lang="en">what the five views say together, rewritten from the numbers each time you change a parameter · click a view to go there</span><span lang="es">lo que dicen juntas las cinco vistas, reescrito a partir de los números cada vez que cambias un parámetro · pulsa una vista para ir a ella</span></span></div><div id="linea-pruebas" class="linea-pruebas"></div><div id="ex-resumen"></div></section>
+
+  <section class="panel tarjeta" id="p-paisaje">
+    <div class="cab"><h2><span lang="en">The landscape of |Ẽ(q)|</span><span lang="es">El paisaje de |Ẽ(q)|</span></h2><span class="lema"><span lang="en">the character type with the largest term owns each region; the zeros are wells on the borders</span><span lang="es">el tipo de carácter con el mayor término domina cada región; los ceros son pozos en las fronteras</span></span></div>
+    <div class="ley"><span style="--c:var(--t-1d)"><span lang="en">1-dim. characters · base q(q²−1)</span><span lang="es">caracteres de dimensión 1 · base q(q²−1)</span></span><span style="--c:var(--t-st)"><span lang="en">Steinberg · q²−1</span><span lang="es">Steinberg · q²−1</span></span>
+      <span style="--c:var(--t-ps)"><span lang="en">principal series · q(q−1)</span><span lang="es">serie principal · q(q−1)</span></span><span style="--c:var(--t-cu)"><span lang="en">cuspidal · q(q+1)</span><span lang="es">cuspidal · q(q+1)</span></span></div>
+    <div class="dos">
+      <div><div class="lienzo"><canvas class="c3" id="c3-paisaje"></canvas><span class="chip">3D</span><span class="ayuda"><span lang="en">drag · wheel · double-click</span><span lang="es">arrastra · rueda · doble clic</span></span></div>
+        <div class="cap">
+          <ul>
+            <li><span lang="en"><b>Height:</b> log|Ẽ<sub>n</sub>(q)|/degree. Every zero is a well going down to the floor (red beads).</span><span lang="es"><b>Altura:</b> log|Ẽ<sub>n</sub>(q)|/grado. Cada cero es un pozo que baja hasta el suelo (cuentas rojas).</span></li>
+            <li><span lang="en"><b>Colour</b> (n = 2): which character type gives the largest term.</span><span lang="es"><b>Color</b> (n = 2): qué tipo de carácter da el término mayor.</span></li>
+            <li><span lang="en"><b>Markers:</b> the black ring is |q| = 1. Gold pins mark the field sizes 𝔽<sub>2</sub>, 𝔽<sub>3</sub>, …, the only points where Ẽ counts points. Yellow beads are roots of unity where Ẽ vanishes.</span><span lang="es"><b>Marcas:</b> el anillo negro es |q| = 1. Las chinchetas doradas marcan los tamaños de cuerpo 𝔽<sub>2</sub>, 𝔽<sub>3</sub>, …, los únicos puntos donde Ẽ cuenta puntos. Las cuentas amarillas son raíces de la unidad donde Ẽ se anula.</span></li>
+            <li><span lang="en">Switch on <i>limit surface</i>: as <i>g</i> grows, the relief approaches a tent whose creases are the white borders <span class="b pr">PREDICTED</span>.</span><span lang="es">Activa <i>superficie límite</i>: al crecer <i>g</i>, el relieve se acerca a una «tienda» cuyas aristas son las fronteras blancas <span class="b pr">PREDICHO</span>.</span></li>
+          </ul></div></div>
+      <div><div class="lienzo"><canvas class="c2" id="c2-paisaje"></canvas><span class="chip"><span lang="en">2D · from above</span><span lang="es">2D · desde arriba</span></span></div><div class="lect" id="lect-paisaje"><span lang="en">move the pointer over the picture</span><span lang="es">mueve el puntero sobre la imagen</span></div>
+        <div class="cap"><span lang="en">The same plane seen from above. White dots are the zeros, white curves the borders, and light bands are level lines of |Ẽ|. With colour = argument, this is the classical domain colouring: the colour wheel turns once around each simple zero.</span><span lang="es">El mismo plano visto desde arriba. Los puntos blancos son los ceros, las curvas blancas las fronteras y las bandas claras son curvas de nivel de |Ẽ|. Con color = argumento, es el coloreado por dominio clásico: la rueda de color da una vuelta alrededor de cada cero simple.</span></div></div>
+    </div>
+  <div class="explica"><div class="explica-cab">💡 <span lang="en">What you see, and why</span><span lang="es">Qué ves y por qué</span> <span><span lang="en">updates with the parameters</span><span lang="es">se actualiza con los parámetros</span></span></div><div id="ex-paisaje"></div></div>
+  </section>
+
+  <section class="panel tarjeta" id="p-torre">
+    <div class="cab"><h2><span lang="en">The genus tower</span><span lang="es">La torre de géneros</span></h2><span class="lema"><span lang="en">one layer of zeros per genus; the borders sit at the top as g → ∞</span><span lang="es">una capa de ceros por género; las fronteras quedan arriba cuando g → ∞</span></span>
+      <div class="ctl" style="margin-left:auto"><label><span lang="en">stack genera 2 …</span><span lang="es">apilar géneros 2 …</span> <input id="in-G" type="range" min="3" max="30" step="1"><b id="v-G"></b></label></div></div>
+    <div class="dos">
+      <div><div class="lienzo"><canvas class="c3" id="c3-torre"></canvas><span class="chip">3D</span><span class="ayuda"><span lang="en">drag · wheel · double-click</span><span lang="es">arrastra · rueda · doble clic</span></span></div>
+        <div class="cap"><span lang="en">The zeros of Ẽ<sub>n</sub> for each genus are stacked as layers, blue (g = 2) to red (largest g). The black curves at the top are the borders where two character types tie <span class="b pr">PREDICTED</span>. As <i>g</i> grows, the zeros flow onto them.</span><span lang="es">Los ceros de Ẽ<sub>n</sub> para cada género se apilan en capas, de azul (g = 2) a rojo (g mayor). Las curvas negras de arriba son las fronteras donde dos tipos de carácter empatan <span class="b pr">PREDICHO</span>. Al crecer <i>g</i>, los ceros fluyen hacia ellas.</span></div></div>
+      <div><div class="lienzo"><canvas class="c2" id="c2-torre"></canvas><span class="chip"><span lang="en">2D · convergence</span><span lang="es">2D · convergencia</span></span></div>
+        <div class="cap">
+          <ul>
+            <li><span lang="en"><b>Red curve:</b> for each zero, the gap between the two largest log|terms|, times r = 2g − 2. It can never exceed log 5 (green dashed line) <span class="b th">THEOREM</span>, so every zero is within gap O(1/g) of a border. The largest value seen for g ≤ 30 is 1.2.</span><span lang="es"><b>Curva roja:</b> para cada cero, el hueco entre los dos mayores log|términos|, multiplicado por r = 2g − 2. Nunca puede superar log 5 (línea verde discontinua) <span class="b th">TEOREMA</span>, así que cada cero está a un hueco O(1/g) de una frontera. El mayor valor visto para g ≤ 30 es 1.2.</span></li>
+            <li><span lang="en"><b>Blue bars:</b> the share of zeros on |q| = 1. <span class="b ce">CERTIFIED</span> by Sturm sequences in the Python reference for g ≤ 30.</span><span lang="es"><b>Barras azules:</b> la proporción de ceros en |q| = 1. <span class="b ce">CERTIFICADO</span> por sucesiones de Sturm en la referencia en Python para g ≤ 30.</span></li>
+          </ul></div></div>
+    </div>
+  <div class="sub2" style="margin-top:16px"><span lang="en">Zoom near ζ₃: the g ≡ 1 (mod 3) anomaly <span class="b ob">OBSERVED</span></span><span lang="es">Zoom cerca de ζ₃: la anomalía g ≡ 1 (mod 3) <span class="b ob">OBSERVADO</span></span></div>
+  <div class="lienzo"><span class="chip">2D · zoom</span><canvas class="c2" id="c2-zeta3"></canvas></div>
+  <div class="cap"><span lang="en">Left: a window of radius 0.24 around ζ₃ = e<sup>2πi/3</sup>. Black: |q| = 1; green: the predicted arc; violet dashed: the borders |q + 1| = 1 and Re q = −½, which meet there. Dots: zeros for g = 2…G, coloured by g. Ringed in red: zeros on |q| = 1 <i>past</i> the arc, which appear only when g ≡ 1 (mod 3). Right: g × their angular distance past 2π/3; a flat row means they approach ζ₃ like 1/g.</span><span lang="es">Izquierda: una ventana de radio 0.24 alrededor de ζ₃ = e<sup>2πi/3</sup>. Negro: |q| = 1; verde: el arco predicho; violeta discontinuo: las fronteras |q + 1| = 1 y Re q = −½, que se cruzan ahí. Puntos: ceros para g = 2…G, coloreados por g. Con anillo rojo: ceros en |q| = 1 <i>más allá</i> del arco, que aparecen solo cuando g ≡ 1 (mod 3). Derecha: g × su distancia angular más allá de 2π/3; una fila plana significa que se acercan a ζ₃ como 1/g.</span></div>
+  <div class="explica"><div class="explica-cab">💡 <span lang="en">What you see, and why</span><span lang="es">Qué ves y por qué</span> <span><span lang="en">updates with the parameters</span><span lang="es">se actualiza con los parámetros</span></span></div><div id="ex-torre"></div></div>
+  </section>
+
+  <section class="panel tarjeta" id="p-esfera">
+    <div class="cab"><h2><span lang="en">The Riemann sphere</span><span lang="es">La esfera de Riemann</span></h2><span class="lema"><span lang="en">the whole plane at once; the curious Poincaré duality becomes a rigid half-turn</span><span lang="es">todo el plano a la vez; la dualidad de Poincaré curiosa se convierte en un giro rígido de media vuelta</span></span></div>
+    <div class="dos">
+      <div><div class="lienzo"><canvas class="c3" id="c3-esfera"></canvas><span class="chip">3D</span><span class="ayuda"><span lang="en">drag · wheel · double-click</span><span lang="es">arrastra · rueda · doble clic</span></span></div>
+        <div class="cap">
+          <ul>
+            <li><span lang="en"><b>The sphere:</b> 0 at the south pole, ∞ at the north pole, |q| = 1 on the equator.</span><span lang="es"><b>La esfera:</b> 0 en el polo sur, ∞ en el polo norte, |q| = 1 en el ecuador.</span></li>
+            <li><span lang="en"><b>The duality</b> Ẽ(1/q) = q<sup>−deg</sup>Ẽ(q) <span class="b th">THEOREM</span> HRV (3.5.12) is a half-turn about the gold axis through ±1.</span><span lang="es"><b>La dualidad</b> Ẽ(1/q) = q<sup>−deg</sup>Ẽ(q) <span class="b th">TEOREMA</span> HRV (3.5.12) es un giro de media vuelta alrededor del eje dorado que pasa por ±1.</span></li>
+            <li><span lang="en"><b>The borders:</b> lines and circles both become circles, so the borders close into round curves. The field sizes climb the meridian towards ∞.</span><span lang="es"><b>Las fronteras:</b> las rectas y los círculos se vuelven círculos, así que las fronteras se cierran en curvas redondas. Los tamaños de cuerpo suben por el meridiano hacia ∞.</span></li>
+          </ul></div></div>
+      <div><div class="lienzo"><canvas class="c2" id="c2-esfera"></canvas><span class="chip">2D · x = q + 1/q</span></div><div class="lect" id="lect-esfera"></div>
+        <div class="cap"><span lang="en">The view with the symmetry quotiented out. Since Ẽ(q) = q<sup>m</sup>R(q + 1/q), the condition «on the unit circle» becomes «real and in [−2, 2]» in the variable <i>x</i>. A question about a circle becomes a question about real roots, which a Sturm sequence settles exactly.</span><span lang="es">La vista con la simetría cocientada. Como Ẽ(q) = q<sup>m</sup>R(q + 1/q), la condición «estar en el círculo unidad» se convierte en «ser real y estar en [−2, 2]» en la variable <i>x</i>. Una pregunta sobre un círculo pasa a ser una pregunta sobre raíces reales, que una sucesión de Sturm resuelve exactamente.</span></div></div>
+    </div>
+  <div class="explica"><div class="explica-cab">💡 <span lang="en">What you see, and why</span><span lang="es">Qué ves y por qué</span> <span><span lang="en">updates with the parameters</span><span lang="es">se actualiza con los parámetros</span></span></div><div id="ex-esfera"></div></div>
+  </section>
+
+  <section class="panel tarjeta" id="p-trenzas">
+    <div class="cab"><h2><span lang="en">Hodge braids</span><span lang="es">Trenzas de Hodge</span></h2><span class="lema"><span lang="en">the zeros of H̃(M̃₂; q, t) as t leaves −1: the impurity of the weights made visible</span><span lang="es">los ceros de H̃(M̃₂; q, t) cuando t se aleja de −1: la impureza de los pesos hecha visible</span></span></div>
+    <div class="ctl" style="margin-bottom:10px">
+      <label><span lang="en">genus</span><span lang="es">género</span> <input id="in-bg" type="range" min="2" max="8" step="1"><b id="v-bg"></b></label>
+      <label><span lang="en">path of t</span><span lang="es">camino de t</span> <select id="in-camino"><option value="real" data-es="real: −1 → t_end">real: −1 → t_end</option><option value="circulo" data-es="círculo: t = −e^{iφ}">circle: t = −e^{iφ}</option></select></label>
+      <label id="fila-tend">t_end <input id="in-tend" type="range" min="-3" max="-0.1" step="0.05"><b id="v-tend"></b></label>
+      <label id="fila-phi"><span lang="en">φ up to</span><span lang="es">φ hasta</span> <input id="in-phi" type="range" min="0.05" max="1" step="0.05"><b id="v-phi"></b></label>
+      <label><span lang="en">position</span><span lang="es">posición</span> <input id="in-s" type="range" min="0" max="1" step="0.01"></label>
+      <button id="btn-anim"><span lang="en">▶ animate</span><span lang="es">▶ animar</span></button>
+    </div>
+    <div class="dos">
+      <div><div class="lienzo"><canvas class="c3" id="c3-trenzas"></canvas><span class="chip">3D</span><span class="ayuda"><span lang="en">drag · wheel · double-click</span><span lang="es">arrastra · rueda · doble clic</span></span></div>
+        <div class="cap">
+          <ul>
+            <li><span lang="en"><b>Coloured threads:</b> the zeros of the mixed Hodge polynomial <span class="b th">THEOREM</span> HRV Thm. 1.1.3. They start at the E-polynomial (t = −1, bottom) and rise as <i>t</i> moves.</span><span lang="es"><b>Hilos de colores:</b> los ceros del polinomio de Hodge mixto <span class="b th">TEOREMA</span> HRV Thm. 1.1.3. Empiezan en el E-polinomio (t = −1, abajo) y suben al moverse <i>t</i>.</span></li>
+            <li><span lang="en"><b>Rings:</b> the coordinate is u = qt, in which the curious duality is the circle |u| = 1 for every <i>t</i>.</span><span lang="es"><b>Anillos:</b> la coordenada es u = qt, en la que la dualidad curiosa es el círculo |u| = 1 para todo <i>t</i>.</span></li>
+            <li><span lang="en"><b>Grey threads:</b> where the zeros would go if the cohomology were pure (H = G(qt²)), a rigid rescaling. The space between colour and grey is the impurity.</span><span lang="es"><b>Hilos grises:</b> adónde irían los ceros si la cohomología fuera pura (H = G(qt²)), un reescalado rígido. El espacio entre el color y el gris es la impureza.</span></li>
+          </ul></div></div>
+      <div><div class="lienzo"><canvas class="c2" id="c2-trenzas"></canvas><span class="chip"><span lang="en">2D · slice</span><span lang="es">2D · corte</span></span></div><div class="lect" id="lect-trenzas"></div>
+        <div class="lienzo" style="margin-top:10px"><canvas class="c2" id="c2-pesos"></canvas><span class="chip"><span lang="en">2D · weight vs degree</span><span lang="es">2D · peso frente a grado</span></span></div>
+        <div class="cap"><span lang="en">Top: the slice at the chosen position. Bottom: the monomials of the same polynomial. Those on the diagonal k = 2p form the pure part (HRV p. 5); everything off it is mixed.</span><span lang="es">Arriba: el corte en la posición elegida. Abajo: los monomios del mismo polinomio. Los de la diagonal k = 2p forman la parte pura (HRV p. 5); todo lo que queda fuera de ella es mixto.</span></div></div>
+    </div>
+  <div class="explica"><div class="explica-cab">💡 <span lang="en">What you see, and why</span><span lang="es">Qué ves y por qué</span> <span><span lang="en">updates with the parameters</span><span lang="es">se actualiza con los parámetros</span></span></div><div id="ex-trenzas"></div></div>
+  </section>
+
+  <section class="panel tarjeta" id="p-arit">
+    <div class="cab"><h2><span lang="en">Roots of unity</span><span lang="es">Raíces de la unidad</span></h2><span class="lema"><span lang="en">exact arithmetic at q = −1, i, ζ₃, ζ<sub>m</sub>, and the cyclic-sieving question</span><span lang="es">aritmética exacta en q = −1, i, ζ₃, ζ<sub>m</sub>, y la pregunta de la criba cíclica</span></span></div>
+    <div class="dos">
+      <div><div class="sub2"><span lang="en">Evaluations for the chosen n, g, m</span><span lang="es">Evaluaciones para los n, g, m elegidos</span></div><div id="tabla-arit"></div>
+        <div class="cap"><span lang="en">A cyclic sieving triple needs Ẽ(1) = |X| ≥ 0. For n = 2, Ẽ(1) = −2<sup>2g−3</sup> &lt; 0, so ordinary cyclic sieving is impossible here. The open question is whether a <i>virtual</i> version has a geometric meaning.</span><span lang="es">Un triple de criba cíclica necesita Ẽ(1) = |X| ≥ 0. Para n = 2, Ẽ(1) = −2<sup>2g−3</sup> &lt; 0, así que aquí la criba cíclica ordinaria es imposible. La pregunta abierta es si una versión <i>virtual</i> tiene significado geométrico.</span></div>
+        <div class="sub2"><span lang="en">Ẽ<sub>n</sub>(−1), exact</span><span lang="es">Ẽ<sub>n</sub>(−1), exacto</span></div><div id="tabla-q1"></div>
+        <div class="cap"><span lang="en"><span class="b ob">OBSERVED</span> For odd n = 1, 3, 5: Ẽ<sub>n</sub>(−1) = ((n+1)·2<sup>2(n−1)(g−1)</sup> − 1)/n. For even n:
+          <ul>
+            <li>Ẽ<sub>2</sub>(−1) = −2<sup>2g−3</sup>, equal to Ẽ<sub>2</sub>(1) because Ẽ<sub>2</sub> is even.</li>
+            <li>Ẽ<sub>4</sub>(−1) = −5·2<sup>6g−8</sup> in the range computed.</li>
+          </ul>
+          Unchecked guess: q = −1 might count an Euler characteristic of a real form (Kisin–Lehrer principle). This is not in HRV.</span><span lang="es"><span class="b ob">OBSERVADO</span> Para n impar = 1, 3, 5: Ẽ<sub>n</sub>(−1) = ((n+1)·2<sup>2(n−1)(g−1)</sup> − 1)/n. Para n par:
+          <ul>
+            <li>Ẽ<sub>2</sub>(−1) = −2<sup>2g−3</sup>, igual a Ẽ<sub>2</sub>(1) porque Ẽ<sub>2</sub> es par.</li>
+            <li>Ẽ<sub>4</sub>(−1) = −5·2<sup>6g−8</sup> en el rango calculado.</li>
+          </ul>
+          Conjetura sin comprobar: q = −1 podría contar una característica de Euler de una forma real (principio de Kisin–Lehrer). Esto no está en HRV.</span></div></div>
+      <div><div class="sub2"><span lang="en">Cyclotomic fingerprint</span><span lang="es">Huella ciclotómica</span></div><div class="lienzo"><canvas class="c2" id="c2-ciclo"></canvas></div><div class="lect" id="lect-ciclo"></div>
+        <div class="cap"><span lang="en">For n = 2 the only cyclotomic factor is Φ<sub>4</sub> = q² + 1, and only in even genus <span class="b th">THEOREM</span> (direct from (1.1.3)). Change n to see the other ranks.</span><span lang="es">Para n = 2 el único factor ciclotómico es Φ<sub>4</sub> = q² + 1, y solo en género par <span class="b th">TEOREMA</span> (directo de (1.1.3)). Cambia n para ver los otros rangos.</span></div></div>
+    </div>
+  <div class="explica"><div class="explica-cab">💡 <span lang="en">What you see, and why</span><span lang="es">Qué ves y por qué</span> <span><span lang="en">updates with the parameters</span><span lang="es">se actualiza con los parámetros</span></span></div><div id="ex-arit"></div></div>
+  </section>
+
+
+  <footer>
+    <p><b><span lang="en">How the numbers are computed.</span><span lang="es">Cómo se calculan los números.</span></b></p>
+    <ul>
+      <li><span lang="en">The polynomials are computed in the browser in exact integer arithmetic, from HRV (3.5.8)–(3.5.11) for rank n and from (1.1.3), (1.1.4) for rank 2.</span><span lang="es">Los polinomios se calculan en el navegador con aritmética entera exacta, a partir de HRV (3.5.8)–(3.5.11) para rango n y de (1.1.3), (1.1.4) para rango 2.</span></li>
+      <li><span lang="en">The zeros drawn come from mpmath at 60 digits. Double precision breaks down from g ≈ 18.</span><span lang="es">Los ceros dibujados vienen de mpmath con 60 dígitos. La doble precisión falla a partir de g ≈ 18.</span></li>
+      <li><span lang="en">A Python reference (SymPy) checks the JavaScript engine: identical coefficients for n ≤ 4, (1.1.3) for g ≤ 30, and Cor. 1.1.1 for n ≤ 5.</span><span lang="es">Una referencia en Python (SymPy) comprueba el motor JavaScript: coeficientes idénticos para n ≤ 4, (1.1.3) para g ≤ 30 y Cor. 1.1.1 para n ≤ 5.</span></li>
+    </ul>
+    <p><b><span lang="en">Limits.</span><span lang="es">Límites.</span></b></p>
+    <ul>
+      <li><span lang="en">The predicted borders come from comparing the four terms of (1.1.3). That no zeros survive away from them for large <i>g</i> is elementary. That they fill all of the borders (Beraha–Kahane–Weiss type) is not proved here.</span><span lang="es">Las fronteras predichas salen de comparar los cuatro términos de (1.1.3). Que no sobreviven ceros lejos de ellas para <i>g</i> grande es elemental. Que llenan todas las fronteras (tipo Beraha–Kahane–Weiss) no está probado aquí.</span></li>
+      <li><span lang="en">The zero count on |q| = 1 for rank 2 (the period-3 rule) is certified for every g ≤ 200 by an exact Sturm count in SageMath; a proof for all g is open.</span><span lang="es">El recuento de ceros en |q| = 1 en rango 2 (la regla de período 3) está certificado para todo g ≤ 200 con un recuento exacto de Sturm en SageMath; la prueba para todo g está abierta.</span></li>
+      <li><span lang="en">This lab says nothing about the Riemann zeta function: these are zeros of polynomials in <i>q</i>.</span><span lang="es">Este lab no dice nada sobre la función zeta de Riemann: estos son ceros de polinomios en <i>q</i>.</span></li>
+    </ul>
+    <p><b><span lang="en">Sources.</span><span lang="es">Fuentes.</span></b></p>
+    <ul>
+      <li>T. Hausel, F. Rodriguez-Villegas, <i>Mixed Hodge polynomials of character varieties</i>, Invent. Math. 174 (2008) 555–624, arXiv:math/0612668.</li>
+      <li>T. Hausel, E. Letellier, F. Rodriguez-Villegas, <i>Arithmetic harmonic analysis on character and quiver varieties</i>, Duke Math. J. 160 (2011), arXiv:0810.2076.</li>
+      <li>T. W. Müller, J.-C. Puchta, <i>Character theory of symmetric groups and subgroup growth of surface groups</i>, J. London Math. Soc. 66 (2002) 623–640; A. D. Mednykh, Comm. Algebra 16 (1988) 2137–2148.</li>
+      <li>A. D. Sokal, <i>Chromatic roots are dense in the whole complex plane</i>, Combin. Probab. Comput. 13 (2004) 221–261, Thm. 1.5 (Beraha–Kahane–Weiss).</li>
+    </ul>
+    <p><span lang="en">I worked with an AI assistant.</span><span lang="es">He trabajado con un asistente de IA.</span></p>
+  </footer>
+</main>
+<script src="motor.js?v=32"></script>
+<script src="ceros.js?v=32"></script>
+<script src="vista3d.js?v=32"></script>
+<script src="h2.js?v=32"></script>
+<script src="explicacion.js?v=32"></script>
+<script src="guia.js?v=32"></script>
+<script src="zoom.js?v=32"></script>
+<script src="carril.js?v=32"></script>
+<script src="pruebas.js?v=32"></script>
+<script src="reporte.js?v=32"></script>
+<script src="pdf.js?v=32"></script>
+<script src="demo.js?v=32"></script>
+<script src="app.js?v=32"></script>
+</body>
+</html>
