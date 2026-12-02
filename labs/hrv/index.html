@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Character varieties in the complex q-plane — a lab</title>
 <link rel="icon" href="data:,">
-<script src="i18n.js?v=32"></script>
-<link rel="stylesheet" href="estilo.css?v=32">
+<script src="i18n.js?v=33"></script>
+<link rel="stylesheet" href="estilo.css?v=33">
 </head>
 <body>
 <header class="barra"><div class="dentro">
@@ -25,17 +25,17 @@
         <li><span lang="en">Where one term is largest, it wins and there is no cancellation. So for large <i>g</i> the zeros can only accumulate where two types tie.</span><span lang="es">Donde un término es el mayor, gana y no hay cancelación. Así, para <i>g</i> grande los ceros solo pueden acumularse donde dos tipos empatan.</span></li>
         <li><span lang="en">Five coordinated views show this one object from different angles, each 3D picture next to its 2D counterpart.</span><span lang="es">Cinco vistas coordinadas muestran este único objeto desde ángulos distintos, cada imagen 3D junto a su equivalente 2D.</span></li>
       </ul>
-      <div class="leyenda-estado"><span><span class="b th"><span lang="en">THEOREM</span><span lang="es">TEOREMA</span></span> <span lang="en">in HRV or proved in the notes</span><span lang="es">en HRV o probado en las notas</span></span><span><span class="b ce"><span lang="en">CERTIFIED</span><span lang="es">CERTIFICADO</span></span> <span lang="en">exact computation</span><span lang="es">cálculo exacto</span></span>
+      <div class="leyenda-estado"><span><span class="b th"><span lang="en">THEOREM</span><span lang="es">TEOREMA</span></span> <span lang="en">in HRV or proved in this lab</span><span lang="es">en HRV o probado en este lab</span></span><span><span class="b ce"><span lang="en">CERTIFIED</span><span lang="es">CERTIFICADO</span></span> <span lang="en">exact computation</span><span lang="es">cálculo exacto</span></span>
         <span><span class="b ob"><span lang="en">OBSERVED</span><span lang="es">OBSERVADO</span></span> <span lang="en">pattern, no proof</span><span lang="es">patrón, sin prueba</span></span><span><span class="b pr"><span lang="en">PREDICTED</span><span lang="es">PREDICHO</span></span> <span lang="en">dominance argument</span><span lang="es">argumento de dominancia</span></span></div>
     </div>
     <div class="tarjeta">
       <div class="cifras">
         <div class="cifra"><b>±φ, ±1/φ, ±i</b><span><span lang="en">the six zeros at g = 2: Ẽ₂ = (q²+1)(q²−q−1)(q²+q−1) <span class="b th">THEOREM</span></span><span lang="es">los seis ceros en g = 2: Ẽ₂ = (q²+1)(q²−q−1)(q²+q−1) <span class="b th">TEOREMA</span></span></span></div>
-        <div class="cifra"><b>Ẽ₂(i) = 0 ⇔ g even</b><span><span lang="en">factor q² + 1 <span class="b th">THEOREM</span></span><span lang="es">factor q² + 1 <span class="b th">TEOREMA</span></span></span></div>
-        <div class="cifra"><b>4 real zeros</b><span><span lang="en">for every g, tending to ±2, ±½ <span class="b th">THEOREM</span></span><span lang="es">para todo g, tendiendo a ±2, ±½ <span class="b th">TEOREMA</span></span></span></div>
+        <div class="cifra"><b><span lang="en">Ẽ₂(i) = 0 ⇔ g even</span><span lang="es">Ẽ₂(i) = 0 ⇔ g par</span></b><span><span lang="en">factor q² + 1 <span class="b th">THEOREM</span></span><span lang="es">factor q² + 1 <span class="b th">TEOREMA</span></span></span></div>
+        <div class="cifra"><b><span lang="en">4 real zeros</span><span lang="es">4 ceros reales</span></b><span><span lang="en">for every g, tending to ±2, ±½ <span class="b th">THEOREM</span></span><span lang="es">para todo g, tendiendo a ±2, ±½ <span class="b th">TEOREMA</span></span></span></div>
         <div class="cifra"><b>r · gap ≤ log 5</b><span><span lang="en">at every zero, every g: the zeros are squeezed onto the borders <span class="b th">THEOREM</span> (largest seen: 1.2)</span><span lang="es">en cada cero, para todo g: los ceros quedan apretados contra las fronteras <span class="b th">TEOREMA</span> (mayor valor visto: 1.2)</span></span></div>
         <div class="cifra"><b>ζ₃, ζ₆</b><span><span lang="en">the junctions of the borders are the primitive 3rd and 6th roots of unity <span class="b pr">PREDICTED</span></span><span lang="es">las uniones de las fronteras son las raíces primitivas de la unidad de orden 3 y 6 <span class="b pr">PREDICHO</span></span></span></div>
-        <div class="cifra"><b>((n+1)·4<sup>(n−1)(g−1)</sup> − 1)/n</b><span><span lang="en">= Ẽ<sub>n</sub>(−1) for odd n = 1, 3, 5 <span class="b ob">OBSERVED</span></span><span lang="es">= Ẽ<sub>n</sub>(−1) para n impar = 1, 3, 5 <span class="b ob">OBSERVADO</span></span></span></div>
+        <div class="cifra"><b>Ẽ<sub>n</sub>(−1) = (1/n) Σ<sub>d|n</sub> μ(d)σ₁(n/d) 4<sup>(n/d−1)(g−1)</sup></b><span><span lang="en">odd n: proved for n = 3, exact for n = 3, 5, 7, 9 <span class="b ob">OBSERVED</span></span><span lang="es">n impar: probado para n = 3, exacto en n = 3, 5, 7, 9 <span class="b ob">OBSERVADO</span></span></span></div>
       </div>
     </div>
   </section>
@@ -197,18 +197,18 @@
     <p><span lang="en">I worked with an AI assistant.</span><span lang="es">He trabajado con un asistente de IA.</span></p>
   </footer>
 </main>
-<script src="motor.js?v=32"></script>
-<script src="ceros.js?v=32"></script>
-<script src="vista3d.js?v=32"></script>
-<script src="h2.js?v=32"></script>
-<script src="explicacion.js?v=32"></script>
-<script src="guia.js?v=32"></script>
-<script src="zoom.js?v=32"></script>
-<script src="carril.js?v=32"></script>
-<script src="pruebas.js?v=32"></script>
-<script src="reporte.js?v=32"></script>
-<script src="pdf.js?v=32"></script>
-<script src="demo.js?v=32"></script>
-<script src="app.js?v=32"></script>
+<script src="motor.js?v=33"></script>
+<script src="ceros.js?v=33"></script>
+<script src="vista3d.js?v=33"></script>
+<script src="h2.js?v=33"></script>
+<script src="explicacion.js?v=33"></script>
+<script src="guia.js?v=33"></script>
+<script src="zoom.js?v=33"></script>
+<script src="carril.js?v=33"></script>
+<script src="pruebas.js?v=33"></script>
+<script src="reporte.js?v=33"></script>
+<script src="pdf.js?v=33"></script>
+<script src="demo.js?v=33"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>
