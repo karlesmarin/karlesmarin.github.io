@@ -3,3 +3,6 @@ Allow: /
 
 Sitemap: https://karlesmarin.github.io/sitemap.xml
 Sitemap: https://karlesmarin.github.io/blueprints/sitemap.xml
+Sitemap: https://karlesmarin.github.io/ghu-explorer/sitemap.xml
+Sitemap: https://karlesmarin.github.io/tafagent/sitemap.xml
+Sitemap: https://karlesmarin.github.io/transformers-guide/sitemap.xml
