@@ -25,6 +25,9 @@
 | 🏛️ | **[Atlas of blueprints](https://karlesmarin.github.io/blueprints/)** | One companion site per paper: each statement linked to its proof, its dependencies, an interactive lab and, where it exists, its machine-checked version. |
 | 🧱 | **[Lean library](https://karlesmarin.github.io/blueprints/reusable/)** | Reusable Lean 4 pieces extracted from the papers, with a practical guide. |
 | 🧪 | **[Labs](https://karlesmarin.github.io/labs/hrv/)** | Interactive explorations that run in the browser. The first: where the zeros of the E-polynomials of character varieties (Hausel–Rodriguez-Villegas) live in the complex *q*-plane, in 3D and 2D, with live checks and a PDF report. |
+| 🧭 | **[GHU Lab](https://karlesmarin.github.io/ghu-explorer/)** | An instrument for gauge–Higgs unification: model builders, simulator modes, embedded experiments and a catalogue of certificates, with a [user guide](https://karlesmarin.github.io/ghu-explorer/guide/). |
+| 🔬 | **[TAF Agent](https://karlesmarin.github.io/tafagent/)** | Inspect transformer configurations, estimate resources and compare declared evidence. Configuration calculations do not predict task success. |
+| 📐 | **[How Transformers Attend](https://karlesmarin.github.io/transformers-guide/en/)** | A guide from tokens and attention to distance decay measured across 42 models, attention sinks and long context ([en castellano](https://karlesmarin.github.io/transformers-guide/es/)). |
 | ✅ | **[Formal proofs](https://github.com/karlesmarin/formalizations)** | Lean and Isabelle formalizations of results from the papers. |
 | 🗄️ | **[Zenodo](https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0009-0007-5637-9688)** | The archived records: papers, data and software, each with its DOI. |
 | 🐘 | **[Mathstodon](https://mathstodon.xyz/@karlesmarin)** | Short threads on each result as it comes out. |
