@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legendre's sieve · R0098</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" hreflang="es" href="https://karlesmarin.github.io/labs/legendre/es/">
+<meta name="description" content="Legendre&#x27;s sieve: Formalizations.Reusable.primeCounting_sub_add_one. Lean 4 + Mathlib.">
+<link rel="stylesheet" href="comun/lab.css">
+</head>
+<body>
+<main>
+<header class="cab">
+  <p class="ante">R0098 · Number theory</p>
+  <h1>Legendre's sieve</h1>
+  <p class="resumen">Legendre's exact formula (1798) for π(x) − π(√x): Möbius inclusion–exclusion over the divisors of the primorial of ⌊√x⌋. Formalized in Lean 4 + Mathlib without <code>sorry</code>.</p>
+  <div class="chips"><span class="chip lean">✔ Lean · v0.18.0</span><span class="chip">134 lines</span><span class="chip">5 own lemmas</span><span class="chip">6 Mathlib lemmas</span></div>
+  <nav class="enlaces"><a href="https://github.com/karlesmarin/formalizations/blob/v0.18.0/Formalizations/NumberTheory/LegendreSieve.lean#L109">Lean file ↗</a>
+    <a href="https://karlesmarin.github.io/blueprints/reusable/R0098.html">Showcase card ↗</a><a href="es/" hreflang="es">en castellano</a></nav>
+</header>
+
+<section aria-labelledby="t-enun">
+  <h2 id="t-enun">Statement</h2>
+  <div class="caja">
+    <div class="formula">π(x) − π(⌊√x⌋) + 1 = Σ<sub>d | ⌊√x⌋#</sub> μ(d) ⌊x/d⌋ &nbsp;&nbsp;(x ≥ 1)</div>
+    <pre class="lean"><code>theorem primeCounting_sub_add_one (x : ℕ) (hx : 1 ≤ x) :
+    ((Nat.primeCounting x - Nat.primeCounting (Nat.sqrt x) + 1 : ℕ) : ℤ) =
+      ∑ d ∈ (primorial (Nat.sqrt x)).divisors,
+        ArithmeticFunction.moebius d * ((x / d : ℕ) : ℤ)</code></pre>
+    <p class="sub-t">What the Lean statement decides</p>
+    <ul class="decisiones"><li><code>Nat.sqrt</code>: integer square root, ⌊√10⌋ = 3.</li><li><code>x / d</code> is division in ℕ (the floor) before casting to ℤ.</li><li>The subtraction on the left is truncated ℕ subtraction; it never truncates since π(⌊√x⌋) ≤ π(x).</li><li><code>primorial z</code> = ∏ of the primes ≤ z (z included if prime); primorial 0 = primorial 1 = 1.</li></ul>
+  </div>
+</section>
+
+<section aria-labelledby="t-prueba">
+  <h2 id="t-prueba">Proof</h2>
+  <p class="nota">S = {n ∈ [1, x] : (n, z#) = 1}, z = ⌊√x⌋, counted in two ways. Hover a step or click a box.</p>
+  <div class="prueba">
+    <ol class="pasos"><li data-nodos="L2 L1 m1 m2" tabindex="0"><b>Möbius count.</b> For P ≠ 0, |{n ≤ x : (n, P) = 1}| = Σ<sub>d|P</sub> μ(d)⌊x/d⌋: [(n,P) = 1] = Σ<sub>d|(n,P)</sub> μ(d) by μ ∗ ζ = ε, swap the sums, and ⌊x/d⌋ counts the multiples of d. P need not be squarefree.</li><li data-nodos="L3 m3 m4" tabindex="0"><b>Coprimality with z#.</b> (n, z#) = 1 if and only if no prime p ≤ z divides n.</li><li data-nodos="L4 m5" tabindex="0"><b>The sifted set.</b> S = {1} ∪ {p prime : z < p ≤ x}: a composite n ≤ x has minFac(n)² ≤ n ≤ x, hence minFac(n) ≤ z. This is where x ≥ 1 is used (1 ∈ S).</li><li data-nodos="T m6" tabindex="0"><b>Closing.</b> |S| = π(x) − π(z) + 1 by set difference (1 is not a prime > z since z ≥ 1); step 1 with P = z# ≠ 0 gives the sum.</li></ol>
+    <div class="caja mapa-caja">
+      <svg id="mapa" class="mapa" role="group" aria-label="Proof"></svg>
+      <p class="leyenda"><span><i class="lg-propio"></i>own, ✔ Lean</span><span><i class="lg-mathlib"></i>Mathlib</span><span>→ is used to prove</span></p>
+    </div>
+    <aside class="caja panel" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section aria-labelledby="t-hip">
+  <h2 id="t-hip">Hypotheses and counterexamples</h2>
+  <div class="caja tabla"><table><thead><tr><th>Hypothesis</th><th>If dropped</th><th>Certificate</th></tr></thead><tbody><tr><td><code>x ≥ 1</code></td><td>x = 0: left side π(0) − π(0) + 1 = 1, sum μ(1)⌊0/1⌋ = 0.</td><td class="cert">✔ Lean</td></tr><tr><td><code>cut-off z = ⌊√x⌋</code></td><td>x = 25 sieving only up to 4: 25 survives and is not prime (✔ Lean); |S| = 9 against π(25) − π(5) + 1 = 7 (🧮).</td><td class="cert">✔ Lean · 🧮</td></tr><tr><td><code>P ≠ 0 (step 1)</code></td><td>P = 0: the divisors of 0 are ∅ in Lean, so the sum is 0; between 1 and 10, 1 is coprime to 0.</td><td class="cert">✔ Lean</td></tr><tr><td><code>P squarefree</code></td><td>Not needed: with P = 4, x = 10 step 1 gives 5 = 5 (the odd numbers).</td><td class="cert">✔ Lean</td></tr></tbody></table></div>
+</section>
+
+<section aria-labelledby="t-calc">
+  <h2 id="t-calc">Numerical check</h2>
+  <div class="caja calc">
+    <label>x = <input id="calc-x" type="number" min="1" max="100000" value="10"></label>
+    <div class="calc-out" id="calc-out"></div>
+    <p class="calc-det" id="calc-det"></p>
+  </div>
+  <p class="nota">Both sides with exact integers in the browser (checked against SymPy on 606 values); x = 10 is also certified in Lean.</p>
+</section>
+
+<section aria-labelledby="t-uso">
+  <h2 id="t-uso">Use</h2>
+  <pre class="lean"><code>import Formalizations.Reusable
+open Formalizations.Reusable
+
+-- x = 1: the Möbius sum over the divisors of primorial 1 = 1 is 1
+example : ∑ d ∈ (primorial (Nat.sqrt 1)).divisors,
+    ArithmeticFunction.moebius d * ((1 / d : ℕ) : ℤ) = 1 := by
+  rw [← primeCounting_sub_add_one 1 le_rfl]
+  decide +kernel</code></pre>
+  <p class="nota">Example compiled in the repository CI (<code>FormalizationsTest/ReusableNumberTheoryExample.lean</code>). Axioms of the theorem: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (<code>#print axioms</code>, recompiled 3 Dec 2026).</p>
+</section>
+
+<footer>A.-M. Legendre, <i>Essai sur la théorie des nombres</i>, Paris, 1798 (2nd ed. 1808). Lean: <code>LegendreSieve.primeCounting_sub_add_one</code>, karlesmarin/formalizations v0.18.0. I work with an AI assistant.</footer>
+</main>
+<script type="application/json" id="datos">{"fuente": "https://github.com/karlesmarin/formalizations/blob/v0.18.0/Formalizations/NumberTheory/LegendreSieve.lean", "aristas": [["m1", "L1"], ["L1", "L2"], ["m2", "L2"], ["m3", "L3"], ["m4", "L3"], ["L3", "L4"], ["m5", "L4"], ["L2", "T"], ["L4", "T"], ["m6", "T"]], "inicial": "T", "calc": {"min": 1, "max": 100000, "defecto": 10, "lean": [10]}, "rotulos": {"usa": "uses", "loUsan": "used by", "linea": "line", "doc": "Mathlib docs", "mathlib": "Mathlib", "propio": "this file · ✔ Lean", "navegador": "🧮 browser", "cifras": "digits"}, "nodos": [{"id": "m1", "clase": "mathlib", "lean": "ArithmeticFunction.moebius_mul_coe_zeta", "etiqueta": "μ ∗ ζ = ε", "texto": "Möbius inversion in Mathlib."}, {"id": "m2", "clase": "mathlib", "lean": "Nat.Ioc_filter_dvd_card_eq_div", "etiqueta": "⌊x/d⌋ = #multiples", "texto": "|{n ∈ (0, x] : d ∣ n}| = ⌊x/d⌋."}, {"id": "m3", "clase": "mathlib", "lean": "Nat.coprime_prod_left_iff", "etiqueta": "coprime to product", "texto": "Coprime to ∏ ⇔ coprime to each factor."}, {"id": "m4", "clase": "mathlib", "lean": "Nat.Prime.coprime_iff_not_dvd", "etiqueta": "prime coprime", "texto": "For p prime, (p, n) = 1 ⇔ p ∤ n."}, {"id": "m5", "clase": "mathlib", "lean": "Nat.minFac_sq_le_self", "etiqueta": "minFac² ≤ n", "texto": "For n composite, minFac(n)² ≤ n."}, {"id": "m6", "clase": "mathlib", "lean": "Finset.card_sdiff_of_subset", "etiqueta": "card of difference", "texto": "A ⊆ B ⇒ |B ∖ A| = |B| − |A|."}, {"id": "L1", "clase": "propio", "lean": "sum_moebius_divisors", "linea": 37, "etiqueta": "Σ μ over divisors", "texto": "Σ<sub>d|n</sub> μ(d) = [n = 1], from μ ∗ ζ = ε."}, {"id": "L2", "clase": "propio", "lean": "card_coprime_eq_sum_moebius", "linea": 46, "etiqueta": "Möbius count", "texto": "For P ≠ 0: |{n ∈ (0, x] : (n, P) = 1}| = Σ<sub>d|P</sub> μ(d)⌊x/d⌋."}, {"id": "L3", "clase": "propio", "lean": "coprime_primorial_iff", "linea": 68, "etiqueta": "Coprime to z#", "texto": "(n, z#) = 1 ⇔ ∀ p prime, p ≤ z → p ∤ n."}, {"id": "L4", "clase": "propio", "lean": "sifted_eq", "linea": 80, "etiqueta": "Sifted set", "texto": "For x ≥ 1, {n ∈ (0, x] : (n, ⌊√x⌋#) = 1} = {1} ∪ {p prime : ⌊√x⌋ < p ≤ x}."}, {"id": "T", "clase": "propio", "lean": "primeCounting_sub_add_one", "linea": 109, "etiqueta": "Legendre's sieve", "texto": "π(x) − π(⌊√x⌋) + 1 = Σ<sub>d | ⌊√x⌋#</sub> μ(d)⌊x/d⌋ for x ≥ 1."}]}</script>
+<script src="motor.js"></script>
+<script src="calc.js"></script>
+<script src="comun/mapa.js"></script>
+<script src="comun/pieza.js"></script>
+</body>
+</html>
