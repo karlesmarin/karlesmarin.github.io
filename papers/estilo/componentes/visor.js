@@ -25,7 +25,7 @@
     try { D = await (await fetch(C + 'datos.json')).json(); } catch (e) { return navegador(el, e.message); }
     const $ = s => el.querySelector(s);
     const hojas = $('.visor-hojas'), lado = $('.visor-lado'), total = D.n;
-    const R = { modo: null, ancho: null, actual: 1, s: 0, busca: '', aciertos: [], ia: -1, girando: false };
+    const R = { modo: null, ancho: null, zl: 1, actual: 1, s: 0, busca: '', aciertos: [], ia: -1, girando: false };
     $('.v-total').textContent = total;
     $('.v-n').max = total;
 
@@ -104,21 +104,42 @@
     function pintarPliego() { cara('izq', 2 * R.s); cara('der', 2 * R.s + 1); R.actual = Math.max(1, Math.min(total, 2 * R.s || 1)); actualizar(); }
     function montarLibro() {
       obs?.disconnect();
+      // centro visible (fracción del libro) para conservarlo al cambiar el zoom; viniendo del continuo, el centro
+      const yaLibro = libro && libro.isConnected;
+      const fx = yaLibro ? (hojas.scrollLeft + hojas.clientWidth / 2) / Math.max(1, hojas.scrollWidth) : 0.5;
+      const fy = yaLibro ? (hojas.scrollTop + hojas.clientHeight / 2) / Math.max(1, hojas.scrollHeight) : 0.5;
       hojas.className = 'visor-hojas modo-libro';
       const ratio = D.paginas[0].ratio;
-      const w = Math.floor(Math.min((hojas.clientWidth - 64) / 2, (hojas.clientHeight - 48) * ratio));
-      hojas.innerHTML = `<div class="libro" style="--pw:${w}px;--ph:${Math.floor(w / ratio)}px"><div class="cara izq"></div><div class="cara der"></div></div>`;
+      const ajuste = Math.min((hojas.clientWidth - 64) / 2, (hojas.clientHeight - 48) * ratio);
+      const w = Math.floor(ajuste * R.zl);
+      hojas.innerHTML = `<div class="libro${R.zl > 1 ? ' ampliado' : ''}" style="--pw:${w}px;--ph:${Math.floor(w / ratio)}px"><div class="cara izq"></div><div class="cara der"></div></div>`;
       libro = hojas.querySelector('.libro');
+      hojas.scrollLeft = fx * hojas.scrollWidth - hojas.clientWidth / 2;
+      hojas.scrollTop = fy * hojas.scrollHeight - hojas.clientHeight / 2;
+      $('.v-zoom').textContent = Math.round(R.zl * 100) + ' %';
       R.s = enPliego(R.actual);
       pintarPliego();
+      // sin ampliar: clic en una mitad o gesto lateral pasa hoja; ampliado: arrastrar mueve la vista
+      let x0 = null, y0 = null, sl = 0, st = 0, movido = false;
+      libro.addEventListener('pointerdown', e => {
+        x0 = e.clientX; y0 = e.clientY; sl = hojas.scrollLeft; st = hojas.scrollTop; movido = false;
+        if (R.zl > 1) { libro.classList.add('arrastra'); libro.setPointerCapture?.(e.pointerId); }
+      });
+      libro.addEventListener('pointermove', e => {
+        if (x0 === null || R.zl <= 1) return;
+        if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 4) movido = true;
+        hojas.scrollLeft = sl - (e.clientX - x0); hojas.scrollTop = st - (e.clientY - y0);
+      });
+      libro.addEventListener('pointerup', e => {
+        libro.classList.remove('arrastra');
+        if (x0 !== null && R.zl <= 1 && Math.abs(e.clientX - x0) > 40) { movido = true; (e.clientX < x0 ? siguiente : anterior)(); }
+        x0 = null;
+      });
       libro.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
+        if (e.target.closest('a') || movido || R.zl > 1) return;
         const r = libro.getBoundingClientRect();
         (e.clientX - r.left > r.width / 2) ? siguiente() : anterior();
       });
-      let x0 = null;
-      libro.addEventListener('pointerdown', e => { x0 = e.clientX; });
-      libro.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { e.stopPropagation(); (e.clientX < x0 ? siguiente : anterior)(); } x0 = null; });
       // precarga de las imágenes del pliego siguiente
       [2 * R.s + 2, 2 * R.s + 3].forEach(i => { if (i <= total) new Image().src = C + 'paginas/p' + tres(i) + '.webp'; });
     }
@@ -166,10 +187,21 @@
       lado.querySelectorAll('.v-mini').forEach(b => b.classList.toggle('actual', +b.dataset.n === R.actual ||
         (R.modo === 'libro' && enPliego(+b.dataset.n) === R.s)));
     }
-    const zoom = f => { if (R.modo !== 'scroll') modo('scroll'); R.ancho = Math.max(260, Math.min(2400, (R.ancho || anchoAjuste()) * f)); const n = R.actual; montarScroll(); ir(n, true); };
-    $('.v-menos').onclick = () => zoom(1 / 1.15);
-    $('.v-mas').onclick = () => zoom(1.15);
-    $('.v-ancho').onclick = () => { R.ancho = null; if (R.modo !== 'scroll') modo('scroll'); else { const n = R.actual; montarScroll(); ir(n, true); } };
+    // 4-dic: zoom en los dos modos; en el libro, de 100 % (cabe entero) a 400 %
+    const zoom = f => {
+      if (R.modo === 'libro') { const z = Math.max(1, Math.min(4, R.zl * f)); if (z !== R.zl) { R.zl = z; montarLibro(); } return; }
+      R.ancho = Math.max(260, Math.min(2400, (R.ancho || anchoAjuste()) * f)); const n = R.actual; montarScroll(); ir(n, true);
+    };
+    $('.v-menos').onclick = () => zoom(1 / 1.25);
+    $('.v-mas').onclick = () => zoom(1.25);
+    $('.v-ancho').onclick = () => {
+      if (R.modo === 'libro') { R.zl = 1; montarLibro(); return; }
+      R.ancho = null; const n = R.actual; montarScroll(); ir(n, true);
+    };
+    hojas.addEventListener('wheel', e => {          // Ctrl + rueda (o pellizco en el panel táctil) amplía el libro
+      if (R.modo !== 'libro' || !e.ctrlKey) return;
+      e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, { passive: false });
     $('.v-modo').onclick = () => modo(R.modo === 'libro' ? 'scroll' : 'libro');
     $('.v-ant').onclick = () => R.modo === 'libro' ? anterior() : ir(R.actual - 1);
     $('.v-sig').onclick = () => R.modo === 'libro' ? siguiente() : ir(R.actual + 1);

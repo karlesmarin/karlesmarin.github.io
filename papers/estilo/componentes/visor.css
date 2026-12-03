@@ -81,8 +81,10 @@
 .hoja .capa-texto .hl { background: rgba(255, 196, 0, .42); border-radius: 2px; }
 
 /* modo libro: doble página; el giro es nuestro (CSS 3D): la hoja gira sobre el lomo con su sombra */
-.visor-hojas.modo-libro { justify-content: center; align-items: center; overflow: hidden; padding: var(--e-4); }
+.visor-hojas.modo-libro { justify-content: flex-start; align-items: flex-start; overflow: auto; padding: var(--e-4);
+  scroll-behavior: auto; }
 .libro {
+  margin: auto; flex: none;  /* centrado si cabe; ampliado, se desplaza sin recortar el borde izquierdo */
   position: relative; display: grid; grid-template-columns: var(--pw) var(--pw); height: var(--ph);
   perspective: 2600px; cursor: pointer; user-select: none;
   filter: drop-shadow(0 18px 30px rgba(16, 24, 40, .30));
@@ -115,7 +117,9 @@
 .a-der .dorso::after  { background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 60%); opacity: .9; }
 .gira .frente::after { opacity: .9; }
 .gira .dorso::after { opacity: 0; }
-.visor[data-modo="libro"] .v-solo-scroll { display: none; }
+/* 4-dic: el zoom también en el libro (ampliado: se arrastra para moverse; se pasa hoja con flechas y botones) */
+.libro.ampliado { cursor: grab; }
+.libro.ampliado.arrastra { cursor: grabbing; }
 
 /* sin datos: el visor del navegador */
 .visor.nativo .visor-barra > :not(.v-titulo):not(:last-child) { display: none; }
