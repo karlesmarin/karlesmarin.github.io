@@ -148,9 +148,9 @@
 @media print { .visor-barra, .visor-lado { display: none; } }
 
 /* 4-dic: presentar (pantalla completa, sin barra) e imprimir (las imágenes, cuando el PDF no es de este sitio) */
-.visor.presentando { background: #1d1d1f; }
+.visor.presentando { background: var(--presentar-fondo); }
 .visor.presentando .visor-barra, .visor.presentando .visor-lado, .visor.presentando .visor-trad { display: none !important; }
-.visor.presentando .visor-hojas { background: #1d1d1f; }
+.visor.presentando .visor-hojas { background: var(--presentar-fondo); }
 .visor-impresion { display: none; }
 @media print {
   body.imprimiendo-visor { display: block !important; height: auto !important; overflow: visible !important; background: #fff; }
