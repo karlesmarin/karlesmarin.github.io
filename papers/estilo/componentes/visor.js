@@ -40,11 +40,11 @@
       h.appendChild(img);
       if (conTexto) { const t = document.createElement('div'); t.className = 'capa-texto'; h.appendChild(t); }
       const en = document.createElement('div'); en.className = 'enlaces';
-      for (const [x0, y0, x1, y1, uri, pag] of P.enlaces) {
+      for (const [x0, y0, x1, y1, uri, pag, yd] of P.enlaces) {
         const a = document.createElement('a');
         Object.assign(a.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' });
         if (uri) { a.href = uri; a.target = '_blank'; a.rel = 'noopener'; }
-        else { a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); ir(pag); }); }
+        else { a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); ir(pag, false, yd); }); }
         en.appendChild(a);
       }
       h.appendChild(en);
@@ -176,10 +176,14 @@
       $('.v-modo').textContent = m === 'libro' ? el.dataset.rScroll : el.dataset.rLibro;
       if (m === 'libro') montarLibro(); else { montarScroll(); ir(R.actual, true); }
     }
-    function ir(n, sinAnim) {
+    function ir(n, sinAnim, y) {
+      // y (0..1): altura de destino en la hoja (un enlace interno: la cita, la ecuación); en el continuo se va ahí
       n = Math.max(1, Math.min(total, n | 0));
       if (R.modo === 'libro') { R.actual = n; R.s = enPliego(n); pintarPliego(); }
-      else { R.actual = n; const h = hojas.children[n - 1]; if (h) hojas.scrollTo({ top: h.offsetTop - 16, behavior: sinAnim ? 'auto' : 'smooth' }); }
+      else {
+        R.actual = n; const h = hojas.children[n - 1];
+        if (h) hojas.scrollTo({ top: h.offsetTop + (y != null ? Math.max(0, y * h.clientHeight - 48) : -16), behavior: sinAnim ? 'auto' : 'smooth' });
+      }
       actualizar();
     }
     function actualizar() {
