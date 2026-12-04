@@ -146,3 +146,17 @@
   .visor-hojas { padding: var(--e-3) var(--e-2) var(--e-6); gap: var(--e-3); }
 }
 @media print { .visor-barra, .visor-lado { display: none; } }
+
+/* 4-dic: presentar (pantalla completa, sin barra) e imprimir (las imágenes, cuando el PDF no es de este sitio) */
+.visor.presentando { background: #1d1d1f; }
+.visor.presentando .visor-barra, .visor.presentando .visor-lado, .visor.presentando .visor-trad { display: none !important; }
+.visor.presentando .visor-hojas { background: #1d1d1f; }
+.visor-impresion { display: none; }
+@media print {
+  body.imprimiendo-visor { display: block !important; height: auto !important; overflow: visible !important; background: #fff; }
+  body.imprimiendo-visor > :not(.visor-impresion) { display: none !important; }
+  body.imprimiendo-visor .visor-impresion { display: block; }
+  .visor-impresion img { display: block; width: 100%; height: auto; break-after: page; page-break-after: always; }
+  .visor-impresion img:last-child { break-after: auto; page-break-after: auto; }
+  @page { margin: 0; }
+}

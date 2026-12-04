@@ -198,6 +198,58 @@
       if (R.modo === 'libro') { R.zl = 1; montarLibro(); return; }
       R.ancho = null; const n = R.actual; montarScroll(); ir(n, true);
     };
+    // 4-dic (Carles: «ajuste de página, presentar e imprimir»)
+    // ajuste de página: la hoja entera a la vista (en el libro, el pliego entero: zoom 100 %)
+    $('.v-ajuste').onclick = () => {
+      if (R.modo === 'libro') { R.zl = 1; montarLibro(); return; }
+      const ratio = (D.paginas[R.actual - 1] || D.paginas[0]).ratio;
+      R.ancho = Math.max(260, Math.floor((hojas.clientHeight - 32) * ratio)); const n = R.actual; montarScroll(); ir(n, true);
+    };
+    // presentar: pantalla completa, sin barra, en libro y al 100 %; flechas, espacio o clic pasan la hoja; Esc sale
+    const pantalla = () => document.fullscreenElement || document.webkitFullscreenElement;
+    $('.v-presentar').onclick = () => {
+      if (pantalla()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      R.antes = { modo: R.modo, zl: R.zl, lado: !lado.hidden };
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    };
+    const alCambiarPantalla = () => {
+      if (pantalla() === el) {
+        el.classList.add('presentando'); lado.hidden = true; R.zl = 1;
+        setTimeout(() => { modo('libro'); hojas.focus(); }, 120);       // tras el cambio de tamaño
+      } else if (el.classList.contains('presentando')) {
+        el.classList.remove('presentando');
+        const A = R.antes || {};
+        if (A.lado) { lado.hidden = false; minis(); }
+        R.zl = A.zl || 1; setTimeout(() => modo(A.modo || R.modo), 120);
+      }
+    };
+    document.addEventListener('fullscreenchange', alCambiarPantalla);
+    document.addEventListener('webkitfullscreenchange', alCambiarPantalla);
+    if (!(el.requestFullscreen || el.webkitRequestFullscreen)) $('.v-presentar').hidden = true;
+    // imprimir: el PDF mismo si es de este sitio (calidad de imprenta); si no (Zenodo no deja leerlo desde otra web),
+    // las imágenes de las páginas
+    $('.v-imprimir').onclick = async () => {
+      const url = new URL(el.dataset.pdf, location.href);
+      if (url.origin === location.origin) {
+        try {
+          const f = document.createElement('iframe');
+          f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+          f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+          await new Promise((ok, ko) => { f.onload = ok; f.onerror = ko; setTimeout(ko, 20000); f.src = url.href; document.body.appendChild(f); });
+          await new Promise(r => setTimeout(r, 600));        // el visor de PDF del navegador termina de montar
+          f.contentWindow.focus(); f.contentWindow.print();
+          setTimeout(() => f.remove(), 120000);
+          return;
+        } catch (e) { console.info('visor: imprimir con las imágenes (' + (e && e.message || e) + ')'); }
+      }
+      const c = document.createElement('div'); c.className = 'visor-impresion';
+      c.innerHTML = D.paginas.map((P, k) => `<img src="${C}paginas/p${tres(k + 1)}.webp" alt="">`).join('');
+      document.body.appendChild(c); document.body.classList.add('imprimiendo-visor');
+      await Promise.all([...c.querySelectorAll('img')].map(i => i.decode().catch(() => null)));
+      const fin = () => { c.remove(); document.body.classList.remove('imprimiendo-visor'); window.removeEventListener('afterprint', fin); };
+      window.addEventListener('afterprint', fin);
+      window.print();
+    };
     hojas.addEventListener('wheel', e => {          // Ctrl + rueda (o pellizco en el panel táctil) amplía el libro
       if (R.modo !== 'libro' || !e.ctrlKey) return;
       e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
@@ -213,6 +265,8 @@
     };
     el.addEventListener('keydown', e => {
       if (e.target.matches('input')) return;
+      if (el.classList.contains('presentando') && ['ArrowDown', 'Enter'].includes(e.key)) { e.preventDefault(); siguiente(); }
+      if (el.classList.contains('presentando') && e.key === 'ArrowUp') { e.preventDefault(); anterior(); }
       if (R.modo === 'libro' && ['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); siguiente(); }
       if (R.modo === 'libro' && ['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); anterior(); }
     });
@@ -311,7 +365,14 @@
 
     el.classList.add('listo');
     modo(el.dataset.modoInicial || (hojas.clientWidth >= 800 ? 'libro' : 'scroll'));
+    // 4-dic: abrir en una página (data-pagina; los enlaces «📕 p. N» de los blueprints) y API para quien lo llame
+    if (+el.dataset.pagina > 1) ir(+el.dataset.pagina, true);
+    el.visorIr = n => ir(n, true);
   }
 
-  document.querySelectorAll('.visor[data-carpeta]').forEach(el => iniciar(el).catch(e => navegador(el, e.message)));
+  // 4-dic: un visor con data-diferido no arranca solo (oculto mide 0 de ancho): lo arranca su página con
+  // window.visorIniciar(el) cuando lo muestra (blueprints: un visor por idioma, el elegido)
+  const arrancar = el => { if (!el._visor) el._visor = iniciar(el).catch(e => navegador(el, e.message)); return el._visor; };
+  window.visorIniciar = arrancar;
+  document.querySelectorAll('.visor[data-carpeta]:not([data-diferido])').forEach(arrancar);
 })();
