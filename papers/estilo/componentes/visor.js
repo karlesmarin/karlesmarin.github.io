@@ -26,6 +26,29 @@
     const $ = s => el.querySelector(s);
     const hojas = $('.visor-hojas'), lado = $('.visor-lado'), total = D.n;
     const R = { modo: null, ancho: null, zl: 1, actual: 1, s: 0, busca: '', aciertos: [], ia: -1, girando: false };
+    let FICHAS = [];
+    try { FICHAS = JSON.parse(el.dataset.fichas || '[]'); } catch (e) { FICHAS = []; }
+    // 4-dic (Carles, la 2): al pasar sobre una cita, una referencia o una ecuación, el recorte de su destino
+    const previa = (() => {
+      let caja = null, t = null;
+      const ocultar = () => { clearTimeout(t); if (caja) caja.hidden = true; };
+      const mostrar = (a, pag, yd) => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const P = D.paginas[pag - 1]; if (!P) return;
+          if (!caja) { caja = document.createElement('div'); caja.className = 'v-previa'; caja.setAttribute('aria-hidden', 'true'); el.appendChild(caja); }
+          const W = Math.min(560, window.innerWidth - 32), Hc = Math.round(W * 0.34), Hp = W / P.ratio;
+          const arriba = yd != null ? Math.max(0, Math.min(Hp - Hc, yd * Hp - 10)) : 0;
+          caja.style.width = W + 'px'; caja.style.height = Hc + 'px';
+          caja.innerHTML = `<img src="${C}paginas/p${tres(pag)}.webp" alt="" style="width:${W}px;margin-top:${-arriba}px"><span>${esc(el.dataset.rPagina)} ${pag}</span>`;
+          const r = a.getBoundingClientRect(), re = el.getBoundingClientRect();
+          let x = Math.max(8, Math.min(r.left - re.left, re.width - W - 8)), y = r.bottom - re.top + 8;
+          if (r.bottom + Hc + 16 > window.innerHeight) y = r.top - re.top - Hc - 8;
+          caja.style.left = x + 'px'; caja.style.top = y + 'px'; caja.hidden = false;
+        }, 220);
+      };
+      return { mostrar, ocultar };
+    })();
     $('.v-total').textContent = total;
     $('.v-n').max = total;
 
@@ -43,8 +66,23 @@
       for (const [x0, y0, x1, y1, uri, pag, yd] of P.enlaces) {
         const a = document.createElement('a');
         Object.assign(a.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' });
-        if (uri) { a.href = uri; a.target = '_blank'; a.rel = 'noopener'; }
-        else { a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); ir(pag, false, yd); }); }
+        if (uri) { a.href = uri; a.target = '_blank'; a.rel = 'noopener'; a.title = uri; }
+        else {
+          a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); previa.ocultar(); ir(pag, false, yd); });
+          a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && previa.mostrar(a, pag, yd));
+          a.addEventListener('pointerleave', () => previa.ocultar());
+        }
+        en.appendChild(a);
+      }
+      // 4-dic (Carles, la 3): cada enunciado del paper lleva a su ficha del blueprint (data-fichas: [p, x0, y0, x1,
+      // y1, href, título]; los pone quien llama, solo si el PDF es la versión del blueprint)
+      for (const [p, x0, y0, x1, y1, href, tit] of FICHAS) {
+        if (p !== i) continue;
+        const a = document.createElement('a');
+        a.className = 'v-ficha'; a.href = href; a.title = tit;
+        if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+        Object.assign(a.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' });
+        a.addEventListener('click', e => e.stopPropagation());
         en.appendChild(a);
       }
       h.appendChild(en);

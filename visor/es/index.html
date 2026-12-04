@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PDF</title>
+<link rel="stylesheet" href="../../papers/estilo/tokens.css?v=2ef16f3895">
+<link rel="stylesheet" href="../../papers/estilo/base.css?v=ad56fa5e16">
+<link rel="stylesheet" href="../../papers/estilo/componentes/visor.css?v=dee2458ad0">
+<link rel="icon" href="../../papers/assets/diamante.svg" type="image/svg+xml">
+<style>body{overflow:hidden;display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0}.visor{flex:1;height:auto;min-height:0}</style>
+</head><body>
+<div class="visor" data-diferido data-pdf="" data-carpeta="" data-nombre="" data-origen="en" data-destino="es" data-r-libro="📖 Libro" data-r-scroll="☰ Continuo" data-r-pagina="Página" data-r-seleccion="Selección" data-r-descarga="Descargando el modelo de traducción (una vez; después funciona sin conexión)…" data-r-sin-traductor="Este navegador no trae traductor integrado (Chrome 138+ lo tiene, en el equipo)." data-sin-visor="Tu navegador no ha podido mostrar el PDF aquí. Descárgalo:" data-traducir="no" tabindex="-1"><div class="visor-barra"><span class="grupo"><button type="button" class="v-lado" aria-label="Páginas e índice" title="Páginas e índice">▤</button></span><span class="v-titulo"></span><span class="grupo"><button type="button" class="v-ant" aria-label="Anterior" title="Anterior">‹</button><input class="v-n" type="number" min="1" value="1" aria-label="Página"> / <span class="v-total">…</span><button type="button" class="v-sig" aria-label="Siguiente" title="Siguiente">›</button></span><span class="grupo v-grupo-zoom"><button type="button" class="v-menos" aria-label="Reducir" title="Reducir">−</button><span class="v-zoom"></span><button type="button" class="v-mas" aria-label="Ampliar" title="Ampliar">+</button><button type="button" class="v-ancho" aria-label="Ajustar al ancho" title="Ajustar al ancho">↔</button><button type="button" class="v-ajuste" aria-label="Ajustar a la página" title="Ajustar a la página">⤢</button></span><span class="grupo"><button type="button" class="v-modo" aria-label="📖 Libro / ☰ Continuo" title="📖 Libro / ☰ Continuo">☰ Continuo</button><button type="button" class="v-presentar" aria-label="Pantalla completa · flechas o espacio pasan la hoja · Esc sale" title="Pantalla completa · flechas o espacio pasan la hoja · Esc sale">▶ Presentar</button><button type="button" class="v-imprimir" aria-label="Imprimir" title="Imprimir">🖨</button></span><span class="grupo"><input class="v-buscar" type="search" placeholder="Buscar…" aria-label="Buscar…"><span class="v-res"></span></span><span class="grupo"><button type="button" class="v-trad" aria-label="Traducir" title="Traducir">文A Traducir</button><a class="v-bajar" href="" download="">⬇ Descargar</a></span></div><div class="visor-cuerpo"><aside class="visor-lado" hidden aria-label="Páginas e índice"><nav class="v-indice" aria-label="Índice"></nav><div class="v-minis"></div></aside><div class="visor-hojas" tabindex="0"></div><aside class="visor-trad" hidden aria-live="polite"><div class="vt-cab"><span class="vt-titulo"></span><button type="button" class="vt-cerrar" aria-label="×">×</button></div><div class="vt-texto"></div><p class="vt-nota">Traducción automática, sin revisar. Las fórmulas salen como texto plano: léelas en la página.</p></aside></div></div>
+<script type="module" src="../../papers/estilo/componentes/visor.js?v=5f75866dfa"></script>
+<script type="module">
+// visor_sitio.py: la página lectora única. ?d= MD5 del PDF (sus datos en HF), ?pdf= el PDF (descarga, imprimir y el
+// visor del navegador si faltan los datos), ?t= título; #page=N la página
+const q = new URLSearchParams(location.search), V = document.querySelector('.visor');
+let d = q.get('d') || '', pdf = q.get('pdf') || '', tz = '';
+// ?z=<concepto de Zenodo o slug>: la ÚLTIMA versión publicada (visor/ultimas.json, lo escribe publicaciones), en la
+// lengua de la página (visor/es/ → castellano si lo hay)
+if (q.get('z')) {
+  try {
+    const U = await (await fetch(new URL('../ultimas.json', location.href))).json();
+    const e = U[q.get('z')], v = e && (e[document.documentElement.lang] || e.en);
+    if (v) { d = v.d; pdf = v.pdf; tz = e.titulo || ''; }
+  } catch (x) { console.info('visor: sin ultimas.json (' + x.message + ')'); }
+}
+const segura = u => { try { return ['http:', 'https:'].includes(new URL(u, location.href).protocol); } catch (e) { return false; } };
+if (/^[0-9a-f]{32}$/.test(d) && segura(pdf)) {
+  V.dataset.carpeta = 'https://huggingface.co/datasets/karlexmarin/pdf-viewer/resolve/main/papers/' + d + '/';
+  V.dataset.pdf = pdf; V.dataset.nombre = decodeURIComponent(pdf.split(/[?#]/)[0].split('/').pop());
+  const t = q.get('t') || tz || V.dataset.nombre;
+  document.title = t; V.querySelector('.v-titulo').textContent = t;
+  const b = V.querySelector('.v-bajar'); b.href = pdf; b.setAttribute('download', V.dataset.nombre);
+  const p = /page=(\d+)/.exec(location.hash); if (p) V.dataset.pagina = p[1];
+  window.visorIniciar(V);
+  addEventListener('hashchange', () => { const m = /page=(\d+)/.exec(location.hash); if (m && V.visorIr) V.visorIr(+m[1]); });
+} else {
+  V.querySelector('.visor-cuerpo').textContent = 'No PDF given.';
+}
+</script>
+</body></html>
