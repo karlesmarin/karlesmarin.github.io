@@ -1733,6 +1733,32 @@
    "arxiv": "2611.19437"
   },
   {
+   "rec": "24853141",
+   "concepto": "24853140",
+   "slug": "z2m-four-columns",
+   "titulo": "Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-05",
+   "pdf": "Marin_z2M_m4_5_6_7.pdf",
+   "md5": "bbda55059f688d3e4916e03a7514cbdc",
+   "pdf_url": "https://karlesmarin.github.io/papers/z2m-four-columns/Marin_z2M_m4_5_6_7.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/real-algebraic-geometry",
+    "mathematics/combinatorics",
+    "proof/isabelle",
+    "proof/certificates",
+    "lab/browser-labs"
+   ],
+   "serie": "bsr"
+  },
+  {
    "rec": "23860725",
    "concepto": "23778502",
    "slug": "zl-three-blocks",

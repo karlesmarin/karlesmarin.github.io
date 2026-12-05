@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7</title>
+<meta name="description" content="We prove z2M(5,4) = 13, z2M(6,4) = 16 and z2M(7,4) = 19, where z2M is the extended second-order Zarankiewicz number of Qi and Yu (doi:10.5281/zenodo.24156935). With z2M ≥ z2 and the known values of z2, this gives z2M(m,4) = z2(m,4) for m = 5, 6, 7; in particular m = 5 and m = 6, which Qi and Yu …">
+<link rel="canonical" href="https://karlesmarin.github.io/papers/z2m-four-columns/">
+<meta name="citation_title" content="Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7">
+<meta name="citation_author" content="Carles Marín Muñoz">
+<meta name="citation_publication_date" content="2026/12/05">
+<meta name="citation_online_date" content="2026/12/05">
+<meta name="citation_pdf_url" content="https://karlesmarin.github.io/papers/z2m-four-columns/Marin_z2M_m4_5_6_7.pdf">
+<meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/z2m-four-columns/">
+<meta name="citation_doi" content="10.5281/zenodo.24853141">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_technical_report_institution" content="Zenodo">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.24853141">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Zarankiewicz number; second-order Zarankiewicz number; biquadratic forms; sums of squares; SOS rank; computer-assisted proof; certificates; LRAT; Isabelle/HOL">
+<meta name="DC.title" content="Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7">
+<meta name="DC.creator" content="Carles Marín Muñoz">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.24853141">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7">
+<meta property="og:url" content="https://karlesmarin.github.io/papers/z2m-four-columns/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/papers.css?v=8a5b73bc">
+<link rel="icon" href="../assets/diamante.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/diamante-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/diamante-180.png">
+<meta property="og:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta property="og:image:alt" content="Five glowing panels joined by a thread of light: mathematics, physics, computing, a browser lab and a machine-checked proof. Between the panels, blue diamonds linked by rainbows; above, the words: Under different disguises, it is all deeply connected.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta name="theme-color" content="#0b1433">
+<meta name="color-scheme" content="light dark">
+</head>
+<body class="paper-page" style="--h:186">
+<a class="skip" href="#abstract">Skip to abstract</a>
+<header class="band">
+  <div class="band-in">
+    <nav class="crumbs"><a href="../">← All papers</a><span aria-hidden="true">·</span><a href="https://karlesmarin.github.io/blueprints/"><span class="te" aria-hidden="true">🏛️</span> Atlas of blueprints</a></nav>
+    <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Mathematics" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12.00,2.80 17.91,4.95 21.06,10.40 19.97,16.60 15.15,20.65 8.85,20.65 4.03,16.60 2.94,10.40 6.09,4.95" stroke-width="1.5"/><path d="M12.00 2.80L21.06 10.40M12.00 2.80L19.97 16.60M12.00 2.80L15.15 20.65M12.00 2.80L8.85 20.65M12.00 2.80L4.03 16.60M12.00 2.80L2.94 10.40" stroke-width="1" opacity=".85"/></svg></span>Mathematics</p>
+    <h1>Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7</h1>
+    <p class="authors">Carles Marín Muñoz</p>
+    <p class="facts"><time datetime="2026-12-05">2026-12-05</time><span>Version 1</span><span>DOI <a href="https://doi.org/10.5281/zenodo.24853141">10.5281/zenodo.24853141</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="tags"><span class="tag" style="--h:186"><span class="te" aria-hidden="true">🧮</span> Sums of squares &amp; real algebraic geometry</span><span class="tag" style="--h:186"><span class="te" aria-hidden="true">🕸️</span> Combinatorics &amp; graphs</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🦉</span> Isabelle/HOL</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">📜</span> Certificates (exact, SAT/SMT)</span><span class="tag" style="--h:334"><span class="te" aria-hidden="true">🧪</span> Labs in the browser</span><span class="tag tag-serie"><span class="te" aria-hidden="true">🧮</span> Biquadratic sums of squares (BSR)</span></p>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf" href="leer/" title="PDF, 641 kB"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.24853141" rel="noopener" title="10.5281/zenodo.24853141"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo" href="https://zenodo.org/records/24853141" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a><a class="pill pill-blueprint" href="https://karlesmarin.github.io/blueprints/z2m-four-columns/" rel="noopener"><span class="pi" aria-hidden="true">📘</span>Blueprint</a><a class="pill pill-labs" href="https://karlesmarin.github.io/blueprints/z2m-four-columns/index.html?lab=thm:main" rel="noopener" title="Interactive labs of the blueprint"><span class="pi" aria-hidden="true">🧪</span>Labs (2)</a><a class="pill pill-formal" href="https://github.com/karlesmarin/formalizations/tree/main/Isabelle/Z2MSkeletons" rel="noopener" title="Formalization in karlesmarin/formalizations"><span class="pi" aria-hidden="true">🔬</span>Isabelle</a><a class="pill pill-es" href="leer/es/" title="Marin_z2M_m4_5_6_7_es.pdf"><span class="pi" aria-hidden="true">🇪🇸</span>Español</a></nav>
+  </div>
+</header>
+<main class="paper-main">
+  <section id="abstract" class="abstract">
+    <h2>Abstract</h2>
+    <p>We prove z<sub>2M</sub>(5,4) = 13, z<sub>2M</sub>(6,4) = 16 and z<sub>2M</sub>(7,4) = 19, where z<sub>2M</sub> is the extended second-order Zarankiewicz number of Qi and Yu (doi:10.5281/zenodo.24156935). With z<sub>2M</sub> ≥ z<sub>2</sub> and the known values of z<sub>2</sub>, this gives z<sub>2M</sub>(m,4) = z<sub>2</sub>(m,4) for m = 5, 6, 7; in particular m = 5 and m = 6, which Qi and Yu proposed as candidates for z<sub>2M</sub>(m,4) &gt; z<sub>2</sub>(m,4), are not.</p><p>The proofs are computer-assisted, and each computational step comes with certificates that can be checked without the search code. For m = 5, a standalone checker in exact arithmetic verifies that 198 reducibility certificates of five kinds (quadratic relations, rational Gram matrices, non-extreme Gram matrices, subgrid bounds and interval Krawczyk witnesses) cover all 225 855 star forests; it checks 176 of the certificates itself, and for the other 22 (interval certificates) it calls our own validator, included in the deposit. The case m = 6 follows from m = 5 by deleting a row. For m = 7, a SAT refutation with 108 certified forbidden motifs has an LRAT proof accepted by cake_lpr and lrat-check, and a standalone checker regenerates its clauses and checks every motif certificate. The proof is partly formalised in Isabelle/HOL: the general lemmas, 176 of the 198 certificates for m = 5 (6 of them conditional on BSR(a,2) ≤ a + 1), and the reduction of m = 6 to m = 5. The rest is checked by standalone checkers that do not rely on the search code, among them our own interval and algebraic validators, and the proof uses BSR(a,2) ≤ a + 1 (from Blekherman, Plaumann, Sinn and Vinzant) and the known values of z<sub>2</sub>. Section 7 of the note says exactly which part rests on what, and Section 8 lists open questions, among them z<sub>2M</sub>(8,4).</p><p>Files: the note (PDF) and its Spanish translation (PDF; the English version is the reference); z2M_m4_reproduction.zip with the certificates, the two checkers, our validators, the Isabelle/HOL sessions, the LaTeX sources, the output of the checkers and their negative controls, and SHA-256 sums; z2M_7x4_formula_and_lrat.zip with the 7 × 4 formula and its LRAT proof. I worked with an AI assistant.</p><p><strong>Blueprint.</strong> Every statement of the note, its proof, the Isabelle/HOL formalization of each step and two interactive labs: <a href="https://karlesmarin.github.io/blueprints/z2m-four-columns/" rel="noopener">https://karlesmarin.github.io/blueprints/z2m-four-columns/</a></p>
+  </section>
+  <section class="fulltext">
+    <h2>Full text</h2>
+    <p class="pills"><a class="pill pill-pdf big" href="leer/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">📕</span>Read the PDF (641 kB)</a><a class="pill pill-dl" href="Marin_z2M_m4_5_6_7.pdf" download type="application/pdf"><span class="pi" aria-hidden="true">⬇</span>Download PDF (641 kB)</a></p>
+    <p class="note">Identical to the file Marin_z2M_m4_5_6_7.pdf of the Zenodo record (same MD5 checksum).</p>
+  </section>
+  <section class="cite">
+    <h2>Cite</h2>
+    <p>Carles Marín Muñoz, Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7. Zenodo, 2026. doi:10.5281/zenodo.24853141</p>
+    <details><summary>BibTeX</summary><pre>@misc{Carles2026exact,
+  author    = {Carles Marín Muñoz},
+  title     = {Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24853141},
+  url       = {https://doi.org/10.5281/zenodo.24853141}
+}</pre></details>
+  </section>
+  <nav class="pager" aria-label="More papers"><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../dyck-divisors-general-a/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">How Many Dyck Words Do the Divisors of an Integer Make? IV. Central Rigidity and the Exact Primary Ambiguity Profile for General a</span></a></nav>
+</main>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/24853141">Zenodo</a></p></footer>
+</body>
+</html>
