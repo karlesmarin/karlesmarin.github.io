@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies</title>
+<meta name="description" content="Can a receiver keep a quoted “2 + 2 = 5” from becoming an accepted arithmetic claim? SYNAPSE v2 replaces the confidence-led rule of v1 with typed evidence computed at the receiver. In paired pilot c01, the confidence-only arm accepted 24/24 contract-invalid fixtures and the evidence arm 1/24; the …">
+<link rel="canonical" href="https://karlesmarin.github.io/papers/synapse-v2-receiver-computed-evidence-profiles-in-three/">
+<meta name="citation_title" content="SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies">
+<meta name="citation_author" content="Carles Marín Muñoz">
+<meta name="citation_publication_date" content="2026/12/05">
+<meta name="citation_online_date" content="2026/12/05">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/24860296/files/synapse_v2.pdf?download=1">
+<meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/synapse-v2-receiver-computed-evidence-profiles-in-three/">
+<meta name="citation_doi" content="10.5281/zenodo.24860296">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_technical_report_institution" content="Zenodo">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.24860296">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="agent handoffs; evidence receipts; selective prediction; abstention; reproducible evaluation; multi-agent systems; Lean 4">
+<meta name="DC.title" content="SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies">
+<meta name="DC.creator" content="Carles Marín Muñoz">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.24860296">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies">
+<meta property="og:url" content="https://karlesmarin.github.io/papers/synapse-v2-receiver-computed-evidence-profiles-in-three/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/papers.css?v=8a5b73bc">
+<link rel="icon" href="../assets/diamante.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/diamante-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/diamante-180.png">
+<meta property="og:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta property="og:image:alt" content="Five glowing panels joined by a thread of light: mathematics, physics, computing, a browser lab and a machine-checked proof. Between the panels, blue diamonds linked by rainbows; above, the words: Under different disguises, it is all deeply connected.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta name="theme-color" content="#0b1433">
+<meta name="color-scheme" content="light dark">
+</head>
+<body class="paper-page" style="--h:268">
+<a class="skip" href="#abstract">Skip to abstract</a>
+<header class="band">
+  <div class="band-in">
+    <nav class="crumbs"><a href="../">← All papers</a><span aria-hidden="true">·</span><a href="https://karlesmarin.github.io/blueprints/"><span class="te" aria-hidden="true">🏛️</span> Atlas of blueprints</a></nav>
+    <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Computing · AI-LLM" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="1"><rect x="3.0" y="3.0" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="6.7" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="6.7" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="10.4" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="10.4" width="3.1" height="3.1" rx=".5" /><rect x="10.4" y="10.4" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="14.1" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="14.1" width="3.1" height="3.1" rx=".5" /><rect x="10.4" y="14.1" width="3.1" height="3.1" rx=".5" /><rect x="14.1" y="14.1" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="10.4" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="14.1" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="17.8" y="17.8" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/></g></svg></span>Computing · AI-LLM</p>
+    <h1>SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies</h1>
+    <p class="authors">Carles Marín Muñoz</p>
+    <p class="facts"><time datetime="2026-12-05">2026-12-05</time><span>Version 2.0</span><span>DOI <a href="https://doi.org/10.5281/zenodo.24860296">10.5281/zenodo.24860296</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="tags"><span class="tag" style="--h:268"><span class="te" aria-hidden="true">🧠</span> Multi-agent &amp; cognitive architectures</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🔬</span> Lean 4</span></p>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf" href="leer/" title="PDF on Zenodo, 404 kB"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.24860296" rel="noopener" title="10.5281/zenodo.24860296"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo" href="https://zenodo.org/records/24860296" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a><a class="pill pill-es" href="leer/es/" title="synapse_v2_es.pdf"><span class="pi" aria-hidden="true">🇪🇸</span>Español</a></nav>
+  </div>
+</header>
+<main class="paper-main">
+  <section id="abstract" class="abstract">
+    <h2>Abstract</h2>
+    <p>Can a receiver keep a quoted “2 + 2 = 5” from becoming an accepted arithmetic claim? SYNAPSE v2 replaces the confidence-led rule of v1 with typed evidence computed at the receiver. In paired pilot c01, the confidence-only arm accepted 24/24 contract-invalid fixtures and the evidence arm 1/24; the latter accepted only 1/7 valid fixtures, below the locally fixed 25% floor. A retrospective audit found 0/64 fully traceable B/C receipts in the main view. In c02, bounded recomputation accepted 7/13 valid fixtures (1/7 old, 6/6 directed) but left the old citation error unchanged. In c03, a bounded arithmetic-document check corrected that error: it accepted 122/122 true and 0/139 false claims in a hidden-seed synthetic cohort and a small hidden handwritten cohort; two false claims were inconclusive. A Lean model checks five properties of the historical decision rule. These constructed studies do not test research theorems or estimate reliability on independent agent traffic.</p><p><strong>Relation to version 1.</strong> This version is a correction and extension of SYNAPSE v1. The v1 Table 1 (Monte Carlo safety, false-positive, latency and token-overhead figures) is withdrawn: no executable protocol or episode records support it. The ill-typed Equation (4) of v1 is discussed in Section 2.</p><p><strong>Files.</strong> synapse_v2.pdf (English), synapse_v2_es.pdf (Spanish), and synapse_v2_data.zip: run data for c01–c03, study plans, the observational case, the Lean models and build_data.py, which checks the published bytes and regenerates every count of the paper (metrics.tex) from the ZIP.</p><p><strong>AI assistance.</strong> I worked with AI assistants on code inspection, literature search, experiment design and drafting. They are not coauthors.</p>
+  </section>
+  <section class="fulltext">
+    <h2>Full text</h2>
+    <p class="pills"><a class="pill pill-pdf big" href="leer/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">📕</span>Read the PDF (404 kB)</a><a class="pill pill-dl" href="https://zenodo.org/records/24860296/files/synapse_v2.pdf?download=1" download type="application/pdf"><span class="pi" aria-hidden="true">⬇</span>Download PDF (404 kB)</a></p>
+    <p class="note">The PDF is served by Zenodo.</p>
+  </section>
+  <section class="cite">
+    <h2>Cite</h2>
+    <p>Carles Marín Muñoz, SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies. Zenodo, 2026. doi:10.5281/zenodo.24860296</p>
+    <details><summary>BibTeX</summary><pre>@misc{Carles2026synapse,
+  author    = {Carles Marín Muñoz},
+  title     = {SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24860296},
+  url       = {https://doi.org/10.5281/zenodo.24860296}
+}</pre></details>
+  </section>
+  <nav class="pager" aria-label="More papers"><a class="pager-prev" href="../self-similar-blowup/" rel="prev"><span class="pager-dir">← Previous paper</span><span class="pager-title">Instability order and the selection mechanism of self-similar blowup in the Sabra shell model, and a family-type dichotomy of blowup universality</span></a><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../transformers-attend-I-full/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">How Transformers Attend — Part I: Measured Profiles, Conditional Power-Law Models, and an Evidence Audit</span></a></nav>
+</main>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/24860296">Zenodo</a></p></footer>
+</body>
+</html>

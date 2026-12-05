@@ -1486,6 +1486,28 @@
    "serie": "ghu"
   },
   {
+   "rec": "24860296",
+   "concepto": "18614898",
+   "slug": "synapse-v2-receiver-computed-evidence-profiles-in-three",
+   "titulo": "SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-05",
+   "pdf": "synapse_v2.pdf",
+   "md5": "7c7c5dbba86c4a714b7618b9d6ed6489",
+   "pdf_url": "https://zenodo.org/records/24860296/files/synapse_v2.pdf?download=1",
+   "areas": [
+    "computing",
+    "proof"
+   ],
+   "subareas": [
+    "computing/multi-agent",
+    "proof/lean"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "23121105",
    "concepto": "20862821",
    "slug": "tonnetz-spectrum",
@@ -1742,7 +1764,7 @@
    ],
    "fecha": "2026-12-05",
    "pdf": "Marin_z2M_m4_5_6_7.pdf",
-   "md5": "bbda55059f688d3e4916e03a7514cbdc",
+   "md5": "73ce361ac47b7426f05149a15f18a405",
    "pdf_url": "https://karlesmarin.github.io/papers/z2m-four-columns/Marin_z2M_m4_5_6_7.pdf",
    "areas": [
     "mathematics",

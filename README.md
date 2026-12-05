@@ -34,7 +34,7 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (77)
+## 📚 All papers (78)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
@@ -124,10 +124,11 @@
 </details>
 
 <details>
-<summary><b>🤖 Computing · AI-LLM</b> · 8</summary>
+<summary><b>🤖 Computing · AI-LLM</b> · 9</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-12-05 | 📄 [SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies](https://karlesmarin.github.io/papers/synapse-v2-receiver-computed-evidence-profiles-in-three/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24860296) |
 | 2026-11-19 | 📐 [How Transformers Attend — Part I: Measured Profiles, Conditional Power-Law Models, and an Evidence Audit](https://karlesmarin.github.io/papers/transformers-attend-I-full/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24379538) · [📘 blueprint](https://karlesmarin.github.io/blueprints/transformers-attend-I-full/) · [🧪 labs](https://karlesmarin.github.io/blueprints/transformers-attend-I-full/index.html?lab=def:dead_active) |
 | 2026-07-10 | 🤖 [A Machine-Checked Backbone for the Thermodynamic Attention Framework: Lean/Mathlib Identities, Zero Sorries, and the Errata the Prover Caught](https://karlesmarin.github.io/papers/attention-lean-backbone/) | [🔗 DOI](https://doi.org/10.5281/zenodo.21299266) |
 | 2026-07-10 | 🤖 [Predicting How Transformers Attend, Part III: From Attention to Residual Computation — Separating Transport, Writing, and Commitment](https://karlesmarin.github.io/papers/transformers-attend-III/) | [🔗 DOI](https://doi.org/10.5281/zenodo.21288264) |
