@@ -1781,6 +1781,31 @@
    "serie": "bsr"
   },
   {
+   "rec": "24889243",
+   "concepto": "24889242",
+   "slug": "z2m-weighted-5x4",
+   "titulo": "Weighted displays in the 5 × 4 second-order Zarankiewicz problem: 25 of the 29 residual classes have length at most 13 for every weight",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-06",
+   "pdf": "Marin_z2Mw_5_4.pdf",
+   "md5": "61bd11922cbd3a3c3933e797c58caee0",
+   "pdf_url": "https://karlesmarin.github.io/papers/z2m-weighted-5x4/Marin_z2Mw_5_4.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/real-algebraic-geometry",
+    "mathematics/combinatorics",
+    "proof/lean",
+    "lab/browser-labs"
+   ],
+   "serie": "bsr"
+  },
+  {
    "rec": "23860725",
    "concepto": "23778502",
    "slug": "zl-three-blocks",

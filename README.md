@@ -34,15 +34,16 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (78)
+## 📚 All papers (79)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
 <details open>
-<summary><b>🔷 Mathematics</b> · 52</summary>
+<summary><b>🔷 Mathematics</b> · 53</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-12-06 | 🧮 [Weighted displays in the 5 × 4 second-order Zarankiewicz problem: 25 of the 29 residual classes have length at most 13 for every weight](https://karlesmarin.github.io/papers/z2m-weighted-5x4/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24889243) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/index.html?lab=lem:fusion) |
 | 2026-12-05 | 🧮 [Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7](https://karlesmarin.github.io/papers/z2m-four-columns/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24853141) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-four-columns/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-four-columns/index.html?lab=thm:main) |
 | 2026-12-02 | 🔢 [How Many Dyck Words Do the Divisors of an Integer Make? IV. Central Rigidity and the Exact Primary Ambiguity Profile for General a](https://karlesmarin.github.io/papers/dyck-divisors-general-a/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24754343) · [📘 blueprint](https://karlesmarin.github.io/blueprints/dyck-divisors-general-a/) · [🧪 labs](https://karlesmarin.github.io/blueprints/dyck-divisors-general-a/index.html?lab=thm:K3) |
 | 2026-12-01 | 🔢 [How Many Dyck Words Do the Divisors of an Integer Make? III. A Three-Step Law and the Exact Ambiguity Profile for a=2](https://karlesmarin.github.io/papers/dyck-divisors-profile/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24699411) · [📘 blueprint](https://karlesmarin.github.io/blueprints/dyck-divisors-profile/) · [🧪 labs](https://karlesmarin.github.io/blueprints/dyck-divisors-profile/index.html?lab=thm:exact) |
