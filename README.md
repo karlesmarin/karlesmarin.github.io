@@ -39,10 +39,11 @@
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
 <details open>
-<summary><b>🔷 Mathematics</b> · 53</summary>
+<summary><b>🔷 Mathematics</b> · 54</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-12-09 | 🌀 [Zagier's windmill counts classes of binary quadratic forms](https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24993578) · [📘 blueprint](https://karlesmarin.github.io/blueprints/zagier-windmill/) · [🧪 labs](https://karlesmarin.github.io/blueprints/zagier-windmill/index.html?lab=thm:fold) |
 | 2026-12-06 | 🧮 [Weighted displays in the 5 × 4 second-order Zarankiewicz problem: 25 of the 29 residual classes have length at most 13 for every weight](https://karlesmarin.github.io/papers/z2m-weighted-5x4/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24889243) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/index.html?lab=lem:fusion) |
 | 2026-12-05 | 🧮 [Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7](https://karlesmarin.github.io/papers/z2m-four-columns/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24853141) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-four-columns/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-four-columns/index.html?lab=thm:main) |
 | 2026-12-02 | 🔢 [How Many Dyck Words Do the Divisors of an Integer Make? IV. Central Rigidity and the Exact Primary Ambiguity Profile for General a](https://karlesmarin.github.io/papers/dyck-divisors-general-a/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24754343) · [📘 blueprint](https://karlesmarin.github.io/blueprints/dyck-divisors-general-a/) · [🧪 labs](https://karlesmarin.github.io/blueprints/dyck-divisors-general-a/index.html?lab=thm:K3) |
@@ -138,15 +139,6 @@
 | 2026-05-01 | 🤖 [Predicting How Transformers Attend, Part II: A Six-Axis Decomposition with the Learned Imprint ν = -1/(2π), Sink-Dominated Precision Boundaries, Bimodal Phase Structure, and Honest Revisions](https://karlesmarin.github.io/papers/transformers-attend-II/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19960573) |
 | 2026-03-24 | 📄 [Universal Specialization-Coordination Structure in Language Model Training](https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19199838) |
 | 2026-03-23 | 📄 [Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study](https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19194911) |
-
-</details>
-
-<details>
-<summary><b>✅ Proof · Formalizations</b> · 1</summary>
-
-| Date | Paper | Links |
-|---|---|---|
-| 2026-12-09 | 📄 [Zagier's windmill counts classes of binary quadratic forms](https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24993578) |
 
 </details>
 

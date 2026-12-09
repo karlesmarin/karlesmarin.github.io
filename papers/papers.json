@@ -1818,10 +1818,13 @@
    "md5": "29e71d6e6dd5b827075978423dbdcd8e",
    "pdf_url": "https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/Marin_windmill_classes.pdf",
    "areas": [
+    "mathematics",
     "proof"
    ],
    "subareas": [
-    "proof/lean"
+    "mathematics/number-theory",
+    "proof/lean",
+    "lab/browser-labs"
    ],
    "serie": ""
   },
