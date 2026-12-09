@@ -1806,6 +1806,26 @@
    "serie": "bsr"
   },
   {
+   "rec": "24993578",
+   "concepto": "24993577",
+   "slug": "zagier-s-windmill-counts-classes-of-binary-quadratic-forms",
+   "titulo": "Zagier's windmill counts classes of binary quadratic forms",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-09",
+   "pdf": "Marin_windmill_classes.pdf",
+   "md5": "29e71d6e6dd5b827075978423dbdcd8e",
+   "pdf_url": "https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/Marin_windmill_classes.pdf",
+   "areas": [
+    "proof"
+   ],
+   "subareas": [
+    "proof/lean"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "23860725",
    "concepto": "23778502",
    "slug": "zl-three-blocks",

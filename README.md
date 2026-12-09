@@ -34,7 +34,7 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (79)
+## 📚 All papers (80)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
@@ -138,6 +138,15 @@
 | 2026-05-01 | 🤖 [Predicting How Transformers Attend, Part II: A Six-Axis Decomposition with the Learned Imprint ν = -1/(2π), Sink-Dominated Precision Boundaries, Bimodal Phase Structure, and Honest Revisions](https://karlesmarin.github.io/papers/transformers-attend-II/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19960573) |
 | 2026-03-24 | 📄 [Universal Specialization-Coordination Structure in Language Model Training](https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19199838) |
 | 2026-03-23 | 📄 [Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study](https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19194911) |
+
+</details>
+
+<details>
+<summary><b>✅ Proof · Formalizations</b> · 1</summary>
+
+| Date | Paper | Links |
+|---|---|---|
+| 2026-12-09 | 📄 [Zagier's windmill counts classes of binary quadratic forms](https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24993578) |
 
 </details>
 

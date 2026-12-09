@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zagier&#x27;s windmill counts classes of binary quadratic forms</title>
+<meta name="description" content="Zagier&#x27;s one-sentence proof that every prime p ≡ 1 (mod 4) is a sum of two squares uses two involutions on the finite set S(n) = {(x,y,z) positive integers: x2 + 4yz = n}: the transposition τ and the windmill ω. Only the parity of their fixed points is used. We show that their composite g = ω∘τ is …">
+<link rel="canonical" href="https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/">
+<meta name="citation_title" content="Zagier&#x27;s windmill counts classes of binary quadratic forms">
+<meta name="citation_author" content="Carles Marín Muñoz">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_online_date" content="2026/12/09">
+<meta name="citation_pdf_url" content="https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/Marin_windmill_classes.pdf">
+<meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/">
+<meta name="citation_doi" content="10.5281/zenodo.24993578">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_technical_report_institution" content="Zenodo">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.24993578">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Zagier&#x27;s one-sentence proof; windmill involution; binary quadratic forms; class number; reduction theory; Farey map; Lean 4">
+<meta name="DC.title" content="Zagier&#x27;s windmill counts classes of binary quadratic forms">
+<meta name="DC.creator" content="Carles Marín Muñoz">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.24993578">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zagier&#x27;s windmill counts classes of binary quadratic forms">
+<meta property="og:url" content="https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/papers.css?v=8a5b73bc">
+<link rel="icon" href="../assets/diamante.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/diamante-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/diamante-180.png">
+<meta property="og:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta property="og:image:alt" content="Five glowing panels joined by a thread of light: mathematics, physics, computing, a browser lab and a machine-checked proof. Between the panels, blue diamonds linked by rainbows; above, the words: Under different disguises, it is all deeply connected.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta name="theme-color" content="#0b1433">
+<meta name="color-scheme" content="light dark">
+</head>
+<body class="paper-page" style="--h:148">
+<a class="skip" href="#abstract">Skip to abstract</a>
+<header class="band">
+  <div class="band-in">
+    <nav class="crumbs"><a href="../">← All papers</a><span aria-hidden="true">·</span><a href="https://karlesmarin.github.io/blueprints/"><span class="te" aria-hidden="true">🏛️</span> Atlas of blueprints</a></nav>
+    <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Proof · Formalizations" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-width="1.7"/><path d="M7.6 12.3L10.6 15.3L16.6 9" stroke-width="2"/></svg></span>Proof · Formalizations</p>
+    <h1>Zagier&#x27;s windmill counts classes of binary quadratic forms</h1>
+    <p class="authors">Carles Marín Muñoz</p>
+    <p class="facts"><time datetime="2026-12-09">2026-12-09</time><span>Version 1</span><span>DOI <a href="https://doi.org/10.5281/zenodo.24993578">10.5281/zenodo.24993578</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="tags"><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🔬</span> Lean 4</span></p>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf" href="leer/" title="PDF, 732 kB"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.24993578" rel="noopener" title="10.5281/zenodo.24993578"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo" href="https://zenodo.org/records/24993578" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a><a class="pill pill-es" href="leer/es/" title="Marin_windmill_classes_es.pdf"><span class="pi" aria-hidden="true">🇪🇸</span>Español</a><a class="pill pill-suplemento" href="https://zenodo.org/records/24993578/files/windmill_classes_supplement.zip?download=1" rel="noopener" download type="application/zip" title="windmill_classes_supplement.zip"><span class="pi" aria-hidden="true">⬇</span>Download ZIP (22 kB)</a></nav>
+  </div>
+</header>
+<main class="paper-main">
+  <section id="abstract" class="abstract">
+    <h2>Abstract</h2>
+    <p>Zagier's one-sentence proof that every prime p ≡ 1 (mod 4) is a sum of two squares uses two involutions on the finite set S(n) = {(x,y,z) positive integers: x<sup>2</sup> + 4yz = n}: the transposition τ and the windmill ω. Only the parity of their fixed points is used. We show that their composite g = ω∘τ is a classical object in disguise: reading a triple as the binary quadratic form yU<sup>2</sup> + xUV − zV<sup>2</sup> of discriminant n, the map g is the inverse of the Farey reduction step of Choie and Zagier on simple forms, folded by the mirror [A,B,C] ↦ [−C,−B,−A].</p><p>As a consequence, for every non-square n ≡ 1 (mod 4) the orbits of g on S(n) correspond to the classes of binary quadratic forms of discriminant n (primitive or not), counted up to the involution [A,B,C] ↦ [−A,B,−C]. For a prime p this gives exactly h(p) orbits, a fact stated without proof by Malter, Schleicher and Zagier (2013). It also gives the criterion Shiu (1996) asked for, to decide whether a point lies on the principal orbit, the length of every orbit from a continued fraction, the special orbits as the wide ambiguous classes, and, with Biró's proof of Yokoi's conjecture, the primes p = k<sup>2</sup> + 4 for which g is transitive.</p><p>The proofs are short and written out in full. The main results on the correspondence between windmill orbits and proper classes of forms are formalised in Lean (repositories karlesmarin/formalizations and karlesmarin/zagier-windmill-lean; the second uses the reduction theory of indefinite forms of the TauCeti project, which is not ours). The passage from classes of forms to Pic is taken from the literature. The counting statements are also confirmed by independent computations for n &lt; 3000. English and Spanish versions.</p><p>I worked with an AI assistant.</p>
+  </section>
+  <section class="fulltext">
+    <h2>Full text</h2>
+    <p class="pills"><a class="pill pill-pdf big" href="leer/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">📕</span>Read the PDF (732 kB)</a><a class="pill pill-dl" href="Marin_windmill_classes.pdf" download type="application/pdf"><span class="pi" aria-hidden="true">⬇</span>Download PDF (732 kB)</a></p>
+    <p class="note">Identical to the file Marin_windmill_classes.pdf of the Zenodo record (same MD5 checksum).</p>
+  </section>
+  <section class="cite">
+    <h2>Cite</h2>
+    <p>Carles Marín Muñoz, Zagier&#x27;s windmill counts classes of binary quadratic forms. Zenodo, 2026. doi:10.5281/zenodo.24993578</p>
+    <details><summary>BibTeX</summary><pre>@misc{Carles2026zagiers,
+  author    = {Carles Marín Muñoz},
+  title     = {Zagier&#x27;s windmill counts classes of binary quadratic forms},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24993578},
+  url       = {https://doi.org/10.5281/zenodo.24993578}
+}</pre></details>
+  </section>
+  <nav class="pager" aria-label="More papers"><a class="pager-prev" href="../inter-layer-alignment-re-rise-predicts-grokking-in/" rel="prev"><span class="pager-dir">← Previous paper</span><span class="pager-title">Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study</span></a><a class="pager-all" href="../">All papers</a></nav>
+</main>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/24993578">Zenodo</a></p></footer>
+</body>
+</html>
