@@ -430,10 +430,12 @@
    "md5": "0e809451000f6203ee495b09a0fd2c56",
    "pdf_url": "https://karlesmarin.github.io/papers/ducci-ii/ducci_ii.pdf",
    "areas": [
+    "mathematics",
     "proof",
     "lab"
    ],
    "subareas": [
+    "mathematics/number-theory",
     "proof/lean",
     "lab/browser-labs"
    ],
