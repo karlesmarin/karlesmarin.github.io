@@ -925,6 +925,29 @@
    "serie": "music"
   },
   {
+   "rec": "25189922",
+   "concepto": "25189921",
+   "slug": "neutrino-masses-and-majorana-phases-in-a-five-site-inverse",
+   "titulo": "Neutrino Masses and Majorana Phases in a Five-Site Inverse Seesaw: Exact Spectral Reconstruction and Constraints from SU(4) Gauge–Higgs Unification (Part X)",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-14",
+   "pdf": "ghu_x.pdf",
+   "md5": "0a0f4c2d4881bba212b57eedd2b3c619",
+   "pdf_url": "https://karlesmarin.github.io/papers/neutrino-masses-and-majorana-phases-in-a-five-site-inverse/ghu_x.pdf",
+   "areas": [
+    "physics",
+    "proof"
+   ],
+   "subareas": [
+    "physics/gauge-higgs",
+    "proof/lean",
+    "proof/isabelle"
+   ],
+   "serie": "ghu"
+  },
+  {
    "rec": "20693064",
    "concepto": "20693063",
    "slug": "newton-inequalities",
