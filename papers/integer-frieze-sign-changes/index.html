@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integer frieze patterns and Tabachnikov&#x27;s four sign changes</title>
-<meta name="description" content="Tabachnikov asked for which rows the differences between the entries of a row of two frieze patterns of the same width must change sign at least four times along the period, and left open whether this holds for all rows when the entries are positive integers. We show that it does not. For every …">
+<meta name="description" content="Tabachnikov asked for which rows the differences between the entries of a row of two frieze patterns of the same width must change sign at least four times along the period, and left open whether this holds for all rows when the entries are positive integers. I show that it does not, and that it …">
 <link rel="canonical" href="https://karlesmarin.github.io/papers/integer-frieze-sign-changes/">
 <meta name="citation_title" content="Integer frieze patterns and Tabachnikov&#x27;s four sign changes">
 <meta name="citation_author" content="Carles Marín Muñoz">
-<meta name="citation_publication_date" content="2026/10/26">
-<meta name="citation_online_date" content="2026/10/26">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_online_date" content="2026/12/14">
 <meta name="citation_pdf_url" content="https://karlesmarin.github.io/papers/integer-frieze-sign-changes/nota.pdf">
 <meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/integer-frieze-sign-changes/">
-<meta name="citation_doi" content="10.5281/zenodo.23656979">
+<meta name="citation_doi" content="10.5281/zenodo.25210774">
 <meta name="citation_publisher" content="Zenodo">
 <meta name="citation_technical_report_institution" content="Zenodo">
-<meta name="citation_technical_report_number" content="10.5281/zenodo.23656979">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.25210774">
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="frieze patterns; Conway-Coxeter friezes; triangulations of polygons; quiddity; continuants; four-vertex theorem; sign changes; lattice polygons; exhaustive search; Isabelle/HOL; Lean 4; formal verification">
 <meta name="DC.title" content="Integer frieze patterns and Tabachnikov&#x27;s four sign changes">
 <meta name="DC.creator" content="Carles Marín Muñoz">
-<meta name="DC.identifier" content="doi:10.5281/zenodo.23656979">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.25210774">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Integer frieze patterns and Tabachnikov&#x27;s four sign changes">
 <meta property="og:url" content="https://karlesmarin.github.io/papers/integer-frieze-sign-changes/">
@@ -46,36 +46,35 @@
     <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Mathematics" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12.00,2.80 17.91,4.95 21.06,10.40 19.97,16.60 15.15,20.65 8.85,20.65 4.03,16.60 2.94,10.40 6.09,4.95" stroke-width="1.5"/><path d="M12.00 2.80L21.06 10.40M12.00 2.80L19.97 16.60M12.00 2.80L15.15 20.65M12.00 2.80L8.85 20.65M12.00 2.80L4.03 16.60M12.00 2.80L2.94 10.40" stroke-width="1" opacity=".85"/></svg></span>Mathematics</p>
     <h1>Integer frieze patterns and Tabachnikov&#x27;s four sign changes</h1>
     <p class="authors">Carles Marín Muñoz</p>
-    <p class="facts"><time datetime="2026-10-26">2026-10-26</time><span>Version 1</span><span>DOI <a href="https://doi.org/10.5281/zenodo.23656979">10.5281/zenodo.23656979</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="facts"><time datetime="2026-12-14">2026-12-14</time><span>Version 2</span><span>DOI <a href="https://doi.org/10.5281/zenodo.25210774">10.5281/zenodo.25210774</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
     <p class="tags"><span class="tag" style="--h:186"><span class="te" aria-hidden="true">🕸️</span> Combinatorics &amp; graphs</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🔬</span> Lean 4</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🦉</span> Isabelle/HOL</span><span class="tag" style="--h:334"><span class="te" aria-hidden="true">🧪</span> Labs in the browser</span></p>
-    <nav class="pills" aria-label="Links"><a class="pill pill-pdf" href="leer/" title="PDF, 485 kB"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.23656979" rel="noopener" title="10.5281/zenodo.23656979"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo" href="https://zenodo.org/records/23656979" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a><a class="pill pill-blueprint" href="https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/" rel="noopener"><span class="pi" aria-hidden="true">📘</span>Blueprint</a><a class="pill pill-labs" href="https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/index.html?lab=thm:B" rel="noopener" title="Interactive labs of the blueprint"><span class="pi" aria-hidden="true">🧪</span>Labs (2)</a><a class="pill pill-formal" href="https://github.com/karlesmarin/formalizations/tree/main/Isabelle/AFP/Integer_Frieze_Rows" rel="noopener" title="Formalization in karlesmarin/formalizations"><span class="pi" aria-hidden="true">🔬</span>Isabelle + Lean</a><a class="pill pill-es" href="leer/es/" title="nota_es.pdf"><span class="pi" aria-hidden="true">🇪🇸</span>Español</a><a class="pill pill-suplemento" href="https://zenodo.org/records/23656979/files/supplement.zip?download=1" rel="noopener" download type="application/zip" title="supplement.zip"><span class="pi" aria-hidden="true">⬇</span>Download ZIP (39 kB)</a></nav>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf" href="leer/" title="PDF, 763 kB"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.25210774" rel="noopener" title="10.5281/zenodo.25210774"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo" href="https://zenodo.org/records/25210774" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a><a class="pill pill-es" href="leer/es/" title="nota_es.pdf"><span class="pi" aria-hidden="true">🇪🇸</span>Español</a><a class="pill pill-suplemento" href="https://zenodo.org/records/25210774/files/supplement.zip?download=1" rel="noopener" download type="application/zip" title="supplement.zip"><span class="pi" aria-hidden="true">⬇</span>Download ZIP (79 kB)</a></nav>
   </div>
 </header>
 <main class="paper-main">
   <section id="abstract" class="abstract">
     <h2>Abstract</h2>
-    <p>Tabachnikov asked for which rows the differences between the entries of a row of two frieze patterns of the same width must change sign at least four times along the period, and left open whether this holds for all rows when the entries are positive integers. We show that it does not. For every even <span class="tex" data-tex="n \geq 14">n ≥ 14</span> there are two integer (Conway--Coxeter) frieze patterns of width <span class="tex" data-tex="n - 3">n − 3</span> whose middle rows are strictly ordered, and for every odd <span class="tex" data-tex="n \geq 15">n ≥ 15</span> there are two whose rows <span class="tex" data-tex="\lfloor (n-3)/2 \rfloor">⌊(n−3)/2⌋</span> differ with no zero and exactly two sign changes. The second family lies inside the range <span class="tex" data-tex="1 \leq k \leq [w/2]">1 ≤ k ≤ [w/2]</span> in which the question is stated. The differences in both families never vanish, so they are counterexamples however zeros are counted. When zeros may count as sign changes, an exhaustive search shows that <span class="tex" data-tex="14">14</span> is the smallest <span class="tex" data-tex="n">n</span> with strictly ordered rows and <span class="tex" data-tex="15">15</span> the smallest with fewer than four sign changes in a row of the stated range. Both families are verified in Isabelle/HOL for all <span class="tex" data-tex="n">n</span>, and the base pairs also in Lean.</p><p>Companion site (blueprint): <a href="https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/" rel="noopener">https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/</a></p>
+    <p>Tabachnikov asked for which rows the differences between the entries of a row of two frieze patterns of the same width must change sign at least four times along the period, and left open whether this holds for all rows when the entries are positive integers. I show that it does not, and that it fails inside the stated range 1 ≤ k ≤ [w/2] for every n = w + 3 ≥ 15. For every even n ≥ 14 there are two integer (Conway–Coxeter) frieze patterns of width n − 3 whose middle rows are strictly ordered (Theorem A); for every odd n ≥ 15 (Theorem B) and, new in this version, for every even n ≥ 16 (Theorem C), there are two whose rows ⌊(n − 3)/2⌋ differ with no zero and exactly two sign changes. Strict order also occurs below the middle row: for every even n ≥ 22 there are two whose rows ⌊(n − 3)/2⌋ are strictly ordered (Theorem D); for n = 16 there are none. All four families come from one construction (Theorem E): two fans of ears on two fixed edges of a small pair of triangulations, whose rows are read off the seed by bilinearity of the determinant. The differences never vanish, so these are counterexamples however zeros are counted. When zeros may count as sign changes, an exhaustive search shows that 14 is the smallest n with strictly ordered rows, 15 the smallest with fewer than four sign changes in a row of the stated range, and 16 the smallest even n with that property. Theorems A and B are proved in Isabelle/HOL for all n, and their base pairs also in Lean; Theorems C, D and E are proved on paper, the formalization of C is in progress and that of E and D is planned. Rows k = 3, 4, 5 remain open.</p><p><strong>Relation to version 1.</strong> Theorems A and B, Proposition 1 and their proofs are unchanged. New: Theorem C (even n ≥ 16), Theorem D (strict order below the middle row for every even n ≥ 22) and Theorem E (two fans of ears), with complete written proofs, every step checked symbolically and the families exactly up to t = 40; Corollary 1(a) for every n ≥ 15; a failure in row 6 at n = 17 (Remark 3); and a section of open questions.</p><p><strong>Files.</strong> nota.pdf (English), nota_es.pdf (Spanish), sources.zip (LaTeX and figures) and supplement.zip (the programs of the searches and of the checks with their complete outputs; the even case in the folder even/). Companion site (blueprint): <a href="https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/" rel="noopener">https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/</a>.</p>
   </section>
   <section class="fulltext">
     <h2>Full text</h2>
-    <p class="pills"><a class="pill pill-pdf big" href="leer/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">📕</span>Read the PDF (485 kB)</a><a class="pill pill-dl" href="nota.pdf" download type="application/pdf"><span class="pi" aria-hidden="true">⬇</span>Download PDF (485 kB)</a></p>
+    <p class="pills"><a class="pill pill-pdf big" href="leer/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">📕</span>Read the PDF (763 kB)</a><a class="pill pill-dl" href="nota.pdf" download type="application/pdf"><span class="pi" aria-hidden="true">⬇</span>Download PDF (763 kB)</a></p>
     <p class="note">Identical to the file nota.pdf of the Zenodo record (same MD5 checksum).</p>
   </section>
   <section class="cite">
     <h2>Cite</h2>
-    <p>Carles Marín Muñoz, Integer frieze patterns and Tabachnikov&#x27;s four sign changes. Zenodo, 2026. doi:10.5281/zenodo.23656979</p>
+    <p>Carles Marín Muñoz, Integer frieze patterns and Tabachnikov&#x27;s four sign changes. Zenodo, 2026. doi:10.5281/zenodo.25210774</p>
     <details><summary>BibTeX</summary><pre>@misc{Carles2026integer,
   author    = {Carles Marín Muñoz},
   title     = {Integer frieze patterns and Tabachnikov&#x27;s four sign changes},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23656979},
-  url       = {https://doi.org/10.5281/zenodo.23656979}
+  doi       = {10.5281/zenodo.25210774},
+  url       = {https://doi.org/10.5281/zenodo.25210774}
 }</pre></details>
   </section>
-  <nav class="pager" aria-label="More papers"><a class="pager-prev" href="../zl-three-blocks/" rel="prev"><span class="pager-dir">← Previous paper</span><span class="pager-title">Why three blocks? The limited augmented Zarankiewicz number in fixed width</span></a><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../inversion-height-two/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">Inversion height two in the free field of the free group: strict hierarchies and a non-membership criterion</span></a></nav>
+  <nav class="pager" aria-label="More papers"><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../ducci-ii/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">Ducci Sequences: Shifts, Densities and Period Spectra. Part II</span></a></nav>
 </main>
-<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/23656979">Zenodo</a></p></footer>
-<script src="../assets/tex.js?v=8eb55136" defer></script>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/25210774">Zenodo</a></p></footer>
 </body>
 </html>

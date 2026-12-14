@@ -421,13 +421,13 @@
    "rec": "25196170",
    "concepto": "25196169",
    "slug": "ducci-ii",
-   "titulo": "Ducci Sequences: Shifts, Densities and Period Spectra",
+   "titulo": "Ducci Sequences: Shifts, Densities and Period Spectra. Part II",
    "autores": [
     "Carles Marín Muñoz"
    ],
    "fecha": "2026-12-14",
    "pdf": "ducci_ii.pdf",
-   "md5": "0e809451000f6203ee495b09a0fd2c56",
+   "md5": "5726f98126e43835271ff9ffa5a27b67",
    "pdf_url": "https://karlesmarin.github.io/papers/ducci-ii/ducci_ii.pdf",
    "areas": [
     "mathematics",
@@ -438,6 +438,26 @@
     "mathematics/number-theory",
     "proof/lean",
     "lab/browser-labs"
+   ],
+   "serie": ""
+  },
+  {
+   "rec": "25209420",
+   "concepto": "25209419",
+   "slug": "ducci-iii",
+   "titulo": "Densities of Ducci Shifts. Part III",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-14",
+   "pdf": "ducci_iii_en.pdf",
+   "md5": "9d6a3471afa79f9520374185fbff8f64",
+   "pdf_url": "https://karlesmarin.github.io/papers/ducci-iii/ducci_iii_en.pdf",
+   "areas": [
+    "proof"
+   ],
+   "subareas": [
+    "proof/lean"
    ],
    "serie": ""
   },
@@ -766,16 +786,16 @@
    "serie": "music"
   },
   {
-   "rec": "23656979",
+   "rec": "25210774",
    "concepto": "23656978",
    "slug": "integer-frieze-sign-changes",
    "titulo": "Integer frieze patterns and Tabachnikov's four sign changes",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-10-26",
+   "fecha": "2026-12-14",
    "pdf": "nota.pdf",
-   "md5": "4607677eabe6d7e081c3195c764a87cb",
+   "md5": "5a39de7db4a5ce0ac77ecae652026c1b",
    "pdf_url": "https://karlesmarin.github.io/papers/integer-frieze-sign-changes/nota.pdf",
    "areas": [
     "mathematics",

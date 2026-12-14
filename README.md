@@ -34,7 +34,7 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (83)
+## 📚 All papers (84)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
@@ -43,7 +43,8 @@
 
 | Date | Paper | Links |
 |---|---|---|
-| 2026-12-14 | 🔄 [Ducci Sequences: Shifts, Densities and Period Spectra](https://karlesmarin.github.io/papers/ducci-ii/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25196170) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-ii/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-ii/index.html?lab=thm:rad) |
+| 2026-12-14 | 📄 [Integer frieze patterns and Tabachnikov's four sign changes](https://karlesmarin.github.io/papers/integer-frieze-sign-changes/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25210774) |
+| 2026-12-14 | 🔄 [Ducci Sequences: Shifts, Densities and Period Spectra. Part II](https://karlesmarin.github.io/papers/ducci-ii/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25196170) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-ii/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-ii/index.html?lab=thm:rad) |
 | 2026-12-14 | 🔄 [Frobenius, Cyclic Shifts and the Arithmetic of H-Closed Ducci Sequences. Part I](https://karlesmarin.github.io/papers/ducci-h-closed/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25168975) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-h-closed/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-h-closed/index.html?lab=prop:crit) |
 | 2026-12-09 | 🌀 [Zagier's windmill counts classes of binary quadratic forms](https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24993578) · [📘 blueprint](https://karlesmarin.github.io/blueprints/zagier-windmill/) · [🧪 labs](https://karlesmarin.github.io/blueprints/zagier-windmill/index.html?lab=thm:fold) |
 | 2026-12-06 | 🧮 [Weighted displays in the 5 × 4 second-order Zarankiewicz problem: 25 of the 29 residual classes have length at most 13 for every weight](https://karlesmarin.github.io/papers/z2m-weighted-5x4/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24889243) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/index.html?lab=lem:fusion) |
@@ -62,7 +63,6 @@
 | 2026-11-08 | 🧮 [For m ≥ 2, every m×3 biquadratic sum of squares is a sum of 2m squares](https://karlesmarin.github.io/papers/bsr-width-three/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24051362) · [📘 blueprint](https://karlesmarin.github.io/blueprints/bsr-width-three/) · [🧪 labs](https://karlesmarin.github.io/blueprints/bsr-width-three/index.html?lab=thm:main) |
 | 2026-11-08 | 🧮 [Quadratic persistence of Segre varieties and a linear gap between biquadratic SOS rank and Zarankiewicz bounds](https://karlesmarin.github.io/papers/segre-persistence-bsr/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24036320) · [📘 blueprint](https://karlesmarin.github.io/blueprints/segre-persistence-bsr/) · [🧪 labs](https://karlesmarin.github.io/blueprints/segre-persistence-bsr/index.html?lab=cor:bsr) |
 | 2026-11-01 | 🔺 [Why three blocks? The limited augmented Zarankiewicz number in fixed width](https://karlesmarin.github.io/papers/zl-three-blocks/) | [🔗 DOI](https://doi.org/10.5281/zenodo.23860725) · [📘 blueprint](https://karlesmarin.github.io/blueprints/zl-three-blocks/) · [🧪 labs](https://karlesmarin.github.io/blueprints/zl-three-blocks/index.html?lab=def) |
-| 2026-10-26 | 🧩 [Integer frieze patterns and Tabachnikov's four sign changes](https://karlesmarin.github.io/papers/integer-frieze-sign-changes/) | [🔗 DOI](https://doi.org/10.5281/zenodo.23656979) · [📘 blueprint](https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/) · [🧪 labs](https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/index.html?lab=thm:B) |
 | 2026-10-19 | 🧩 [Inversion height two in the free field of the free group: strict hierarchies and a non-membership criterion](https://karlesmarin.github.io/papers/inversion-height-two/) | [🔗 DOI](https://doi.org/10.5281/zenodo.23481332) · [📘 blueprint](https://karlesmarin.github.io/blueprints/inversion-height-two/) · [🧪 labs](https://karlesmarin.github.io/blueprints/inversion-height-two/index.html?lab=lem:4.1) |
 | 2026-10-03 | 🎵 [Huddling, diatonic and pentatonic scales in Z12: Fourier maxima and convex-energy minima formalized in Lean 4](https://karlesmarin.github.io/papers/huddling-scales/) | [🔗 DOI](https://doi.org/10.5281/zenodo.23123219) · [📘 blueprint](https://karlesmarin.github.io/blueprints/huddling-scales/) · [🧪 labs](https://karlesmarin.github.io/blueprints/huddling-scales/index.html?lab=thm:huddling) |
 | 2026-10-03 | 🎵 [The Tonnetz spectrum is the generating triad's Fourier balance profile](https://karlesmarin.github.io/papers/tonnetz-spectrum/) | [🔗 DOI](https://doi.org/10.5281/zenodo.23121105) |
@@ -142,6 +142,15 @@
 | 2026-05-01 | 🤖 [Predicting How Transformers Attend, Part II: A Six-Axis Decomposition with the Learned Imprint ν = -1/(2π), Sink-Dominated Precision Boundaries, Bimodal Phase Structure, and Honest Revisions](https://karlesmarin.github.io/papers/transformers-attend-II/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19960573) |
 | 2026-03-24 | 📄 [Universal Specialization-Coordination Structure in Language Model Training](https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19199838) |
 | 2026-03-23 | 📄 [Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study](https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19194911) |
+
+</details>
+
+<details>
+<summary><b>✅ Proof · Formalizations</b> · 1</summary>
+
+| Date | Paper | Links |
+|---|---|---|
+| 2026-12-14 | 🔄 [Densities of Ducci Shifts. Part III](https://karlesmarin.github.io/papers/ducci-iii/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25209420) |
 
 </details>
 
