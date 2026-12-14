@@ -34,15 +34,16 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (80)
+## 📚 All papers (81)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
 <details open>
-<summary><b>🔷 Mathematics</b> · 54</summary>
+<summary><b>🔷 Mathematics</b> · 55</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-12-14 | 🔄 [Frobenius, Cyclic Shifts and the Arithmetic of H-Closed Ducci Sequences. Part I](https://karlesmarin.github.io/papers/ducci-h-closed/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25168975) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-h-closed/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-h-closed/index.html?lab=prop:crit) |
 | 2026-12-09 | 🌀 [Zagier's windmill counts classes of binary quadratic forms](https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24993578) · [📘 blueprint](https://karlesmarin.github.io/blueprints/zagier-windmill/) · [🧪 labs](https://karlesmarin.github.io/blueprints/zagier-windmill/index.html?lab=thm:fold) |
 | 2026-12-06 | 🧮 [Weighted displays in the 5 × 4 second-order Zarankiewicz problem: 25 of the 29 residual classes have length at most 13 for every weight](https://karlesmarin.github.io/papers/z2m-weighted-5x4/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24889243) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-weighted-5x4/index.html?lab=lem:fusion) |
 | 2026-12-05 | 🧮 [Exact values of the extended second-order Zarankiewicz number z2M(m,4) for m = 5, 6, 7](https://karlesmarin.github.io/papers/z2m-four-columns/) | [🔗 DOI](https://doi.org/10.5281/zenodo.24853141) · [📘 blueprint](https://karlesmarin.github.io/blueprints/z2m-four-columns/) · [🧪 labs](https://karlesmarin.github.io/blueprints/z2m-four-columns/index.html?lab=thm:main) |

@@ -394,6 +394,30 @@
    "serie": "dilogarithm"
   },
   {
+   "rec": "25168975",
+   "concepto": "25168974",
+   "slug": "ducci-h-closed",
+   "titulo": "Frobenius, Cyclic Shifts and the Arithmetic of H-Closed Ducci Sequences. Part I",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-14",
+   "pdf": "ducci_h_closed.pdf",
+   "md5": "67806f8ef49c658940616c15d68c1efc",
+   "pdf_url": "https://karlesmarin.github.io/papers/ducci-h-closed/ducci_h_closed.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/number-theory",
+    "proof/lean",
+    "lab/browser-labs"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "24541288",
    "concepto": "24536372",
    "slug": "dyck-divisors",
