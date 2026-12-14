@@ -454,10 +454,14 @@
    "md5": "9d6a3471afa79f9520374185fbff8f64",
    "pdf_url": "https://karlesmarin.github.io/papers/ducci-iii/ducci_iii_en.pdf",
    "areas": [
-    "proof"
+    "mathematics",
+    "proof",
+    "lab"
    ],
    "subareas": [
-    "proof/lean"
+    "mathematics/number-theory",
+    "proof/lean",
+    "lab/browser-labs"
    ],
    "serie": ""
   },
