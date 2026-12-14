@@ -34,7 +34,7 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (82)
+## 📚 All papers (83)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
@@ -141,6 +141,15 @@
 | 2026-05-01 | 🤖 [Predicting How Transformers Attend, Part II: A Six-Axis Decomposition with the Learned Imprint ν = -1/(2π), Sink-Dominated Precision Boundaries, Bimodal Phase Structure, and Honest Revisions](https://karlesmarin.github.io/papers/transformers-attend-II/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19960573) |
 | 2026-03-24 | 📄 [Universal Specialization-Coordination Structure in Language Model Training](https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19199838) |
 | 2026-03-23 | 📄 [Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study](https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19194911) |
+
+</details>
+
+<details>
+<summary><b>✅ Proof · Formalizations</b> · 1</summary>
+
+| Date | Paper | Links |
+|---|---|---|
+| 2026-12-14 | 🔄 [Ducci Sequences: Shifts, Densities and Period Spectra](https://karlesmarin.github.io/papers/ducci-ii/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25196170) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-ii/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-ii/index.html?lab=thm:rad) |
 
 </details>
 
