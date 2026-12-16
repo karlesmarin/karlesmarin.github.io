@@ -2,6 +2,31 @@
  "nota": "generado por excovery.publicaciones; no editar a mano",
  "papers": [
   {
+   "rec": "25307192",
+   "concepto": "25307191",
+   "slug": "multiplicidad-cintura",
+   "titulo": "Exact minimum order for two Hamilton walks at given girth, settling a case of Bollobás and Thomason",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-16",
+   "pdf": "multiplicidad_en.pdf",
+   "md5": "41cd457dfceb76e24b41b6c300b2f67c",
+   "pdf_url": "https://karlesmarin.github.io/papers/multiplicidad-cintura/multiplicidad_en.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/combinatorics",
+    "proof/lean",
+    "proof/isabelle",
+    "lab/browser-labs"
+   ],
+   "serie": "graph-walks-lean"
+  },
+  {
    "rec": "21467892",
    "concepto": "20100128",
    "slug": "a-closed-form-ring-identity-for-the-smeft-higgs-trilinear",
