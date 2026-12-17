@@ -2,31 +2,6 @@
  "nota": "generado por excovery.publicaciones; no editar a mano",
  "papers": [
   {
-   "rec": "25307192",
-   "concepto": "25307191",
-   "slug": "multiplicidad-cintura",
-   "titulo": "Exact minimum order for two Hamilton walks at given girth, settling a case of Bollobás and Thomason",
-   "autores": [
-    "Carles Marín Muñoz"
-   ],
-   "fecha": "2026-12-16",
-   "pdf": "multiplicidad_en.pdf",
-   "md5": "41cd457dfceb76e24b41b6c300b2f67c",
-   "pdf_url": "https://karlesmarin.github.io/papers/multiplicidad-cintura/multiplicidad_en.pdf",
-   "areas": [
-    "mathematics",
-    "proof",
-    "lab"
-   ],
-   "subareas": [
-    "mathematics/combinatorics",
-    "proof/lean",
-    "proof/isabelle",
-    "lab/browser-labs"
-   ],
-   "serie": "graph-walks-lean"
-  },
-  {
    "rec": "21467892",
    "concepto": "20100128",
    "slug": "a-closed-form-ring-identity-for-the-smeft-higgs-trilinear",
@@ -452,7 +427,7 @@
    ],
    "fecha": "2026-12-14",
    "pdf": "ducci_ii.pdf",
-   "md5": "5726f98126e43835271ff9ffa5a27b67",
+   "md5": "b4317e348065908030048149a3056065",
    "pdf_url": "https://karlesmarin.github.io/papers/ducci-ii/ducci_ii.pdf",
    "areas": [
     "mathematics",
@@ -824,7 +799,7 @@
    ],
    "fecha": "2026-12-14",
    "pdf": "nota.pdf",
-   "md5": "5a39de7db4a5ce0ac77ecae652026c1b",
+   "md5": "680596df473f482b8becc9ebf8ae51f3",
    "pdf_url": "https://karlesmarin.github.io/papers/integer-frieze-sign-changes/nota.pdf",
    "areas": [
     "mathematics",
@@ -974,6 +949,31 @@
     "lab/browser-labs"
    ],
    "serie": "quantum-hardware"
+  },
+  {
+   "rec": "25307192",
+   "concepto": "25307191",
+   "slug": "multiplicidad-cintura",
+   "titulo": "Exact minimum order for two Hamilton walks at given girth, settling a case of Bollobás and Thomason",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-16",
+   "pdf": "multiplicidad_en.pdf",
+   "md5": "41cd457dfceb76e24b41b6c300b2f67c",
+   "pdf_url": "https://karlesmarin.github.io/papers/multiplicidad-cintura/multiplicidad_en.pdf",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/combinatorics",
+    "proof/lean",
+    "proof/isabelle",
+    "lab/browser-labs"
+   ],
+   "serie": "graph-walks-lean"
   },
   {
    "rec": "20953768",

@@ -34,16 +34,17 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (84)
+## 📚 All papers (85)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
 <details open>
-<summary><b>🔷 Mathematics</b> · 57</summary>
+<summary><b>🔷 Mathematics</b> · 58</summary>
 
 | Date | Paper | Links |
 |---|---|---|
-| 2026-12-14 | 📄 [Integer frieze patterns and Tabachnikov's four sign changes](https://karlesmarin.github.io/papers/integer-frieze-sign-changes/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25210774) |
+| 2026-12-16 | 🕸️ [Exact minimum order for two Hamilton walks at given girth, settling a case of Bollobás and Thomason](https://karlesmarin.github.io/papers/multiplicidad-cintura/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25307192) · [📘 blueprint](https://karlesmarin.github.io/blueprints/multiplicidad-cintura/) · [🧪 labs](https://karlesmarin.github.io/blueprints/multiplicidad-cintura/index.html?lab=cor:bt) |
+| 2026-12-14 | 🧩 [Integer frieze patterns and Tabachnikov's four sign changes](https://karlesmarin.github.io/papers/integer-frieze-sign-changes/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25210774) · [📘 blueprint](https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/) · [🧪 labs](https://karlesmarin.github.io/blueprints/integer-frieze-sign-changes/index.html?lab=thm:B) |
 | 2026-12-14 | 🔄 [Densities of Ducci Shifts. Part III](https://karlesmarin.github.io/papers/ducci-iii/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25209420) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-iii/) |
 | 2026-12-14 | 🔄 [Ducci Sequences: Shifts, Densities and Period Spectra. Part II](https://karlesmarin.github.io/papers/ducci-ii/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25196170) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-ii/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-ii/index.html?lab=thm:rad) |
 | 2026-12-14 | 🔄 [Frobenius, Cyclic Shifts and the Arithmetic of H-Closed Ducci Sequences. Part I](https://karlesmarin.github.io/papers/ducci-h-closed/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25168975) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-h-closed/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-h-closed/index.html?lab=prop:crit) |
