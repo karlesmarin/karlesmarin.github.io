@@ -4,13 +4,15 @@
 const PDFJS = new URL('pdfjs-6.5.438/', import.meta.url).href;
 const ANCHO = 1600, ANCHO_MINI = 200;
 
-export async function leer(url) {
+export async function leer(url, alAvanzar) {
   const lib = await import(PDFJS + 'build/pdf.mjs');
   lib.GlobalWorkerOptions.workerSrc = PDFJS + 'build/pdf.worker.mjs';
-  const pdf = await lib.getDocument({
+  const tarea = lib.getDocument({
     url, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/',
     wasmUrl: PDFJS + 'wasm/', iccUrl: PDFJS + 'iccs/', disableRange: true, disableStream: true
-  }).promise;
+  });
+  if (alAvanzar) tarea.onProgress = e => alAvanzar(e.loaded, e.total);
+  const pdf = await tarea.promise;
 
   const paginasPdf = [];
   for (let i = 1; i <= pdf.numPages; i++) paginasPdf.push(await pdf.getPage(i));

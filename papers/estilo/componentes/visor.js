@@ -15,6 +15,16 @@
   // en el mismo dominio que la página (todos nuestros repositorios cuelgan de karlesmarin.github.io)
   const ADAPTADOR = new URL('/js/visor-pdf.mjs', location.href).href;
 
+  // reloj de arena que gira mientras se espera (Zenodo puede ir lento); sin hoja de estilo propia
+  function reloj() {
+    const r = document.createElement('span');
+    r.className = 'v-reloj'; r.textContent = '⏳'; r.setAttribute('role', 'img'); r.setAttribute('aria-label', '…');
+    r.style.cssText = 'display:inline-block;font-size:42px;line-height:1';
+    r.animate?.([{ transform: 'rotate(0deg)' }, { transform: 'rotate(0deg)', offset: .35 }, { transform: 'rotate(180deg)' }],
+      { duration: 1600, iterations: Infinity, easing: 'ease-in-out' });
+    return r;
+  }
+
   function navegador(el, motivo) {
     const url = el.dataset.pdf;
     if (el.dataset.fuente === 'pdf') {          // un PDF de Zenodo se sirve como descarga: enlace, nunca incrustado
@@ -33,10 +43,24 @@
     let D;
     try {
       if (el.dataset.fuente === 'pdf') {
-        const aviso = el.querySelector('.visor-hojas');
-        aviso.textContent = el.dataset.destino === 'es' ? 'Loading the PDF…' : 'Cargando el PDF…';
-        D = await (await import(ADAPTADOR)).leer(el.dataset.pdf);
-        aviso.textContent = '';
+        const en = el.dataset.destino === 'es';          // página en inglés: se traduce HACIA el castellano
+        const espera = document.createElement('div'), frase = document.createElement('p');
+        espera.className = 'v-espera'; espera.setAttribute('role', 'status');
+        espera.style.cssText = 'margin:auto;padding:48px 16px;text-align:center';
+        const decir = t => { frase.textContent = t; };
+        decir(en ? 'Loading the PDF from Zenodo…' : 'Cargando el PDF desde Zenodo…');
+        espera.append(reloj(), frase);
+        el.querySelector('.visor-hojas').replaceChildren(espera);
+        const lento = setTimeout(() => {
+          const p = document.createElement('p'); p.className = 'mut';
+          p.textContent = en ? 'Zenodo is slow today; it is still loading.' : 'Zenodo va lento; sigue cargando.';
+          espera.appendChild(p);
+        }, 8000);
+        try {
+          D = await (await import(ADAPTADOR)).leer(el.dataset.pdf, (hecho, total) => {
+            if (total) decir((en ? 'Loading the PDF from Zenodo… ' : 'Cargando el PDF desde Zenodo… ') + Math.min(100, Math.round(100 * hecho / total)) + ' %');
+          });
+        } finally { clearTimeout(lento); espera.remove(); }
       } else D = await (await fetch(C + 'datos.json')).json();
     } catch (e) { return navegador(el, e.message); }
     // la imagen de una página: del almacén (webp preparado) o dibujada del PDF cuando se pide
@@ -81,6 +105,10 @@
       h.className = 'hoja'; h.dataset.n = i;
       h.style.aspectRatio = P.ratio;
       const img = new Image();
+      if (D.imagen) {                                   // la página aún se está dibujando: reloj en su sitio
+        const r = reloj(); Object.assign(r.style, { position: 'absolute', left: 'calc(50% - 21px)', top: 'calc(50% - 21px)' });
+        h.appendChild(r); img.addEventListener('load', () => r.remove(), { once: true });
+      }
       poner(img, i); img.alt = ''; img.draggable = false;
       img.decoding = 'async'; img.loading = i <= 3 ? 'eager' : 'lazy';
       h.appendChild(img);
