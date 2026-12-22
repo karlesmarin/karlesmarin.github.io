@@ -32,7 +32,7 @@
    "fecha": "2026-11-27",
    "pdf": "Marin_Kassel_Reutenauer_mod_p_note.pdf",
    "md5": "82995ded4c25d9a75b1842fa37a0e8a4",
-   "pdf_url": "https://karlesmarin.github.io/papers/a-divisor-sum-criterion-for-kassel-reutenauer-polynomial/Marin_Kassel_Reutenauer_mod_p_note.pdf",
+   "pdf_url": "https://zenodo.org/records/24573486/files/Marin_Kassel_Reutenauer_mod_p_note.pdf?download=1",
    "areas": [
     "mathematics"
    ],
@@ -52,7 +52,7 @@
    "fecha": "2026-06-21",
    "pdf": "airy-bouncer-lean.pdf",
    "md5": "41966fa741bc568fa7053b5feb66a2ac",
-   "pdf_url": "https://karlesmarin.github.io/papers/airy-function/airy-bouncer-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20787671/files/airy-bouncer-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -74,7 +74,7 @@
    "fecha": "2026-07-10",
    "pdf": "attend_formalization.pdf",
    "md5": "2670d9768d1812374be29490ae724044",
-   "pdf_url": "https://karlesmarin.github.io/papers/attention-lean-backbone/attend_formalization.pdf",
+   "pdf_url": "https://zenodo.org/records/21299266/files/attend_formalization.pdf?download=1",
    "areas": [
     "computing",
     "proof"
@@ -96,7 +96,7 @@
    "fecha": "2026-06-06",
    "pdf": "ihara-bass-lean.pdf",
    "md5": "d09b3dae048782a94c9be5dec5ea1960",
-   "pdf_url": "https://karlesmarin.github.io/papers/bass-determinant/ihara-bass-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20573120/files/ihara-bass-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -118,7 +118,7 @@
    "fecha": "2026-11-08",
    "pdf": "bsr44.pdf",
    "md5": "95ca367222354fee4b46648c2b32e662",
-   "pdf_url": "https://karlesmarin.github.io/papers/bsr-four-four/bsr44.pdf",
+   "pdf_url": "https://zenodo.org/records/24055900/files/bsr44.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -144,7 +144,7 @@
    "fecha": "2026-11-25",
    "pdf": "Marin_Qi_Ouyang_BSR_m4.pdf",
    "md5": "0ca1f78ef17621612665b7c742c60234",
-   "pdf_url": "https://karlesmarin.github.io/papers/bsr-m-four/Marin_Qi_Ouyang_BSR_m4.pdf",
+   "pdf_url": "https://zenodo.org/records/24522234/files/Marin_Qi_Ouyang_BSR_m4.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -168,7 +168,7 @@
    "fecha": "2026-11-08",
    "pdf": "bsr_m3.pdf",
    "md5": "12b7c156116fbd7273fd99f50c41b384",
-   "pdf_url": "https://karlesmarin.github.io/papers/bsr-width-three/bsr_m3.pdf",
+   "pdf_url": "https://zenodo.org/records/24051362/files/bsr_m3.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -192,7 +192,7 @@
    "fecha": "2026-06-17",
    "pdf": "budan-fourier-lean.pdf",
    "md5": "e7c3f034b6ed5d6070c884689624e61e",
-   "pdf_url": "https://karlesmarin.github.io/papers/budan-fourier/budan-fourier-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20736143/files/budan-fourier-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -239,7 +239,7 @@
    "fecha": "2026-09-19",
    "pdf": "segmento.pdf",
    "md5": "3a9821124a65571a23d90ec674bc0f18",
-   "pdf_url": "https://karlesmarin.github.io/papers/character-ring-segment/segmento.pdf",
+   "pdf_url": "https://zenodo.org/records/22847477/files/segmento.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -261,7 +261,7 @@
    "fecha": "2026-11-09",
    "pdf": "characters_at_aP.pdf",
    "md5": "81aae67af8a209bbc3491310938c7aed",
-   "pdf_url": "https://karlesmarin.github.io/papers/characters-at-aP/characters_at_aP.pdf",
+   "pdf_url": "https://zenodo.org/records/24073781/files/characters_at_aP.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -286,7 +286,7 @@
    "fecha": "2026-09-30",
    "pdf": "conductor_rho_line.pdf",
    "md5": "766647de1d75c2f208b8dd0a34de67aa",
-   "pdf_url": "https://karlesmarin.github.io/papers/conductor-rho-line/conductor_rho_line.pdf",
+   "pdf_url": "https://zenodo.org/records/23061900/files/conductor_rho_line.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -310,7 +310,7 @@
    "fecha": "2026-06-19",
    "pdf": "rooted-trees-hopf-lean.pdf",
    "md5": "a5e1e063af66af42230ee9316b226eb9",
-   "pdf_url": "https://karlesmarin.github.io/papers/connes-kreimer-foissy/rooted-trees-hopf-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20762280/files/rooted-trees-hopf-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -333,7 +333,7 @@
    "fecha": "2026-06-17",
    "pdf": "sign-variation-lean.pdf",
    "md5": "d5bea215b27971d245ad0ceb8c4553fc",
-   "pdf_url": "https://karlesmarin.github.io/papers/descartes-sturm-budan/sign-variation-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20736391/files/sign-variation-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -382,7 +382,7 @@
    "fecha": "2026-06-13",
    "pdf": "five-term-lean.pdf",
    "md5": "2ba3c796ece8a0d005a40cf601f77165",
-   "pdf_url": "https://karlesmarin.github.io/papers/dilogarithm-pentagon/five-term-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20682716/files/five-term-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -404,7 +404,7 @@
    "fecha": "2026-12-14",
    "pdf": "ducci_h_closed.pdf",
    "md5": "67806f8ef49c658940616c15d68c1efc",
-   "pdf_url": "https://karlesmarin.github.io/papers/ducci-h-closed/ducci_h_closed.pdf",
+   "pdf_url": "https://zenodo.org/records/25168975/files/ducci_h_closed.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -428,7 +428,7 @@
    "fecha": "2026-12-14",
    "pdf": "ducci_ii.pdf",
    "md5": "b4317e348065908030048149a3056065",
-   "pdf_url": "https://karlesmarin.github.io/papers/ducci-ii/ducci_ii.pdf",
+   "pdf_url": "https://zenodo.org/records/25196170/files/ducci_ii.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -452,7 +452,7 @@
    "fecha": "2026-12-14",
    "pdf": "ducci_iii_en.pdf",
    "md5": "9d6a3471afa79f9520374185fbff8f64",
-   "pdf_url": "https://karlesmarin.github.io/papers/ducci-iii/ducci_iii_en.pdf",
+   "pdf_url": "https://zenodo.org/records/25209420/files/ducci_iii_en.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -476,7 +476,7 @@
    "fecha": "2026-11-25",
    "pdf": "Marin_Dyck_words_of_divisors.pdf",
    "md5": "8bf984bfd2e25cdba700e7b90e981548",
-   "pdf_url": "https://karlesmarin.github.io/papers/dyck-divisors/Marin_Dyck_words_of_divisors.pdf",
+   "pdf_url": "https://zenodo.org/records/24541288/files/Marin_Dyck_words_of_divisors.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -501,7 +501,7 @@
    "fecha": "2026-12-02",
    "pdf": "Marin_Dyck_words_of_divisors_IV.pdf",
    "md5": "7f29a5b7dc6e2c4a82c6d0a3c4d3bafd",
-   "pdf_url": "https://karlesmarin.github.io/papers/dyck-divisors-general-a/Marin_Dyck_words_of_divisors_IV.pdf",
+   "pdf_url": "https://zenodo.org/records/24754343/files/Marin_Dyck_words_of_divisors_IV.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -525,7 +525,7 @@
    "fecha": "2026-12-01",
    "pdf": "Marin_Dyck_words_of_divisors_III.pdf",
    "md5": "32aeda6e04311f14d1775b57ecb6e3ee",
-   "pdf_url": "https://karlesmarin.github.io/papers/dyck-divisors-profile/Marin_Dyck_words_of_divisors_III.pdf",
+   "pdf_url": "https://zenodo.org/records/24699411/files/Marin_Dyck_words_of_divisors_III.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -550,7 +550,7 @@
    "fecha": "2026-11-27",
    "pdf": "Marin_Dyck_words_of_divisors_II.pdf",
    "md5": "0d20c5eddd16bb72ab03f44e44504128",
-   "pdf_url": "https://karlesmarin.github.io/papers/dyck-divisors-rigidity/Marin_Dyck_words_of_divisors_II.pdf",
+   "pdf_url": "https://zenodo.org/records/24572754/files/Marin_Dyck_words_of_divisors_II.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -575,7 +575,7 @@
    "fecha": "2026-05-02",
    "pdf": "erratum_paper1_cv_hagedorn_2026-05-02.pdf",
    "md5": "52d518149cdf7b9a8634065fff151dcd",
-   "pdf_url": "https://karlesmarin.github.io/papers/erratum-predicting-how-transformers-attend-5-2-theorem-5-2/erratum_paper1_cv_hagedorn_2026-05-02.pdf",
+   "pdf_url": "https://zenodo.org/records/19986818/files/erratum_paper1_cv_hagedorn_2026-05-02.pdf?download=1",
    "areas": [
     "computing"
    ],
@@ -595,7 +595,7 @@
    "fecha": "2026-06-20",
    "pdf": "eulerian-idempotent-lean.pdf",
    "md5": "b405fb6dab7db2db3f5eb39dff2fae2c",
-   "pdf_url": "https://karlesmarin.github.io/papers/eulerian-idempotent/eulerian-idempotent-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20774821/files/eulerian-idempotent-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -618,7 +618,7 @@
    "fecha": "2026-07-21",
    "pdf": "ghu_notch.pdf",
    "md5": "b4f5ca978f580771649b04b6ba47f005",
-   "pdf_url": "https://karlesmarin.github.io/papers/ghu-centre-charge/ghu_notch.pdf",
+   "pdf_url": "https://zenodo.org/records/21462827/files/ghu_notch.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -641,7 +641,7 @@
    "fecha": "2026-07-21",
    "pdf": "ghu_completion.pdf",
    "md5": "f51ffb8e9b6a6b717774db75f7b173b6",
-   "pdf_url": "https://karlesmarin.github.io/papers/ghu-fermion-completion/ghu_completion.pdf",
+   "pdf_url": "https://zenodo.org/records/21432626/files/ghu_completion.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -664,7 +664,7 @@
    "fecha": "2026-07-31",
    "pdf": "ghu_observability.pdf",
    "md5": "5bc689a71571d7a5255671049140251a",
-   "pdf_url": "https://karlesmarin.github.io/papers/ghu-higgs-cannot-see/ghu_observability.pdf",
+   "pdf_url": "https://zenodo.org/records/21727095/files/ghu_observability.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -687,7 +687,7 @@
    "fecha": "2026-07-21",
    "pdf": "ghu_cell.pdf",
    "md5": "b68f4ab49421a8cf9b7bd6f295db756a",
-   "pdf_url": "https://karlesmarin.github.io/papers/ghu-quark-generation/ghu_cell.pdf",
+   "pdf_url": "https://zenodo.org/records/21432628/files/ghu_cell.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -709,7 +709,7 @@
    "fecha": "2026-06-02",
    "pdf": "godsil-gutman-lean.pdf",
    "md5": "feca25f6a43dda0420b6b294a4b38a60",
-   "pdf_url": "https://karlesmarin.github.io/papers/godsil-gutman/godsil-gutman-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20517350/files/godsil-gutman-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -731,7 +731,7 @@
    "fecha": "2026-06-09",
    "pdf": "moment-theorem-lean.pdf",
    "md5": "7351a8267e197bfe8e92f391c4da9683",
-   "pdf_url": "https://karlesmarin.github.io/papers/godsil-moment/moment-theorem-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20617199/files/moment-theorem-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -753,7 +753,7 @@
    "fecha": "2026-06-05",
    "pdf": "heilmann-lieb-lean.pdf",
    "md5": "b8a56f65dd35141404f37bb8dbe6016f",
-   "pdf_url": "https://karlesmarin.github.io/papers/heilmann-lieb/heilmann-lieb-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20561832/files/heilmann-lieb-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -776,7 +776,7 @@
    "fecha": "2026-10-03",
    "pdf": "huddling_note.pdf",
    "md5": "b1f06b25c33c89ccb26eb158db313213",
-   "pdf_url": "https://karlesmarin.github.io/papers/huddling-scales/huddling_note.pdf",
+   "pdf_url": "https://zenodo.org/records/23123219/files/huddling_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -800,7 +800,7 @@
    "fecha": "2026-12-14",
    "pdf": "nota.pdf",
    "md5": "680596df473f482b8becc9ebf8ae51f3",
-   "pdf_url": "https://karlesmarin.github.io/papers/integer-frieze-sign-changes/nota.pdf",
+   "pdf_url": "https://zenodo.org/records/25210774/files/nota.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -825,7 +825,7 @@
    "fecha": "2026-03-23",
    "pdf": "main.pdf",
    "md5": "fb995e81efd2deaef935f0a19d813fd0",
-   "pdf_url": "https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/main.pdf",
+   "pdf_url": "https://zenodo.org/records/19194911/files/main.pdf?download=1",
    "areas": [
     "computing"
    ],
@@ -845,7 +845,7 @@
    "fecha": "2026-10-19",
    "pdf": "inversion_height_two.pdf",
    "md5": "451f067f0072e550b147bc1745e07b6a",
-   "pdf_url": "https://karlesmarin.github.io/papers/inversion-height-two/inversion_height_two.pdf",
+   "pdf_url": "https://zenodo.org/records/23481332/files/inversion_height_two.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -869,7 +869,7 @@
    "fecha": "2026-06-07",
    "pdf": "jacobi-newton-lean.pdf",
    "md5": "0c95d488ade79bc7f95d08de7e883fc9",
-   "pdf_url": "https://karlesmarin.github.io/papers/jacobi-newton/jacobi-newton-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20578470/files/jacobi-newton-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -893,7 +893,7 @@
    "fecha": "2026-06-10",
    "pdf": "matrix-tree-lean.pdf",
    "md5": "2b85090e5b728f1db19692908493c154",
-   "pdf_url": "https://karlesmarin.github.io/papers/matrix-tree/matrix-tree-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20629746/files/matrix-tree-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -915,7 +915,7 @@
    "fecha": "2026-11-26",
    "pdf": "kenyon_Tm_note.pdf",
    "md5": "f355446aa67853d4ddcf2e6f5c6275df",
-   "pdf_url": "https://karlesmarin.github.io/papers/maximum-number-of-spanning-trees-of-a-multigraph-with-m/kenyon_Tm_note.pdf",
+   "pdf_url": "https://zenodo.org/records/24561280/files/kenyon_Tm_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -937,7 +937,7 @@
    "fecha": "2026-11-15",
    "pdf": "memory-floors.pdf",
    "md5": "5b6451012b5dd2edfa6dad315863b6a2",
-   "pdf_url": "https://karlesmarin.github.io/papers/memory-floors/memory-floors.pdf",
+   "pdf_url": "https://zenodo.org/records/24250501/files/memory-floors.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -961,7 +961,7 @@
    "fecha": "2026-12-16",
    "pdf": "multiplicidad_en.pdf",
    "md5": "41cd457dfceb76e24b41b6c300b2f67c",
-   "pdf_url": "https://karlesmarin.github.io/papers/multiplicidad-cintura/multiplicidad_en.pdf",
+   "pdf_url": "https://zenodo.org/records/25307192/files/multiplicidad_en.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -986,7 +986,7 @@
    "fecha": "2026-06-27",
    "pdf": "corpus_paper.pdf",
    "md5": "1ae389b77cc39df8c890b36f237bb46f",
-   "pdf_url": "https://karlesmarin.github.io/papers/music-theory-core/corpus_paper.pdf",
+   "pdf_url": "https://zenodo.org/records/20953768/files/corpus_paper.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1008,7 +1008,7 @@
    "fecha": "2026-12-14",
    "pdf": "ghu_x.pdf",
    "md5": "0a0f4c2d4881bba212b57eedd2b3c619",
-   "pdf_url": "https://karlesmarin.github.io/papers/neutrino-masses-and-majorana-phases-in-a-five-site-inverse/ghu_x.pdf",
+   "pdf_url": "https://zenodo.org/records/25189922/files/ghu_x.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -1031,7 +1031,7 @@
    "fecha": "2026-06-14",
    "pdf": "newton-inequalities-lean.pdf",
    "md5": "106dcaebd8c6a5c92a9dd49e5bd3a02c",
-   "pdf_url": "https://karlesmarin.github.io/papers/newton-inequalities/newton-inequalities-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20693064/files/newton-inequalities-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1053,7 +1053,7 @@
    "fecha": "2026-09-02",
    "pdf": "orbifold_alphabet.pdf",
    "md5": "02111c78c80833ccf7686ffcad67decb",
-   "pdf_url": "https://karlesmarin.github.io/papers/orbifold-alphabet/orbifold_alphabet.pdf",
+   "pdf_url": "https://zenodo.org/records/22254862/files/orbifold_alphabet.pdf?download=1",
    "areas": [
     "physics",
     "mathematics",
@@ -1078,7 +1078,7 @@
    "fecha": "2026-09-02",
    "pdf": "orbifold_semigroup.pdf",
    "md5": "5a8a82d8cf53f7fa8b97322608c6e5b9",
-   "pdf_url": "https://karlesmarin.github.io/papers/orbifold-semigroup/orbifold_semigroup.pdf",
+   "pdf_url": "https://zenodo.org/records/22254864/files/orbifold_semigroup.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -1104,7 +1104,7 @@
    "fecha": "2026-06-08",
    "pdf": "path-tree-walks-lean.pdf",
    "md5": "ead86460a79df7b4b0b652978244a8ba",
-   "pdf_url": "https://karlesmarin.github.io/papers/path-tree-walks/path-tree-walks-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20600326/files/path-tree-walks-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1126,7 +1126,7 @@
    "fecha": "2026-06-27",
    "pdf": "per_voice_note.pdf",
    "md5": "52026ab3a3858faf985adc60a217d15a",
-   "pdf_url": "https://karlesmarin.github.io/papers/per-voice-fourier/per_voice_note.pdf",
+   "pdf_url": "https://zenodo.org/records/20971090/files/per_voice_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1148,7 +1148,7 @@
    "fecha": "2026-06-24",
    "pdf": "phase_taxonomy_note.pdf",
    "md5": "1cb22013e48c1c2b9332700b4daf586e",
-   "pdf_url": "https://karlesmarin.github.io/papers/phase-taxonomy/phase_taxonomy_note.pdf",
+   "pdf_url": "https://zenodo.org/records/20826774/files/phase_taxonomy_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1170,7 +1170,7 @@
    "fecha": "2026-09-22",
    "pdf": "P3c.pdf",
    "md5": "eaf782d353ce58cf05d3a04289e36338",
-   "pdf_url": "https://karlesmarin.github.io/papers/prescribed-moments-I/P3c.pdf",
+   "pdf_url": "https://zenodo.org/records/22886541/files/P3c.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1193,7 +1193,7 @@
    "fecha": "2026-09-22",
    "pdf": "P3d.pdf",
    "md5": "87fc278967c77ffe9b7b3fdd26fda865",
-   "pdf_url": "https://karlesmarin.github.io/papers/prescribed-moments-II/P3d.pdf",
+   "pdf_url": "https://zenodo.org/records/22886543/files/P3d.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -1218,7 +1218,7 @@
    "fecha": "2026-11-04",
    "pdf": "qsl-diagnostics.pdf",
    "md5": "10bf0640ae6e190af27a7b3d169b185c",
-   "pdf_url": "https://karlesmarin.github.io/papers/qsl-diagnostics/qsl-diagnostics.pdf",
+   "pdf_url": "https://zenodo.org/records/23946239/files/qsl-diagnostics.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -1244,7 +1244,7 @@
    "fecha": "2026-11-21",
    "pdf": "lengths.pdf",
    "md5": "0f0be3572f42737ded74816bccf93eb5",
-   "pdf_url": "https://karlesmarin.github.io/papers/real-rational-integer/lengths.pdf",
+   "pdf_url": "https://zenodo.org/records/24413664/files/lengths.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -1269,7 +1269,7 @@
    "fecha": "2026-10-31",
    "pdf": "relay-floors.pdf",
    "md5": "9b073103b07d450f46eecc485751de12",
-   "pdf_url": "https://karlesmarin.github.io/papers/relay-floors/relay-floors.pdf",
+   "pdf_url": "https://zenodo.org/records/23836450/files/relay-floors.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -1293,7 +1293,7 @@
    "fecha": "2026-11-15",
    "pdf": "robust-offset.pdf",
    "md5": "af2049cd1563ea824d5aff024ed00ee0",
-   "pdf_url": "https://karlesmarin.github.io/papers/robust-offset/robust-offset.pdf",
+   "pdf_url": "https://zenodo.org/records/24250503/files/robust-offset.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -1317,7 +1317,7 @@
    "fecha": "2026-06-21",
    "pdf": "runge-kutta-order-conditions-lean.pdf",
    "md5": "f55b20635b47c704e31525bc9eddda9b",
-   "pdf_url": "https://karlesmarin.github.io/papers/runge-kutta-order/runge-kutta-order-conditions-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20787666/files/runge-kutta-order-conditions-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1342,7 +1342,7 @@
    "fecha": "2026-09-19",
    "pdf": "P3a.pdf",
    "md5": "edf53fc92125c0589bbec138fdc6a393",
-   "pdf_url": "https://karlesmarin.github.io/papers/s-matrix-orders-I/P3a.pdf",
+   "pdf_url": "https://zenodo.org/records/22848530/files/P3a.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1364,7 +1364,7 @@
    "fecha": "2026-09-20",
    "pdf": "P3b.pdf",
    "md5": "78ee467a1aeb6ae4aa3dc1b0a4948175",
-   "pdf_url": "https://karlesmarin.github.io/papers/s-matrix-orders-II/P3b.pdf",
+   "pdf_url": "https://zenodo.org/records/22864267/files/P3b.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1386,7 +1386,7 @@
    "fecha": "2026-07-30",
    "pdf": "ghu_secondfixed.pdf",
    "md5": "ac54b30a4f0768a73a05cb5fa511be82",
-   "pdf_url": "https://karlesmarin.github.io/papers/schur-o4-closed-form/ghu_secondfixed.pdf",
+   "pdf_url": "https://zenodo.org/records/21708812/files/ghu_secondfixed.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -1452,7 +1452,7 @@
    "fecha": "2026-11-08",
    "pdf": "qp_bsr.pdf",
    "md5": "11c7ea20853ab6afd6bf63707b94e29d",
-   "pdf_url": "https://karlesmarin.github.io/papers/segre-persistence-bsr/qp_bsr.pdf",
+   "pdf_url": "https://zenodo.org/records/24036320/files/qp_bsr.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -1478,7 +1478,7 @@
    "fecha": "2026-05-25",
    "pdf": "sabra_blowup_selection.pdf",
    "md5": "bcf3a9bacb61414df768ece2bf841535",
-   "pdf_url": "https://karlesmarin.github.io/papers/self-similar-blowup/sabra_blowup_selection.pdf",
+   "pdf_url": "https://zenodo.org/records/20385792/files/sabra_blowup_selection.pdf?download=1",
    "areas": [
     "physics"
    ],
@@ -1498,7 +1498,7 @@
    "fecha": "2026-07-17",
    "pdf": "neumann-separation-lean.pdf",
    "md5": "e47bff422c46b904deaa51885be4efb3",
-   "pdf_url": "https://karlesmarin.github.io/papers/separation-canon/neumann-separation-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/21419285/files/neumann-separation-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1521,7 +1521,7 @@
    "fecha": "2026-06-15",
    "pdf": "sturm-lean.pdf",
    "md5": "ea2af49dc4a43ac52de08fcbc22c7ae8",
-   "pdf_url": "https://karlesmarin.github.io/papers/sturm/sturm-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20707348/files/sturm-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1543,7 +1543,7 @@
    "fecha": "2026-08-29",
    "pdf": "su7_reachable.pdf",
    "md5": "8415a281c095164ba7d4c2624c0367ee",
-   "pdf_url": "https://karlesmarin.github.io/papers/su7-certified-gap/su7_reachable.pdf",
+   "pdf_url": "https://zenodo.org/records/22159037/files/su7_reachable.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -1567,7 +1567,7 @@
    "fecha": "2026-08-20",
    "pdf": "su7_proton_row.pdf",
    "md5": "3939e4cc896ae69c7ba047fc8abd1af4",
-   "pdf_url": "https://karlesmarin.github.io/papers/su7-proton-decay/su7_proton_row.pdf",
+   "pdf_url": "https://zenodo.org/records/22033303/files/su7_proton_row.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -1591,7 +1591,7 @@
    "fecha": "2026-08-24",
    "pdf": "su7_hierarchy.pdf",
    "md5": "01959fc3ae4397f6ec4f5fa6676ba663",
-   "pdf_url": "https://karlesmarin.github.io/papers/su7-scale-bound/su7_hierarchy.pdf",
+   "pdf_url": "https://zenodo.org/records/22087252/files/su7_hierarchy.pdf?download=1",
    "areas": [
     "physics",
     "mathematics",
@@ -1638,7 +1638,7 @@
    "fecha": "2026-10-03",
    "pdf": "spectral_note.pdf",
    "md5": "34efcdda194f9bcf7db1547aab9d11a8",
-   "pdf_url": "https://karlesmarin.github.io/papers/tonnetz-spectrum/spectral_note.pdf",
+   "pdf_url": "https://zenodo.org/records/23121105/files/spectral_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1661,7 +1661,7 @@
    "fecha": "2026-11-19",
    "pdf": "How_Transformers_Attend_Part_I_formal_EN.pdf",
    "md5": "60d1ca98570623f8c17aeb5b76e6e3dc",
-   "pdf_url": "https://karlesmarin.github.io/papers/transformers-attend-I-full/How_Transformers_Attend_Part_I_formal_EN.pdf",
+   "pdf_url": "https://zenodo.org/records/24379538/files/How_Transformers_Attend_Part_I_formal_EN.pdf?download=1",
    "areas": [
     "computing",
     "proof",
@@ -1686,7 +1686,7 @@
    "fecha": "2026-05-01",
    "pdf": "Predicting How Transformers Attend_part2.pdf",
    "md5": "eded1b9bdf23d6606530acbc0543bec5",
-   "pdf_url": "https://karlesmarin.github.io/papers/transformers-attend-II/Predicting%20How%20Transformers%20Attend_part2.pdf",
+   "pdf_url": "https://zenodo.org/records/19960573/files/Predicting%20How%20Transformers%20Attend_part2.pdf?download=1",
    "areas": [
     "computing",
     "proof"
@@ -1708,7 +1708,7 @@
    "fecha": "2026-07-10",
    "pdf": "attend_part3.pdf",
    "md5": "5bd4f8a3d5db0c97f7715bf1f92d0d87",
-   "pdf_url": "https://karlesmarin.github.io/papers/transformers-attend-III/attend_part3.pdf",
+   "pdf_url": "https://zenodo.org/records/21288264/files/attend_part3.pdf?download=1",
    "areas": [
     "computing",
     "proof"
@@ -1730,7 +1730,7 @@
    "fecha": "2026-07-21",
    "pdf": "the-set-that-says-no.pdf",
    "md5": "a61100106daabe37e34c054d3abe1a29",
-   "pdf_url": "https://karlesmarin.github.io/papers/transversal-matroids/the-set-that-says-no.pdf",
+   "pdf_url": "https://zenodo.org/records/21470202/files/the-set-that-says-no.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1752,7 +1752,7 @@
    "fecha": "2026-06-24",
    "pdf": "sixthirty_note.pdf",
    "md5": "e43fd654ee73d5d862c6356a51c9eee1",
-   "pdf_url": "https://karlesmarin.github.io/papers/tritone-self-duality/sixthirty_note.pdf",
+   "pdf_url": "https://zenodo.org/records/20820962/files/sixthirty_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1794,7 +1794,7 @@
    "fecha": "2026-06-17",
    "pdf": "virtual-roots-lean.pdf",
    "md5": "048d01ec2436290ee0f79eae89dc4ae9",
-   "pdf_url": "https://karlesmarin.github.io/papers/virtual-roots/virtual-roots-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20736336/files/virtual-roots-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1816,7 +1816,7 @@
    "fecha": "2026-06-11",
    "pdf": "gap-window-lean.pdf",
    "md5": "31afb41b31bc0d6fd6b4b7497d31c5e7",
-   "pdf_url": "https://karlesmarin.github.io/papers/walks-remember-cycles/gap-window-lean.pdf",
+   "pdf_url": "https://zenodo.org/records/20648853/files/gap-window-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1838,7 +1838,7 @@
    "fecha": "2026-09-19",
    "pdf": "segmento_II.pdf",
    "md5": "73201203082e7f621bc1cefcc29b7fc8",
-   "pdf_url": "https://karlesmarin.github.io/papers/weighted-partial-sums/segmento_II.pdf",
+   "pdf_url": "https://zenodo.org/records/22847375/files/segmento_II.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1885,7 +1885,7 @@
    "fecha": "2026-12-05",
    "pdf": "Marin_z2M_m4_5_6_7.pdf",
    "md5": "73ce361ac47b7426f05149a15f18a405",
-   "pdf_url": "https://karlesmarin.github.io/papers/z2m-four-columns/Marin_z2M_m4_5_6_7.pdf",
+   "pdf_url": "https://zenodo.org/records/24853141/files/Marin_z2M_m4_5_6_7.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -1911,7 +1911,7 @@
    "fecha": "2026-12-06",
    "pdf": "Marin_z2Mw_5_4.pdf",
    "md5": "61bd11922cbd3a3c3933e797c58caee0",
-   "pdf_url": "https://karlesmarin.github.io/papers/z2m-weighted-5x4/Marin_z2Mw_5_4.pdf",
+   "pdf_url": "https://zenodo.org/records/24889243/files/Marin_z2Mw_5_4.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -1936,7 +1936,7 @@
    "fecha": "2026-12-09",
    "pdf": "Marin_windmill_classes.pdf",
    "md5": "29e71d6e6dd5b827075978423dbdcd8e",
-   "pdf_url": "https://karlesmarin.github.io/papers/zagier-s-windmill-counts-classes-of-binary-quadratic-forms/Marin_windmill_classes.pdf",
+   "pdf_url": "https://zenodo.org/records/24993578/files/Marin_windmill_classes.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1959,7 +1959,7 @@
    "fecha": "2026-11-01",
    "pdf": "zl_hollow_triangles.pdf",
    "md5": "eec1ef500fc8474dc05b0593bacb96cf",
-   "pdf_url": "https://karlesmarin.github.io/papers/zl-three-blocks/zl_hollow_triangles.pdf",
+   "pdf_url": "https://zenodo.org/records/23860725/files/zl_hollow_triangles.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
