@@ -8,6 +8,20 @@ const ANCHO = 1600, ANCHO_MINI = 200;
 // Zenodo limita las peticiones por minuto: si está ocupado (o la red falla), se espera y se reintenta.
 const ALMACEN = 'pdf-zenodo-1';
 
+const PLAZO = 12000;      // ms sin respuesta de Zenodo antes de ir a la copia
+const COPIA = 'https://huggingface.co/datasets/karlexmarin/pdf-viewer/resolve/main/pdf/';
+
+export function respaldo(url) {
+  const m = /^https:\/\/zenodo\.org\/api\/records\/(\d+)\/files\/([^?#]+?)\/content/.exec(url);
+  return m ? COPIA + m[1] + '/' + m[2] : '';
+}
+
+// el plazo es solo para que EMPIECE a responder: una descarga lenta que avanza no se corta
+async function pedir(url, plazo) {
+  const corte = new AbortController(), t = plazo ? setTimeout(() => corte.abort(), plazo) : 0;
+  try { return await fetch(url, { signal: corte.signal }); } finally { clearTimeout(t); }
+}
+
 async function bajar(url, alAvanzar, alEsperar) {
   let caja = null;
   try {
@@ -15,9 +29,15 @@ async function bajar(url, alAvanzar, alEsperar) {
     const guardado = await caja.match(url);
     if (guardado) return new Uint8Array(await guardado.arrayBuffer());
   } catch (e) { console.info('visor: sin almacén local', e && e.message); }
+  const otra = respaldo(url);
   for (let intento = 0; ; intento++) {
     let r = null, fallo = null;
-    try { r = await fetch(url); } catch (e) { fallo = e; }
+    r = await pedir(url, otra ? PLAZO : 0).catch(e => { fallo = e; return null; });
+    // Zenodo no responde o está ocupado: la copia del mismo fichero en Hugging Face; si tampoco, se espera a Zenodo
+    if (otra && !(r && r.ok)) {
+      const b = await pedir(otra, 0).catch(() => null);
+      if (b && b.ok) { console.info('visor: Zenodo no responde; se lee la copia'); r = b; fallo = null; }
+    }
     if (r && r.ok) {
       const total = +r.headers.get('content-length') || 0, lector = r.body.getReader(), trozos = [];
       let hecho = 0;
