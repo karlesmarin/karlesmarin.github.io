@@ -11,8 +11,17 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const medir = document.createElement('canvas').getContext('2d');
 
+  // 22-dic: data-fuente="pdf" = el PDF se lee en el navegador (/js/visor-pdf.mjs, PDF.js), sin carpeta de datos
+  // en el mismo dominio que la página (todos nuestros repositorios cuelgan de karlesmarin.github.io)
+  const ADAPTADOR = new URL('/js/visor-pdf.mjs', location.href).href;
+
   function navegador(el, motivo) {
     const url = el.dataset.pdf;
+    if (el.dataset.fuente === 'pdf') {          // un PDF de Zenodo se sirve como descarga: enlace, nunca incrustado
+      el.querySelector('.visor-cuerpo').innerHTML = `<p class="v-aviso">${esc(el.dataset.sinVisor || '')} <a href="${esc(url)}">${esc(el.dataset.nombre || url)}</a></p>`;
+      console.warn('visor: sin lector de PDF (' + motivo + ')');
+      return;
+    }
     el.querySelector('.visor-cuerpo').innerHTML = `<object class="v-nativo" data="${esc(url)}" type="application/pdf">
       <p class="v-aviso">${esc(el.dataset.sinVisor || '')} <a href="${esc(url)}">${esc(el.dataset.nombre || url)}</a></p></object>`;
     el.classList.add('nativo');
@@ -22,7 +31,20 @@
   async function iniciar(el) {
     const C = el.dataset.carpeta;
     let D;
-    try { D = await (await fetch(C + 'datos.json')).json(); } catch (e) { return navegador(el, e.message); }
+    try {
+      if (el.dataset.fuente === 'pdf') {
+        const aviso = el.querySelector('.visor-hojas');
+        aviso.textContent = el.dataset.destino === 'es' ? 'Loading the PDF…' : 'Cargando el PDF…';
+        D = await (await import(ADAPTADOR)).leer(el.dataset.pdf);
+        aviso.textContent = '';
+      } else D = await (await fetch(C + 'datos.json')).json();
+    } catch (e) { return navegador(el, e.message); }
+    // la imagen de una página: del almacén (webp preparado) o dibujada del PDF cuando se pide
+    const poner = (img, i, carpeta = 'paginas') => {
+      if (D.imagen) D.imagen(i, carpeta === 'minis').then(u => { img.src = u; }, () => {});
+      else img.src = C + carpeta + '/p' + tres(i) + '.webp';
+    };
+    const precargar = i => { if (D.imagen) D.imagen(i).catch(() => {}); else new Image().src = C + 'paginas/p' + tres(i) + '.webp'; };
     const $ = s => el.querySelector(s);
     const hojas = $('.visor-hojas'), lado = $('.visor-lado'), total = D.n;
     const R = { modo: null, ancho: null, zl: 1, actual: 1, s: 0, busca: '', aciertos: [], ia: -1, girando: false };
@@ -40,7 +62,8 @@
           const W = Math.min(560, window.innerWidth - 32), Hc = Math.round(W * 0.34), Hp = W / P.ratio;
           const arriba = yd != null ? Math.max(0, Math.min(Hp - Hc, yd * Hp - 10)) : 0;
           caja.style.width = W + 'px'; caja.style.height = Hc + 'px';
-          caja.innerHTML = `<img src="${C}paginas/p${tres(pag)}.webp" alt="" style="width:${W}px;margin-top:${-arriba}px"><span>${esc(el.dataset.rPagina)} ${pag}</span>`;
+          caja.innerHTML = `<img alt="" style="width:${W}px;margin-top:${-arriba}px"><span>${esc(el.dataset.rPagina)} ${pag}</span>`;
+          poner(caja.querySelector('img'), pag);
           const r = a.getBoundingClientRect(), re = el.getBoundingClientRect();
           let x = Math.max(8, Math.min(r.left - re.left, re.width - W - 8)), y = r.bottom - re.top + 8;
           if (r.bottom + Hc + 16 > window.innerHeight) y = r.top - re.top - Hc - 8;
@@ -58,7 +81,7 @@
       h.className = 'hoja'; h.dataset.n = i;
       h.style.aspectRatio = P.ratio;
       const img = new Image();
-      img.src = C + 'paginas/p' + tres(i) + '.webp'; img.alt = ''; img.draggable = false;
+      poner(img, i); img.alt = ''; img.draggable = false;
       img.decoding = 'async'; img.loading = i <= 3 ? 'eager' : 'lazy';
       h.appendChild(img);
       if (conTexto) { const t = document.createElement('div'); t.className = 'capa-texto'; h.appendChild(t); }
@@ -179,7 +202,7 @@
         (e.clientX - r.left > r.width / 2) ? siguiente() : anterior();
       });
       // precarga de las imágenes del pliego siguiente
-      [2 * R.s + 2, 2 * R.s + 3].forEach(i => { if (i <= total) new Image().src = C + 'paginas/p' + tres(i) + '.webp'; });
+      [2 * R.s + 2, 2 * R.s + 3].forEach(i => { if (i <= total) precargar(i); });
     }
     function girar(dir) {
       // dir = 1: la hoja derecha gira sobre el lomo hacia la izquierda; dir = -1: la izquierda hacia la derecha
@@ -201,7 +224,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => hojaG.classList.add('gira')));
       const fin = () => {
         R.s = s + dir; pintarPliego(); hojaG.remove(); R.girando = false;
-        [2 * R.s + 2 * dir, 2 * R.s + 2 * dir + 1].forEach(i => { if (i >= 1 && i <= total) new Image().src = C + 'paginas/p' + tres(i) + '.webp'; });
+        [2 * R.s + 2 * dir, 2 * R.s + 2 * dir + 1].forEach(i => { if (i >= 1 && i <= total) precargar(i); });
       };
       hojaG.addEventListener('transitionend', e => { if (e.target === hojaG) fin(); }, { once: true });
       setTimeout(() => { if (hojaG.isConnected) fin(); }, 1400);
@@ -285,7 +308,9 @@
         } catch (e) { console.info('visor: imprimir con las imágenes (' + (e && e.message || e) + ')'); }
       }
       const c = document.createElement('div'); c.className = 'visor-impresion';
-      c.innerHTML = D.paginas.map((P, k) => `<img src="${C}paginas/p${tres(k + 1)}.webp" alt="">`).join('');
+      c.innerHTML = D.paginas.map(() => '<img alt="">').join('');
+      if (D.imagen) { const U = await Promise.all(D.paginas.map((P, k) => D.imagen(k + 1))); c.querySelectorAll('img').forEach((i, k) => { i.src = U[k]; }); }
+      else c.querySelectorAll('img').forEach((i, k) => poner(i, k + 1));
       document.body.appendChild(c); document.body.classList.add('imprimiendo-visor');
       await Promise.all([...c.querySelectorAll('img')].map(i => i.decode().catch(() => null)));
       const fin = () => { c.remove(); document.body.classList.remove('imprimiendo-visor'); window.removeEventListener('afterprint', fin); };
@@ -325,7 +350,8 @@
     function minis() {
       if (minisHechas) return; minisHechas = true;
       $('.v-minis').innerHTML = D.paginas.map((P, k) => `<button type="button" class="v-mini" data-n="${k + 1}">` +
-        `<img src="${C}minis/p${tres(k + 1)}.webp" loading="lazy" alt="" style="aspect-ratio:${P.ratio}"><span>${k + 1}</span></button>`).join('');
+        `<img loading="lazy" alt="" style="aspect-ratio:${P.ratio}"><span>${k + 1}</span></button>`).join('');
+      $('.v-minis').querySelectorAll('img').forEach((i, k) => poner(i, k + 1, 'minis'));
       $('.v-minis').querySelectorAll('.v-mini').forEach(b => b.onclick = () => ir(+b.dataset.n));
       actualizar();
     }
