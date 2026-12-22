@@ -61,7 +61,10 @@
             if (total) decir((en ? 'Loading the PDF from Zenodo… ' : 'Cargando el PDF desde Zenodo… ') + Math.min(100, Math.round(100 * hecho / total)) + ' %');
           }, s => decir(en ? `Zenodo is busy; trying again in ${s} s…` : `Zenodo está ocupado; reintento en ${s} s…`));
         } finally { clearTimeout(lento); espera.remove(); }
-      } else D = await (await fetch(C + 'datos.json')).json();
+      } else {
+        const local = document.getElementById('local-pages');   // datos dentro de la página (lectura sin conexión)
+        D = local ? JSON.parse(local.textContent) : await (await fetch(C + 'datos.json')).json();
+      }
     } catch (e) { return navegador(el, e.message); }
     // la imagen de una página: del almacén (webp preparado) o dibujada del PDF cuando se pide
     const poner = (img, i, carpeta = 'paginas') => {
@@ -106,7 +109,7 @@
     // ------------------------------------------------------------------ una hoja: imagen + enlaces (+ texto)
     function hoja(i, conTexto) {
       const P = D.paginas[i - 1], h = document.createElement('div');
-      h.className = 'hoja'; h.dataset.n = i;
+      h.className = 'hoja'; h.dataset.n = i; h.setAttribute('role', 'group'); h.setAttribute('aria-label', el.dataset.rPagina + ' ' + i);
       h.style.aspectRatio = P.ratio;
       const img = new Image();
       if (D.imagen) {                                   // la página aún se está dibujando: reloj en su sitio
@@ -122,9 +125,31 @@
       for (const [x0, y0, x1, y1, uri, pag, yd] of P.enlaces) {
         const a = document.createElement('a');
         Object.assign(a.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' });
-        if (uri) { a.href = uri; a.target = '_blank'; a.rel = 'noopener'; a.title = uri; }
+        if (uri) { a.href = uri; a.target = '_blank'; a.rel = 'noopener'; a.title = uri; a.setAttribute('aria-label', uri);
+          const dest = document.getElementById('links-pdf');     // enlaces al código Lean y al laboratorio
+          if (dest) {
+            const entry = (dest.links ||= JSON.parse(dest.textContent))[uri];
+            if (entry?.kind === 'lab') {
+              a.href = entry.url; a.removeAttribute('target');
+              a.title = entry.name; a.setAttribute('aria-label', entry.name);
+            } else if (entry?.kind === 'source') {
+              a.classList.add('lean_decl'); a.href = entry.atlas; a.dataset.lmLocal = entry.local;
+              a.dataset.leanGithub = uri; a.dataset.decl = entry.name; a.setAttribute('aria-haspopup', 'dialog');
+              a.title = entry.name; a.setAttribute('aria-label', entry.name);
+            }
+          } }
         else {
-          a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); previa.ocultar(); ir(pag, false, yd); });
+          const conSalto = !!document.getElementById('jump-pdf');     // páginas de laboratorio: #page=N en la barra
+          a.href = conSalto ? '#page=' + pag : '#';
+          a.setAttribute('aria-label', el.dataset.rPagina + ' ' + pag);
+          a.addEventListener('click', e => {
+            e.stopPropagation();
+            if (conSalto && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+            e.preventDefault();
+            previa.ocultar();
+            if (conSalto && location.hash !== a.hash) history.pushState(null, '', a.hash);
+            ir(pag, conSalto, yd);
+          });
           a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && previa.mostrar(a, pag, yd));
           a.addEventListener('pointerleave', () => previa.ocultar());
         }
@@ -135,7 +160,7 @@
       for (const [p, x0, y0, x1, y1, href, tit] of FICHAS) {
         if (p !== i) continue;
         const a = document.createElement('a');
-        a.className = 'v-ficha'; a.href = href; a.title = tit;
+        a.className = 'v-ficha'; a.href = href; a.title = tit; a.setAttribute('aria-label', tit);
         if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
         Object.assign(a.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' });
         a.addEventListener('click', e => e.stopPropagation());
@@ -195,7 +220,7 @@
       const c = libro.querySelector('.cara.' + lado);
       c.replaceChildren(...(i >= 1 && i <= total ? [hoja(i, false)] : []));
     }
-    function pintarPliego() { cara('izq', 2 * R.s); cara('der', 2 * R.s + 1); R.actual = Math.max(1, Math.min(total, 2 * R.s || 1)); actualizar(); }
+    function pintarPliego() { cara('izq', 2 * R.s); cara('der', 2 * R.s + 1); if (enPliego(R.actual) !== R.s) R.actual = Math.max(1, Math.min(total, 2 * R.s || 1)); actualizar(); }
     function montarLibro() {
       obs?.disconnect();
       // centro visible (fracción del libro) para conservarlo al cambiar el zoom; viniendo del continuo, el centro
@@ -282,6 +307,12 @@
     }
     function actualizar() {
       $('.v-n').value = R.actual;
+      const salto = document.getElementById('jump-pdf');
+      if (salto && el.visorIr) {
+        const hash = '#page=' + R.actual;
+        if (location.hash !== hash) history.replaceState(null, '', hash);
+        salto.value = '';
+      }
       lado.querySelectorAll('.v-mini').forEach(b => b.classList.toggle('actual', +b.dataset.n === R.actual ||
         (R.modo === 'libro' && enPliego(+b.dataset.n) === R.s)));
     }
@@ -469,6 +500,14 @@
     // 4-dic: abrir en una página (data-pagina; los enlaces «📕 p. N» de los blueprints) y API para quien lo llame
     if (+el.dataset.pagina > 1) ir(+el.dataset.pagina, true);
     el.visorIr = n => ir(n, true);
+    const desplegable = document.getElementById('jump-pdf');      // «Ir a un resultado» y #page=N
+    if (desplegable) {
+      const saltar = () => { const m = /^#page=(\d+)$/.exec(location.hash); if (m) el.visorIr(+m[1]); };
+      window.addEventListener('hashchange', saltar);
+      desplegable.addEventListener('change', e => { if (e.target.value) el.visorIr(+e.target.selectedOptions[0].dataset.page); });
+      saltar();
+      document.body.dataset.ready = '1';
+    }
   }
 
   // 4-dic: un visor con data-diferido no arranca solo (oculto mide 0 de ancho): lo arranca su página con
