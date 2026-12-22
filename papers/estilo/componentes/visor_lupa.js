@@ -3,7 +3,7 @@
 // página ya dibujada (nada se vuelve a pedir ni a dibujar). Vale para ratón y para dedo; Esc la quita.
 (function () {
   if (window.lmLupa) return;
-  var LADO = 260, AUMENTO = 2.4;
+  var LADO = 184, AUMENTO = 2.4;
   window.lmLupa = function (visor) {
     var mas = visor.querySelector('.v-mas');
     if (!mas || visor.querySelector('.v-lupa')) return;

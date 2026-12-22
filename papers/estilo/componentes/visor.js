@@ -41,7 +41,7 @@
   async function iniciar(el) {
     const C = el.dataset.carpeta;
     // la lupa va en su módulo; si no carga (file://), el visor sigue igual
-    import('./visor_lupa.js?v=1').then(() => window.lmLupa(el)).catch(e => console.info('visor: sin lupa', e.message));
+    import('./visor_lupa.js?v=2').then(() => window.lmLupa(el)).catch(e => console.info('visor: sin lupa', e.message));
     let D;
     try {
       if (el.dataset.fuente === 'pdf') {
