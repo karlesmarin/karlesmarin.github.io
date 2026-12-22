@@ -29,7 +29,8 @@ if (/^[0-9a-f]{32}$/.test(d) && segura(pdf)) {
   // Zenodo y nuestro sitio dejan leer el PDF desde la página; solo lo demás (arXiv) usa las imágenes preparadas
   const zen = /^https:\/\/zenodo\.org\/records\/(\d+)\/files\/([^?#]+)/.exec(pdf);
   const leer = zen ? 'https://zenodo.org/api/records/' + zen[1] + '/files/' + zen[2] + '/content'
-    : new URL(pdf, location.href).origin === location.origin ? pdf : '';
+    : new URL(pdf, location.href).origin === location.origin || /^https:\/\/arxiv\.org\/pdf\//.test(pdf)
+    ? pdf : '';
   if (leer) { V.dataset.fuente = 'pdf'; V.dataset.carpeta = ''; }
   else V.dataset.carpeta = 'https://huggingface.co/datasets/karlexmarin/pdf-viewer/resolve/main/papers/' + d + '/';
   V.dataset.pdf = leer || pdf; V.dataset.nombre = decodeURIComponent(pdf.split(/[?#]/)[0].split('/').pop());
