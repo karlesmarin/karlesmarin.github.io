@@ -4,14 +4,49 @@
 const PDFJS = new URL('pdfjs-6.5.438/', import.meta.url).href;
 const ANCHO = 1600, ANCHO_MINI = 200;
 
-export async function leer(url, alAvanzar) {
+// El fichero de una versión de Zenodo no cambia nunca: se guarda en el navegador del lector y no se vuelve a pedir.
+// Zenodo limita las peticiones por minuto: si está ocupado (o la red falla), se espera y se reintenta.
+const ALMACEN = 'pdf-zenodo-1';
+
+async function bajar(url, alAvanzar, alEsperar) {
+  let caja = null;
+  try {
+    caja = await caches.open(ALMACEN);
+    const guardado = await caja.match(url);
+    if (guardado) return new Uint8Array(await guardado.arrayBuffer());
+  } catch (e) { console.info('visor: sin almacén local', e && e.message); }
+  for (let intento = 0; ; intento++) {
+    let r = null, fallo = null;
+    try { r = await fetch(url); } catch (e) { fallo = e; }
+    if (r && r.ok) {
+      const total = +r.headers.get('content-length') || 0, lector = r.body.getReader(), trozos = [];
+      let hecho = 0;
+      for (;;) {
+        const { done, value } = await lector.read();
+        if (done) break;
+        trozos.push(value); hecho += value.length;
+        if (alAvanzar) alAvanzar(hecho, total);
+      }
+      const datos = new Uint8Array(await new Blob(trozos).arrayBuffer());
+      try { if (caja) await caja.put(url, new Response(datos.slice(), { headers: { 'content-type': 'application/pdf' } })); }
+      catch (e) { console.info('visor: no se pudo guardar', e && e.message); }
+      return datos;
+    }
+    if (intento >= 4 || (r && r.status < 500 && r.status !== 429)) throw fallo || new Error('HTTP ' + r.status);
+    const reinicio = r ? +r.headers.get('x-ratelimit-reset') - Date.now() / 1000 : 0;
+    const espera = Math.round(Math.min(90, Math.max(5 * (intento + 1), reinicio || 0)));
+    if (alEsperar) alEsperar(espera);
+    await new Promise(ok => setTimeout(ok, espera * 1000));
+  }
+}
+
+export async function leer(url, alAvanzar, alEsperar) {
   const lib = await import(PDFJS + 'build/pdf.mjs');
   lib.GlobalWorkerOptions.workerSrc = PDFJS + 'build/pdf.worker.mjs';
   const tarea = lib.getDocument({
-    url, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/',
-    wasmUrl: PDFJS + 'wasm/', iccUrl: PDFJS + 'iccs/', disableRange: true, disableStream: true
+    data: await bajar(url, alAvanzar, alEsperar), cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/',
+    wasmUrl: PDFJS + 'wasm/', iccUrl: PDFJS + 'iccs/'
   });
-  if (alAvanzar) tarea.onProgress = e => alAvanzar(e.loaded, e.total);
   const pdf = await tarea.promise;
 
   const paginasPdf = [];

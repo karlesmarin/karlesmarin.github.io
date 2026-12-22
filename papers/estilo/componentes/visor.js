@@ -59,7 +59,7 @@
         try {
           D = await (await import(ADAPTADOR)).leer(el.dataset.pdf, (hecho, total) => {
             if (total) decir((en ? 'Loading the PDF from Zenodo… ' : 'Cargando el PDF desde Zenodo… ') + Math.min(100, Math.round(100 * hecho / total)) + ' %');
-          });
+          }, s => decir(en ? `Zenodo is busy; trying again in ${s} s…` : `Zenodo está ocupado; reintento en ${s} s…`));
         } finally { clearTimeout(lento); espera.remove(); }
       } else D = await (await fetch(C + 'datos.json')).json();
     } catch (e) { return navegador(el, e.message); }
