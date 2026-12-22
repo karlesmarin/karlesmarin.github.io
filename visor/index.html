@@ -9,7 +9,7 @@
 <style>body{overflow:hidden;display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0}.visor{flex:1;height:auto;min-height:0}</style>
 </head><body>
 <div class="visor" data-diferido data-pdf="" data-carpeta="" data-nombre="" data-origen="en" data-destino="es" data-r-libro="📖 Book" data-r-scroll="☰ Scroll" data-r-pagina="Page" data-r-seleccion="Selection" data-r-descarga="Downloading the translation model (once, it then works offline)…" data-r-sin-traductor="This browser has no built-in translator (Chrome 138+ has one, on the device)." data-sin-visor="Your browser could not show the PDF here. Download it:" data-traducir="no" tabindex="-1"><div class="visor-barra"><span class="grupo"><button type="button" class="v-lado" aria-label="Pages and contents" title="Pages and contents">▤</button></span><span class="v-titulo"></span><span class="grupo"><button type="button" class="v-ant" aria-label="Previous" title="Previous">‹</button><input class="v-n" type="number" min="1" value="1" aria-label="Page"> / <span class="v-total">…</span><button type="button" class="v-sig" aria-label="Next" title="Next">›</button></span><span class="grupo v-grupo-zoom"><button type="button" class="v-menos" aria-label="Zoom out" title="Zoom out">−</button><span class="v-zoom"></span><button type="button" class="v-mas" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="v-ancho" aria-label="Fit width" title="Fit width">↔</button><button type="button" class="v-ajuste" aria-label="Fit page" title="Fit page">⤢</button></span><span class="grupo"><button type="button" class="v-modo" aria-label="📖 Book / ☰ Scroll" title="📖 Book / ☰ Scroll">☰ Scroll</button><button type="button" class="v-presentar" aria-label="Full screen · arrows or space turn the page · Esc leaves" title="Full screen · arrows or space turn the page · Esc leaves">▶ Present</button><button type="button" class="v-imprimir" aria-label="Print" title="Print">🖨</button></span><span class="grupo"><input class="v-buscar" type="search" placeholder="Search…" aria-label="Search…"><span class="v-res"></span></span><span class="grupo"><button type="button" class="v-trad" aria-label="Translate" title="Translate">文A Translate</button><a class="v-bajar" href="" download="">⬇ Download</a></span></div><div class="visor-cuerpo"><aside class="visor-lado" hidden aria-label="Pages and contents"><nav class="v-indice" aria-label="Contents"></nav><div class="v-minis"></div></aside><div class="visor-hojas" tabindex="0"></div><aside class="visor-trad" hidden aria-live="polite"><div class="vt-cab"><span class="vt-titulo"></span><button type="button" class="vt-cerrar" aria-label="×">×</button></div><div class="vt-texto"></div><p class="vt-nota">Machine translation, not reviewed. Formulas come out as plain text; read them in the page.</p></aside></div></div>
-<script type="module" src="../papers/estilo/componentes/visor.js?v=5f75866dfa"></script>
+<script type="module" src="../papers/estilo/componentes/visor.js?v=uno1"></script>
 <script type="module">
 // visor_sitio.py: la página lectora única. ?d= MD5 del PDF (sus datos en HF), ?pdf= el PDF (descarga, imprimir y el
 // visor del navegador si faltan los datos), ?t= título; #page=N la página
@@ -26,8 +26,13 @@ if (q.get('z')) {
 }
 const segura = u => { try { return ['http:', 'https:'].includes(new URL(u, location.href).protocol); } catch (e) { return false; } };
 if (/^[0-9a-f]{32}$/.test(d) && segura(pdf)) {
-  V.dataset.carpeta = 'https://huggingface.co/datasets/karlexmarin/pdf-viewer/resolve/main/papers/' + d + '/';
-  V.dataset.pdf = pdf; V.dataset.nombre = decodeURIComponent(pdf.split(/[?#]/)[0].split('/').pop());
+  // Zenodo y nuestro sitio dejan leer el PDF desde la página; solo lo demás (arXiv) usa las imágenes preparadas
+  const zen = /^https:\/\/zenodo\.org\/records\/(\d+)\/files\/([^?#]+)/.exec(pdf);
+  const leer = zen ? 'https://zenodo.org/api/records/' + zen[1] + '/files/' + zen[2] + '/content'
+    : new URL(pdf, location.href).origin === location.origin ? pdf : '';
+  if (leer) { V.dataset.fuente = 'pdf'; V.dataset.carpeta = ''; }
+  else V.dataset.carpeta = 'https://huggingface.co/datasets/karlexmarin/pdf-viewer/resolve/main/papers/' + d + '/';
+  V.dataset.pdf = leer || pdf; V.dataset.nombre = decodeURIComponent(pdf.split(/[?#]/)[0].split('/').pop());
   const t = q.get('t') || tz || V.dataset.nombre;
   document.title = t; V.querySelector('.v-titulo').textContent = t;
   const b = V.querySelector('.v-bajar'); b.href = pdf; b.setAttribute('download', V.dataset.nombre);
