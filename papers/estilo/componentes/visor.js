@@ -65,7 +65,11 @@
     } catch (e) { return navegador(el, e.message); }
     // la imagen de una página: del almacén (webp preparado) o dibujada del PDF cuando se pide
     const poner = (img, i, carpeta = 'paginas') => {
-      if (D.imagen) D.imagen(i, carpeta === 'minis').then(u => { img.src = u; }, () => {});
+      if (D.imagen) {
+        D.imagen(i, carpeta === 'minis').then(u => { img.src = u; }, () => {});
+        // las vecinas se dibujan por adelantado, después de las que se están pidiendo ahora
+        if (carpeta !== 'minis') setTimeout(() => [i + 1, i + 2, i + 3, i - 1].forEach(k => { if (k >= 1 && k <= D.n) precargar(k); }), 0);
+      }
       else img.src = C + carpeta + '/p' + tres(i) + '.webp';
     };
     const precargar = i => { if (D.imagen) D.imagen(i).catch(() => {}); else new Image().src = C + 'paginas/p' + tres(i) + '.webp'; };
@@ -107,7 +111,8 @@
       const img = new Image();
       if (D.imagen) {                                   // la página aún se está dibujando: reloj en su sitio
         const r = reloj(); Object.assign(r.style, { position: 'absolute', left: 'calc(50% - 21px)', top: 'calc(50% - 21px)' });
-        h.appendChild(r); img.addEventListener('load', () => r.remove(), { once: true });
+        const espera = setTimeout(() => h.appendChild(r), 300);        // ya dibujada: sin parpadeo
+        img.addEventListener('load', () => { clearTimeout(espera); r.remove(); }, { once: true });
       }
       poner(img, i); img.alt = ''; img.draggable = false;
       img.decoding = 'async'; img.loading = i <= 3 ? 'eager' : 'lazy';
