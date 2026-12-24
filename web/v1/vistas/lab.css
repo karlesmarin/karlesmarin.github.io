@@ -1,32 +1,26 @@
-/* encaje: web de blueprints. Laboratorio: cabecera y galería oscuras (como GHU X), figuras a la izquierda, mandos a la derecha. */
-body { margin: 0; background: #0e1622; color: #e8eef6; font: 15px/1.45 system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
-.lab-cabeza { display: flex; gap: 12px; align-items: center; padding: 8px 18px; border-bottom: 1px solid #243246; flex-wrap: wrap; }
-.lab-marca { flex: 1; color: #9fb0c7; } .lab-marca strong { color: #fff; }
-.lab-boton { font: 600 14px system-ui, sans-serif; color: #e8eef6; background: #172235; border: 1px solid #2c3d56; border-radius: 10px; padding: 6px 14px; cursor: pointer; text-decoration: none; }
-.lab-boton[aria-expanded=true] { background: #7ef4d4; color: #0e1622; }
-.lab-boton[aria-expanded=true] .flecha { display: inline-block; transform: rotate(180deg); }
-.lab-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 12px 18px; border-bottom: 1px solid #243246; background: #111b2b; max-height: 46vh; overflow: auto; }
-.lab-galeria[hidden] { display: none; }
-.lab-tarjeta { display: flex; flex-direction: column; gap: 4px; text-align: left; color: #cfdaea; background: #172235; border: 1px solid #2c3d56; border-radius: 10px; padding: 8px; cursor: pointer; font: 13px/1.35 system-ui, sans-serif; }
-.lab-tarjeta.actual { border-color: #7ef4d4; box-shadow: 0 0 0 1px #7ef4d4; }
-.lab-tarjeta .dibujo { height: 96px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 6px; overflow: hidden; font-size: 30px; }
-.lab-tarjeta .dibujo > * { max-width: 100%; max-height: 100%; width: 100%; height: 100%; }
-.lab-escena { padding: 10px 18px 24px; }
-.lab-escena[hidden] { display: none; }
-.lab-titulo { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
-.lab-titulo h1 { font-size: 22px; margin: 4px 0 8px; flex: 1 1 460px; }
-.lab-explica summary { cursor: pointer; color: #7ef4d4; }
-.lab-explica[open] { flex-basis: 100%; } .lab-explica p { max-width: 90ch; color: #cfdaea; }
+/* encaje: web de blueprints. Laboratorio: solo COLOCA. Colores, cabecera y botones son los del blueprint (estilo, botones, forma). */
+.lab-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; padding: 12px 16px; border-bottom: 2px solid var(--marco); background: #dbe6f1; max-height: 46vh; overflow: auto; flex: none; }
+.lab-tarjeta { display: flex; flex-direction: column; gap: 6px; text-align: left; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-left: 2px solid var(--demostrado); border-radius: 10px; padding: 8px; cursor: pointer; font: 13px/1.35 var(--interfaz); box-shadow: 0 1px 4px rgb(23 37 63 / .15); }
+.lab-tarjeta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgb(23 37 63 / .2); }
+.lab-tarjeta.actual { border-color: #16406f; box-shadow: 0 0 0 2px #1d4f88; }
+.lab-tarjeta .dibujo { height: 96px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 30px; }
+.lab-tarjeta .dibujo > * { width: 100%; height: 100%; }
+.lab-principal { flex: 1; min-height: 0; overflow: auto; padding: 10px 16px 24px; }
+.lab-titulo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.lab-titulo h1 { font: 600 23px/1.3 var(--lectura); margin: 0; flex: 1 1 460px; text-shadow: 1px 2px 3px rgb(16 39 61 / .2); }
+.lab-explica[open] { flex-basis: 100%; }
+.lab-explica p { max-width: 90ch; background: var(--explicacion-f); border-left: 2px solid var(--explicacion-m); border-radius: 8px; padding: 10px 14px; }
 .lab-caja > summary { display: none; }
 /* las piezas las crea el motor común (lemmario-assets/lab.js); aquí solo se colocan */
-[data-lemmario-lab] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 0 18px; grid-auto-flow: row dense; align-items: start; }
+[data-lemmario-lab] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 0 14px; grid-auto-flow: row dense; align-items: start; }
 [data-lemmario-lab] > * { grid-column: 2; }
 [data-lemmario-lab] > .lm-out { display: contents; }
-[data-lemmario-lab] .lm-figs { grid-column: 1; grid-row: 1 / span 30; background: #f6f9fc; color: #17212f; border-radius: 12px; padding: 12px; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
-[data-lemmario-lab] .lm-figs svg, [data-lemmario-lab] .lm-figs canvas { max-width: 100%; }
-[data-lemmario-lab] .lm-form, [data-lemmario-lab] .lm-ex, [data-lemmario-lab] .lm-data, [data-lemmario-lab] .lm-netnote, [data-lemmario-lab] .lm-state, [data-lemmario-lab] .lm-busy { background: #fff; color: #17212f; border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; }
-[data-lemmario-lab] .lm-data { overflow-x: auto; font-size: 13.5px; }
-[data-lemmario-lab] .lm-full-btn { display: none; }
+[data-lemmario-lab] :is(.lm-figs, .lm-form, .lm-ex, .lm-data, .lm-netnote, .lm-state, .lm-busy) { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; font-family: var(--interfaz); box-shadow: 0 1px 4px rgb(23 37 63 / .12); }
+[data-lemmario-lab] .lm-figs { grid-column: 1; grid-row: 1 / span 30; border-left: 2px solid var(--demostrado); padding: 12px; position: sticky; top: 0; max-height: calc(100dvh - 120px); overflow: auto; }
+[data-lemmario-lab] .lm-figs :is(svg, canvas) { max-width: 100%; }
+[data-lemmario-lab] .lm-data { overflow-x: auto; font-size: 14px; }
+[data-lemmario-lab] .lm-full-btn { display: none !important; }
+[data-lemmario-lab] .lm-ex button { margin: 2px 0; text-align: left; }
 @media (max-width: 800px) {
   [data-lemmario-lab] { display: block; }
   [data-lemmario-lab] .lm-figs { position: static; max-height: none; }

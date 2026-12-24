@@ -1,19 +1,13 @@
-<!-- encaje: web de blueprints. Las piezas del laboratorio: cabecera, galería plegable y escena. -->
+<!-- encaje: web de blueprints. Las piezas del laboratorio: galería plegable y escena. La cabecera es la del blueprint (pantalla.html). -->
 <template id="lab-marco">
-  <header class="lab-cabeza">
-    <button type="button" class="lab-boton" data-hueco="galeria-boton" aria-expanded="false">▦ <span>Gallery</span> <span class="flecha">▾</span></button>
-    <div class="lab-marca"><strong data-texto="paper"></strong> · <span>Laboratory</span></div>
-    <a class="lab-boton" data-atrib="href:blueprint">← Blueprint</a>
-    <a class="lab-boton" data-si="pdf" data-atrib="href:pdf" target="_blank" rel="noopener">📕 <span>Paper</span></a>
-  </header>
   <nav class="lab-galeria" data-hueco="galeria" hidden></nav>
-  <main data-hueco="escenas"></main>
+  <main class="lab-principal" data-hueco="escenas"></main>
 </template>
 
 <template id="lab-ficha">
   <button type="button" class="lab-tarjeta">
     <span class="dibujo" data-hueco="dibujo">🧪</span>
-    <b data-texto="numero"></b> <span data-texto="titulo"></span>
+    <span><b data-texto="numero"></b> · <span data-texto="titulo"></span></span>
   </button>
 </template>
 
@@ -21,7 +15,7 @@
   <section class="lab-escena" hidden>
     <div class="lab-titulo">
       <h1 data-texto="titulo"></h1>
-      <details class="lab-explica"><summary>ⓘ <span>What it computes</span></summary><p data-texto="explica"></p></details>
+      <details class="lab-explica"><summary class="boton-casa">ⓘ <span>What it computes</span></summary><p data-texto="explica"></p></details>
     </div>
     <details class="lab-caja"><summary></summary><div data-hueco="motor"></div></details>
   </section>
