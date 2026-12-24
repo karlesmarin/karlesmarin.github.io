@@ -1,0 +1,9 @@
+{
+  "parametros": {"signo": "🎛️", "texto": "Parameters"},
+  "resultados": {"signo": "📋", "texto": "Results"},
+  "mapa":       {"signo": "🗺️", "texto": "Map"},
+  "paper":      {"signo": "📕", "texto": "Paper"},
+  "refs":       {"signo": "📚", "texto": "References"},
+  "guardar":    {"signo": "💾", "texto": "Save as PDF"},
+  "cerrar":     {"signo": "✖️", "texto": "Close"}
+}

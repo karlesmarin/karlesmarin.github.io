@@ -1,0 +1,52 @@
+/* El panel central: tarjetas, texto del paper y resultados plegables. Colores: estilo.css */
+.tarjeta h2 .num { margin-right: .2em; }
+.mandos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; font: 14px/1.4 var(--interfaz); }
+.mandos:empty { display: none; }
+.mandos a { padding: 3px 11px; border: 1px solid #a9c0d8; border-radius: 99px; background: #fff; color: var(--azul); text-decoration: none; }
+.mandos a:hover { background: #e8f1fa; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.filtros input, .filtros select { padding: 6px 10px; border: 1px solid #a9c0d8; border-radius: 7px; font: 15px var(--interfaz); }
+.filtros input { flex: 1; min-width: 180px; }
+
+/* un resultado plegado; al abrirlo, sus partes */
+details.resultado { display: block; padding: 0; }
+.resultado > summary { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 11px 14px; cursor: pointer; list-style: none; }
+.resultado > summary::-webkit-details-marker { display: none; }
+.resultado > summary::before { content: "▸"; color: var(--tinta-2); }
+.resultado[open] > summary::before { content: "▾"; }
+.resultado > .dentro { padding: 4px 16px 12px; border-top: 1px solid var(--linea); }
+.resultado > .dentro > .mandos { margin-top: 8px; }
+
+/* texto del paper (piezas) */
+.texto { overflow-wrap: anywhere; }
+.texto p { margin: 9px 0; }
+.texto h3 { margin: 20px 0 8px; color: var(--azul); font: 600 18px/1.35 var(--interfaz); }
+.texto ul, .texto ol { padding-left: 1.5em; }
+.texto img, .texto video, .texto svg { display: block; max-width: 100%; height: auto; margin: 10px auto; }
+.texto video { width: 100%; border-radius: 9px; }
+.formula { overflow-x: auto; text-align: center; margin: 10px 0; }
+.tabla { overflow-x: auto; margin: 12px 0; }
+.tabla table { margin: 0 auto; border-collapse: collapse; font: 15px/1.4 var(--interfaz); }
+.tabla th, .tabla td { padding: 4px 10px; border: 1px solid var(--linea); }
+.tabla th { background: #eef4fa; }
+figure { margin: 14px 0; }
+.texto .nota { font: 14px/1.45 var(--interfaz); color: var(--tinta-2); }
+.texto pre { overflow-x: auto; padding: 10px; border-radius: 7px; background: #f4f7fb; font-size: 13px; white-space: pre-wrap; }
+.texto blockquote { margin: 10px 0 10px 8px; padding-left: 14px; border-left: 3px solid var(--linea); }
+ul[data-clase=cifras] { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+ul[data-clase=cifras] p { margin: 0; }
+.plegable { margin: 9px 0; padding: 7px 12px; border: 1px solid var(--linea); border-radius: 8px; }
+.plegable > summary, .parte > summary { cursor: pointer; font: 600 14px/1.4 var(--interfaz); color: var(--azul); }
+.plegable[data-clase=plain] { background: var(--explicacion-f); border-color: var(--explicacion-m); }
+.enunciado { margin: 14px 0; padding: 10px 16px; border: 1px solid var(--marco); border-left: 2px solid var(--demostrado); border-radius: 9px; background: #f8fbff; }
+.enunciado h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 6px; font: 400 16px/1.4 var(--interfaz); }
+
+/* las partes de un resultado */
+.parte { margin: 8px 0; }
+.parte h4 { margin: 14px 0 4px; font: 700 13px var(--interfaz); color: var(--tinta-2); text-transform: uppercase; letter-spacing: .04em; }
+.parte h4 span, .parte summary span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.parte[data-parte=llana] { padding: 2px 12px 6px; border-radius: 8px; background: var(--explicacion-f); }
+
+.capitulos { list-style: none; margin: 0; padding: 0; font-family: var(--interfaz); }
+.capitulos li { padding: 4px 0; border-bottom: 1px solid var(--linea); }
