@@ -5,7 +5,7 @@
 import {ajustar} from './programas/rutas.js';
 
 export const HOJAS = ['estilo', 'centro', 'panel', 'botones-panel', 'ventana', 'tipos', 'visor-dibujo', 'cinco', 'pdf', 'referee',
-  'filtros', 'guia', 'seccion', 'lectura', 'cifras', 'botones', 'forma', 'sobrio'];
+  'filtros', 'guia', 'seccion', 'lectura', 'cifras', 'botones', 'forma'];
 
 export const hoja = nombre => new Promise((si, no) => {
   const l = Object.assign(document.createElement('link'),

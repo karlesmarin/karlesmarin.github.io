@@ -13,7 +13,7 @@
 <template id="lab-escena">
   <div class="lab-escena" hidden>
     <div class="lab-barra"><h2 class="lab-nombre"><span class="num" data-texto="numero"></span> <span data-texto="titulo"></span></h2>
-      </div>
+      <button type="button" class="boton-casa lab-imprimir">🖨️ <span>Print figure</span></button></div>
     <details class="lab-caja"><summary></summary><div data-hueco="motor"></div></details>
   </div>
 </template>
@@ -23,10 +23,13 @@
 </template>
 
 <template id="lab-comprobar">
-  <details class="lab-comprobar">
-    <summary class="boton-casa">🔍 <span>Check this figure</span></summary>
+  <section class="lab-comprobar">
+    <h3>🔍 <span>Check this figure</span></h3>
+    <p><b>Values now</b></p>
+    <table data-hueco="valores"></table>
     <p><b>Program that computes it</b> <span>(exact fractions; it runs in your browser)</span></p>
     <p data-hueco="programas"></p>
-    <p><button type="button" class="boton-casa" data-hueco="datos">⬇️ <span>Data (JSON)</span></button></p>
-  </details>
+    <p><button type="button" class="boton-casa" data-hueco="datos">⬇️ <span>Data (JSON)</span></button>
+       <button type="button" class="boton-casa" data-hueco="figura">⬇️ <span>Figure (SVG)</span></button></p>
+  </section>
 </template>
