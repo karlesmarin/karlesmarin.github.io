@@ -1,0 +1,18 @@
+<!-- El visor de dibujos (mapa y grafo). Solo forma: lo rellena programas/visor-dibujo.js -->
+<template id="visor-dibujo">
+  <div class="visor-dibujo">
+    <div class="dibujo-barra" role="toolbar" aria-label="Drawing tools">
+      <span data-barra="dibujo"></span>
+      <span class="dibujo-ayuda">wheel: zoom · drag: move · hover a box: what it uses and what uses it · click: open it</span>
+    </div>
+    <p class="dibujo-leyenda" data-si="leyenda" data-texto="leyenda"></p>
+    <div class="lienzo" data-hueco="lienzo" tabindex="0"></div>
+  </div>
+</template>
+
+<template id="vista-dibujo">
+  <div class="vista-dibujo">
+    <h1 data-texto="titulo"></h1>
+    <div class="dibujo-caja" data-hueco="dibujo"><p>Drawing…</p></div>
+  </div>
+</template>

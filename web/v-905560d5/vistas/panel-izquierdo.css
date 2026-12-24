@@ -1,0 +1,22 @@
+/* EL PANEL IZQUIERDO. Colores: --indice y --indice-2, en estilo.css */
+/* índice */
+.cuerpo { flex: 1; min-height: 0; display: flex; }
+.indice { width: 250px; flex: none; overflow-y: auto; background: var(--indice); font-size: 16px; line-height: 1.25; }
+.indice ul { list-style: none; margin: 0; padding: 0; }
+.indice .fila { display: flex; align-items: center; }
+.indice .fila:hover, .indice .actual > .fila { background: var(--indice-2); }
+.indice a { flex: 1; min-width: 0; padding: 8px 6px 8px 14px; color: #fff; text-decoration: none; overflow-wrap: anywhere;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, .75); }
+.indice .num { margin-right: .4em; }
+.indice button { border: 0; background: none; color: #fff; padding: 10px; cursor: pointer; text-shadow: 1px 2px 0 rgba(0, 0, 0, .75); }
+.indice button[aria-expanded=true] { transform: rotate(90deg); }
+.indice ul ul { background: var(--indice-2); }
+.indice ul ul a { padding: 5px 8px 5px 22px; font-size: 14.5px; }
+.sin-indice .indice { display: none; }
+.indice-barra { padding: 8px 10px; }
+.indice-barra:empty { display: none; }
+
+@media (max-width: 760px) {
+  .cuerpo { position: relative; }
+  .indice { position: absolute; inset: 0 auto 0 0; z-index: 5; width: min(300px, 85vw); box-shadow: 4px 0 18px rgba(0, 0, 0, .4); }
+}

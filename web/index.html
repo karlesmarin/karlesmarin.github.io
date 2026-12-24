@@ -3,7 +3,7 @@
 <script type="module">
 // la página puede estar guardada en el navegador (10 min): la versión del programa se pregunta siempre
 const v = await fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '');
-const programa = /^v-[0-9a-f]{8}$/.test(v.trim()) ? `./${v.trim()}/` : './v-9a8f3d5e/';
+const programa = /^v-[0-9a-f]{8}$/.test(v.trim()) ? `./${v.trim()}/` : './v-905560d5/';
 const {montar} = await import(`${programa}blueprint.js`);
 montar({datos: './datos/'});
 </script>

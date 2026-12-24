@@ -1,9 +1,0 @@
-/* «Referee»: tarjetas de texto, fichas plegables por resultado y filtros. Los colores de tipo: tipos.css */
-.vista-referee {max-width: 920px; margin: 0 auto}
-.vista-referee h1 {margin: 0 0 4px; font-size: 1.45rem; text-align: center}
-.referee-paper {margin: 0 0 14px; text-align: center; color: #52637a; font: 14px var(--interfaz)}
-.vista-referee table {width: 100%; font-size: .92em}
-.vista-referee td, .vista-referee th {vertical-align: top}
-.vista-referee .texto li {margin-bottom: 4px}
-.vista-referee a[data-tipo] {color: var(--tipo); font-weight: 600}
-.ficha > .dentro {padding-top: 10px}

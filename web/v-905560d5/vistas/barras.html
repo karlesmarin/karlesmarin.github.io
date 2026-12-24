@@ -1,0 +1,22 @@
+<!-- LA BARRA DE BOTONES, una para toda la web. En cualquier plantilla se pone con data-barra="zona"; qué botones lleva cada zona,
+     en qué orden y a qué lado (izq, centro, der) se dice en botones.json. Aquí, solo la forma. La rellena programas/barra.js.
+     Cada forma trae dos piezas: el enlace, si el botón lleva a un sitio, y el mando, si hace algo en la página. -->
+<template id="barra-lado"><span class="lado" data-atrib="data-lado:lado"></span></template>
+<template id="barra-lado-pastillas"><ul class="lado" data-clase="cifras" data-atrib="data-lado:lado"></ul></template>
+
+<template id="boton-cabecera">
+  <a class="boton" data-si="enlace"><span aria-hidden="true" data-si="signo" data-texto="signo"></span> <span data-si="texto" data-texto="texto"></span></a>
+</template>
+
+<template id="boton-casa">
+  <a class="boton-casa" data-si="enlace"><span aria-hidden="true" data-si="signo" data-texto="signo"></span> <span data-si="texto" data-texto="texto"></span></a>
+  <button class="boton-casa" type="button" data-si="mando"><span aria-hidden="true" data-si="signo" data-texto="signo"></span> <span data-si="texto" data-texto="texto"></span></button>
+</template>
+
+<template id="boton-panel">
+  <button class="boton-panel" type="button" data-si="mando"><span aria-hidden="true" data-si="signo" data-texto="signo"></span> <span data-si="texto" data-texto="texto"></span></button>
+</template>
+
+<template id="boton-pastilla">
+  <li class="etiqueta-casa" data-atrib="data-tono:tono"><p><a data-si="enlace" data-texto="texto"></a></p></li>
+</template>
