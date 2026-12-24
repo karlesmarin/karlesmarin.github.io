@@ -50,12 +50,17 @@
 [data-lemmario-lab] .lab-fig > .lab-imprimir { align-self: flex-end; margin: 8px; }
 .lab-impresion :is(svg, img) { max-width: 100%; height: auto; }
 /* el panel: dos pestañas horizontales */
-.lab-cuerpo .panel-barra { padding: 8px 10px 0; background: #e6eaee; border-bottom: 1px solid var(--marco); align-items: flex-end; }
+.lab-cuerpo .panel-barra { padding: 8px 10px 0; background: #f4f7fb; border-bottom: 1px solid var(--marco); align-items: flex-end; }
 .lab-cuerpo .panel-barra b { display: none; }
 .lab-cuerpo .panel-pestanas { flex: 1; gap: 4px; }
 /* dos fichas: redondeadas por arriba; la abierta es blanca y se une con la hoja */
-.lab-cuerpo .panel .panel-pestanas button { flex: 1; margin: 0 0 -1px; padding: 9px 8px; border: 1px solid var(--marco); border-radius: 14px 14px 0 0; background: #d5dce3; color: #44586b; box-shadow: none; transform: none; }
+.lab-cuerpo .panel .panel-pestanas button { flex: 1; margin: 0 0 -1px; padding: 9px 8px; border: 1px solid var(--marco); border-radius: 14px 14px 0 0; background: #d9edfa; color: #17405f; box-shadow: none; transform: none; }
 .lab-cuerpo .panel .panel-pestanas button[aria-pressed=true] { background: var(--papel); border-bottom-color: var(--papel); color: var(--azul); font-weight: 600; }
 .lab-cuerpo .panel .panel-acciones { margin-bottom: 5px; }
 .lab-cuerpo:has([data-accion=paper][aria-pressed=true]) { --ancho-panel: clamp(420px, 42vw, 760px); }
 .lab-comprobar { order: 4; margin-top: 8px; font: 14px/1.5 var(--interfaz); }
+/* la pestaña de la galería: cuelga de la cabecera, redondeada por abajo, sin ocupar sitio propio */
+.lab-asa { position: relative; height: 0; flex: none; z-index: 7; }
+.lab-asa button { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 3px 28px 6px; border: 0; border-radius: 0 0 14px 14px; background: var(--cab-2); color: #fff; font: 600 14px/1.4 var(--interfaz); white-space: nowrap; cursor: pointer; box-shadow: 0 3px 7px rgb(0 0 0 / .3); }
+.lab-asa button:hover { background: var(--indice-2); }
+.contenido.lab { padding-top: 36px; }
