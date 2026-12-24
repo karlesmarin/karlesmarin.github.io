@@ -1,0 +1,132 @@
+<!-- LA MAQUETACIÓN. Solo forma: ningún programa ni dato de un paper. La rellena programas/plantilla.js:
+     data-texto="x" pone el texto · data-atrib="href:x" pone un atributo · data-si="x" sale solo si hay x ·
+     data-hueco="x" es donde un programa cuelga otras piezas. -->
+
+<!-- el marco: cuatro zonas. Cada una tiene su fichero: cabecera.html, panel-izquierdo.html, panel.html (derecho) y, en el centro,
+     portada.html y las vistas. Los botones de todas: barras.html y botones.json -->
+<template id="pantalla">
+  <header class="cabecera" data-hueco="cabecera"></header>
+  <div class="cuerpo">
+    <nav class="indice" id="indice" aria-label="Contents" data-hueco="indice"></nav>
+    <main class="contenido" data-hueco="contenido" tabindex="-1"></main>
+    <aside class="panel" data-hueco="panel" aria-label="Panel" hidden></aside>
+  </div>
+</template>
+
+<template id="porhacer">
+  <div class="portada">
+    <h1 data-texto="titulo"></h1>
+    <p class="aviso"><span data-texto="vista"></span>: this view is not built yet.</p>
+  </div>
+</template>
+
+<template id="catalogo">
+  <section class="tarjeta">
+    <h2>All <span data-texto="cuantos"></span> results</h2>
+    <p class="leyenda" data-hueco="leyenda"></p>
+    <p class="filtros filtros-casa">
+      <input type="search" data-filtro="texto" placeholder="Search" aria-label="Search the results">
+      <select data-filtro="tipo" aria-label="Type" data-hueco="tipos"><option value="">All types</option></select>
+      <select data-filtro="prueba" aria-label="Evidence" data-hueco="pruebas"><option value="">All evidence</option></select>
+      <span data-barra="catalogo"></span>
+      <output data-hueco="quedan"></output>
+    </p>
+  </section>
+</template>
+
+<template id="seccion">
+  <section class="tarjeta seccion" data-atrib="id:id">
+    <h2><span class="num" data-si="num" data-texto="num"></span> <span data-texto="titulo"></span></h2>
+    <p class="mandos" data-barra="seccion"></p>
+    <div class="texto" data-hueco="cuerpo"></div>
+    <div data-hueco="resultados"></div>
+  </section>
+</template>
+
+<template id="resultado">
+  <details class="resultado" data-atrib="id:id, data-familia:familia, data-tipo:tipo">
+    <summary>
+      <span class="signo" aria-hidden="true" data-texto="signo"></span>
+      <h3><b data-texto="nombre"></b><span data-si="titulo"> · <span data-texto="titulo"></span></span></h3>
+      <span class="etiquetas" data-hueco="etiquetas"></span>
+    </summary>
+    <div class="dentro">
+      <p class="mandos" data-barra="resultado"></p>
+      <div class="deps" data-hueco="deps"></div>
+      <div class="texto" data-hueco="partes"></div>
+    </div>
+  </details>
+</template>
+
+<!-- de qué depende un resultado y quién lo usa -->
+<template id="deps-linea">
+  <p><b data-texto="rotulo"></b> <span data-hueco="enlaces"></span></p>
+</template>
+<template id="deps-nada">
+  <p>No direct links to other results.</p>
+</template>
+<template id="deps-enlace">
+  <a class="boton-casa" data-atrib="href:enlace" data-texto="texto"></a>
+</template>
+
+<!-- vista Complete -->
+<template id="resumen">
+  <section class="tarjeta">
+    <div class="texto" data-hueco="cuerpo"></div>
+  </section>
+</template>
+
+<template id="contenidos">
+  <section class="tarjeta">
+    <h2>Contents</h2>
+    <ul class="capitulos" data-hueco="lista"></ul>
+  </section>
+</template>
+
+<template id="capitulo-enlace">
+  <li><a data-atrib="href:enlace"><span class="num" data-si="num" data-texto="num"></span> <span data-texto="titulo"></span></a></li>
+</template>
+
+<template id="capitulo">
+  <section class="tarjeta seccion" data-atrib="id:id">
+    <h2><span class="num" data-si="num" data-texto="num"></span> <span data-texto="titulo"></span></h2>
+    <p class="mandos" data-barra="capitulo"></p>
+    <div class="texto" data-hueco="cuerpo"></div>
+    <p class="mandos" data-barra="capitulo"></p>
+  </section>
+</template>
+
+<template id="cabeza-enunciado">
+  <span><b data-texto="nombre"></b><span data-si="titulo"> · <span data-texto="titulo"></span></span></span>
+  <span class="etiquetas" data-hueco="etiquetas"></span>
+  <span data-barra="enunciado"></span>
+</template>
+
+<!-- las partes de un resultado, en la vista y en el panel -->
+<template id="parte-llana">
+  <div class="parte" data-parte="llana"><h4>In plain words <span data-hueco="nota"></span></h4><div data-hueco="cuerpo"></div></div>
+</template>
+<template id="parte-enunciado">
+  <div class="parte" data-parte="enunciado"><h4>Statement <span data-hueco="nota"></span></h4><div data-hueco="cuerpo"></div></div>
+</template>
+<template id="parte-prueba">
+  <details class="parte" data-parte="prueba"><summary class="boton-casa">Proof <span data-hueco="nota"></span></summary><div data-hueco="cuerpo"></div></details>
+</template>
+<template id="parte-mas">
+  <div class="parte" data-parte="mas"><div data-hueco="cuerpo"></div></div>
+</template>
+<template id="parte-falta">
+  <p class="aviso">The statement is missing from its box on the published page. Read it in the paper.</p>
+</template>
+
+<template id="tema">
+  <span class="etiqueta-casa" data-texto="texto"></span>
+</template>
+
+<template id="leyenda-tipo">
+  <span class="etiqueta-casa" data-atrib="data-tipo:tipo" data-texto="texto"></span>
+</template>
+
+<template id="etiqueta">
+  <span class="etiqueta etiqueta-casa" data-atrib="data-color:color, data-alcance:alcance, title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></span>
+</template>
