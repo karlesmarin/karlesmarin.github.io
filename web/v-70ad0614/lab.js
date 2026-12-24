@@ -109,8 +109,8 @@ async function montar(opciones) {
   usarMacros(paper.macros);
 
   // el Python de cada lab: el publicado, una sola copia
-  const fuentes = {};
-  await Promise.all([...new Set(labs.flatMap(x => x.files))].map(async f => {
+  const fuentes = Object.assign({}, ...labs.map(x => x.propios));      // los que ya vienen en los datos
+  await Promise.all([...new Set(labs.flatMap(x => x.files))].filter(f => !(f in fuentes)).map(async f => {
     const r = await traer(`${sitio}${slug}/lab/${f.split('/').pop()}`);
     if (!r.ok) throw new Error(`Missing lab file: ${f}`);
     fuentes[f.split('/').pop()] = await r.text();
@@ -215,9 +215,11 @@ async function montar(opciones) {
   // lo necesario para rehacer la figura fuera de aquí: valores, programa, resultado y el propio dibujo
   function comprobar(i) {
     const x = labs[i], {mandos} = partes[i], e = pieza('lab-comprobar').firstElementChild;
-    const programas = x.files.map(f => new URL(`${sitio}${paper.slug}/lab/${f.split('/').pop()}`, location.href).href);
-    for (const u of programas)
-      hueco(e, 'programas').append(Object.assign(document.createElement('a'), {href: u, target: '_blank', rel: 'noopener', textContent: u.split('/').pop()}), ' ');
+    const enlaces = x.files.map(f => [f.split('/').pop(), labs.some(y => y.propios?.[f]) ? URL.createObjectURL(new Blob([fuentes[f]], {type: 'text/plain;charset=utf-8'}))
+      : new URL(`${sitio}${paper.slug}/lab/${f.split('/').pop()}`, location.href).href]);
+    const programas = enlaces.map(([n, u]) => u.startsWith('blob:') ? n : u);
+    for (const [n, u] of enlaces)
+      hueco(e, 'programas').append(Object.assign(document.createElement('a'), {href: u, target: '_blank', rel: 'noopener', textContent: n}), ' ');
     const nombre = `${paper.slug}_${x.node.replace(':', '-')}`;
     hueco(e, 'datos').addEventListener('click', () => bajar(`${nombre}.json`, 'application/json', JSON.stringify({
       paper: paper.titulo, pdf: paper.pdf, result: x.node, programs: programas,
@@ -265,7 +267,29 @@ async function montar(opciones) {
   window.LEMMARIO_LABS = labs;
   for (const f of MOTOR) await cargar(`${sitio}lemmario-assets/${f}`);
   const pedido = labs.findIndex(x => x.node === new URLSearchParams(location.search).get('lab'));
-  const juzgar = (i, texto) => pintarVeredicto(hueco(partes[i].escena, 'veredicto'), labs[i].veredictos, texto, {idioma, t});
+  // las pruebas al azar viajan como una entrada escondida del propio cálculo: el motor no se toca
+  const pedir = (i, valores) => {
+    const {mandos} = partes[i];
+    for (const [k, v] of Object.entries(valores)) { const c = mandos.querySelector(`[data-name="${k}"]`); if (c) c.value = v; }
+    mandos.querySelector('.lm-run').click();
+  };
+  const escondida = i => {
+    const forma = partes[i].mandos.querySelector('.lm-form');
+    let c = forma.querySelector('[data-name=pruebas]');
+    if (!c) {
+      c = forma.appendChild(Object.assign(document.createElement('input'), {type: 'hidden'}));
+      c.dataset.name = 'pruebas';
+    }
+    return c;
+  };
+  const juzgar = (i, texto) => {
+    const pr = labs[i].veredictos?.prueba;
+    pintarVeredicto(hueco(partes[i].escena, 'veredicto'), labs[i].veredictos, texto, {idioma, t,
+      intentar: pr && (() => { escondida(i).value = `${pr.casos}:${1 + Math.floor(Math.random() * 1e6)}`; pedir(i, {}); }),
+      cargar: caso => pedir(i, caso)});
+    const c = partes[i].mandos.querySelector('[data-name=pruebas]');
+    if (c) c.value = '';                      // cada petición de pruebas vale para un solo cálculo
+  };
   partes.forEach((p, i) => sacarMandos(p, i, enBloques, juzgar));
   elegir(Math.max(pedido, 0));
   if (innerWidth > 900) abrirPanel('parametros');

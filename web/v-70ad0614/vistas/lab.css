@@ -71,3 +71,6 @@
 .lab-chip[data-fallo=si][data-clase=numerico] { border-style: dashed; border-color: var(--programa-m); background: var(--programa-f); color: var(--programa); }
 .lab-chip[data-fallo=no] { border-color: #c0392b; background: #fdecea; color: #8e1f14; font-weight: 600; }
 .lab-veredicto small { color: var(--tinta-2); }
+.lab-romper { font: 600 13px/1.4 var(--interfaz); cursor: pointer; }
+.lab-pruebas { flex-basis: 100%; margin: 0; padding: 6px 12px; border-left: 4px solid var(--lean-m); background: var(--lean-f); border-radius: 0 8px 8px 0; }
+.lab-pruebas[data-fallo=no] { border-color: #c0392b; background: #fdecea; color: #8e1f14; font-weight: 600; }
