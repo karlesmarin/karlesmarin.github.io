@@ -18,10 +18,19 @@ else {
     const r = await fetch(new URL('version.txt', import.meta.url), {cache: 'no-store'});
     if (!r.ok) throw new Error(`version.txt: ${r.status}`);
     const casa = new URL(`${(await r.text()).trim()}/`, import.meta.url);
-    if (que === 'lab') (await import(new URL('lab.js', casa))).montarLab({datos, paper});
-    else (await import(new URL('blueprint.js', casa))).montar({datos, paper, vista});
+    if (que === 'lab') await (await import(new URL('lab.js', casa))).montarLab({datos, paper});
+    else await (await import(new URL('blueprint.js', casa))).montar({datos, paper, vista});
+    sessionStorage.removeItem('abrir-otra-vez');
   } catch (e) {
     console.error(e);
+    // un programa que no llegó no se puede volver a pedir desde aquí: la página se recarga sola, una vez
+    if (!sessionStorage.getItem('abrir-otra-vez')) {
+      sessionStorage.setItem('abrir-otra-vez', '1');
+      await new Promise(seguir => setTimeout(seguir, 1200));
+      location.reload();
+      await new Promise(() => {});
+    }
+    sessionStorage.removeItem('abrir-otra-vez');
     const p = document.createElement('p');
     p.textContent = `This page could not be loaded (${e.message}). Reload it in a moment.`;
     document.querySelector('.previo')?.classList.remove('previo');      // fuera el reloj; queda a la vista el título y la lista de resultados

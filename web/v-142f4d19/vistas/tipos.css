@@ -1,0 +1,42 @@
+/* Un color por tipo de resultado, el mismo en el texto, el índice, la leyenda y el panel. El signo lo da signos.json.
+   --tipo: letra y borde · --tipo-f: fondo suave · --tipo-c: la versión clara, para el índice (fondo azul) */
+[data-tipo=theorem]     {--tipo: #1d56b0; --tipo-f: #e8f0fd; --tipo-c: #9cc2ff}
+[data-tipo=proposition] {--tipo: #6a35b1; --tipo-f: #f2ecfc; --tipo-c: #d3b4ff}
+[data-tipo=lemma]       {--tipo: #2b7a36; --tipo-f: #e9f6ea; --tipo-c: #9be6a5}
+[data-tipo=corollary]   {--tipo: #a85b00; --tipo-f: #fdf1e0; --tipo-c: #ffc873}
+[data-tipo=definition]  {--tipo: #00736e; --tipo-f: #e2f5f4; --tipo-c: #7fe3dd}
+[data-tipo=example]     {--tipo: #a3276b; --tipo-f: #fcebf4; --tipo-c: #ffa8d5}
+[data-tipo=remark]      {--tipo: #566270; --tipo-f: #f0f2f5; --tipo-c: #d5dbe3}
+[data-tipo=observation] {--tipo: #7a5a3a; --tipo-f: #f6efe8; --tipo-c: #e3c5a6}
+[data-tipo=question]    {--tipo: #b3261e; --tipo-f: #fdecea; --tipo-c: #ffaaa3}
+[data-tipo=conjecture]  {--tipo: #8c1c52; --tipo-f: #f9e8f0; --tipo-c: #ff9fc6}
+[data-tipo=result]      {--tipo: #33507a; --tipo-f: #edf1f7; --tipo-c: #bccbe2}
+
+.resultado[data-tipo], .enunciado[data-tipo] {border-left: 2px solid var(--tipo)}
+.resultado[data-tipo] > summary {background: var(--tipo-f)}
+.enunciado[data-tipo] {background: var(--tipo-f)}
+.resultado[data-tipo] > summary b, .enunciado[data-tipo] h4 b {color: var(--tipo)}
+[data-tipo=question].resultado, [data-tipo=question].enunciado,
+[data-tipo=conjecture].resultado, [data-tipo=conjecture].enunciado {border-left-style: dashed}
+
+.leyenda span[data-tipo] {color: var(--tipo); background-color: var(--tipo-f); border-color: var(--tipo)}
+.indice a[data-tipo] {border-left: 4px solid var(--tipo-c); padding-left: 7px}
+.panel .panel-lista button[data-tipo] {border-left: 5px solid var(--tipo); background: var(--tipo-f)}
+.panel-lista button[data-tipo] b {color: var(--tipo)}
+.panel-resultado[data-tipo] {border-top: 5px solid var(--tipo); padding-top: 6px}
+
+/* EN EL CENTRO las cajas van suaves (mismo tono, mucho menos color): manda el texto. Índice y panel, como estaban. */
+.contenido [data-tipo=theorem] {--tipo: #3f5f8a; --tipo-f: #f5f8fc; --borde: #b9c9e0}
+.contenido [data-tipo=proposition] {--tipo: #65548a; --tipo-f: #f8f6fc; --borde: #c9bedd}
+.contenido [data-tipo=lemma] {--tipo: #46704e; --tipo-f: #f5f9f5; --borde: #b6d2ba}
+.contenido [data-tipo=corollary] {--tipo: #83653c; --tipo-f: #fcf8f2; --borde: #dcc7a5}
+.contenido [data-tipo=definition] {--tipo: #35706d; --tipo-f: #f3f9f9; --borde: #afd3d1}
+.contenido [data-tipo=example] {--tipo: #85506c; --tipo-f: #fbf6f9; --borde: #dcbdcd}
+.contenido [data-tipo=remark] {--tipo: #5b6672; --tipo-f: #f6f7f9; --borde: #cbd2da}
+.contenido [data-tipo=observation] {--tipo: #75604a; --tipo-f: #f9f7f4; --borde: #d6c7b6}
+.contenido [data-tipo=question] {--tipo: #94524d; --tipo-f: #fcf6f5; --borde: #e0bbb7}
+.contenido [data-tipo=conjecture] {--tipo: #80485f; --tipo-f: #fbf5f8; --borde: #d9bac8}
+.contenido [data-tipo=result] {--tipo: #47597a; --tipo-f: #f5f7fa; --borde: #c0cbdc}
+.contenido .leyenda span[data-tipo] {border-color: var(--borde)}
+.contenido .resultado[data-tipo], .contenido .enunciado[data-tipo] {border-color: var(--borde); border-left-color: var(--tipo); box-shadow: none}
+.contenido .resultado[data-tipo]:target {box-shadow: 0 0 0 3px var(--borde)}

@@ -1,0 +1,29 @@
+<!-- «How to use», una para todos los papers. Solo forma: la rellena programas/vista-guia.js con vistas/guia.json -->
+<template id="guia">
+  <div class="vista-guia">
+    <h1>🛟 <span data-texto="titulo"></span></h1>
+    <p class="guia-entradilla" data-texto="entradilla"></p>
+    <div class="guia-rejilla" data-hueco="rejilla"></div>
+    <p class="mandos" data-barra="guia"></p>
+  </div>
+</template>
+
+<template id="guia-tarjeta">
+  <section class="tarjeta guia-tarjeta" data-atrib="id:id">
+    <h2><span aria-hidden="true" data-texto="signo"></span> <span data-texto="titulo"></span></h2>
+    <dl data-hueco="puntos"></dl>
+  </section>
+</template>
+
+<template id="guia-punto">
+  <dt data-texto="que"></dt>
+  <dd><span data-texto="como"></span> <a class="boton-casa" data-si="enlace" data-atrib="href:enlace">Open →</a></dd>
+</template>
+
+<!-- una página propia del paper -->
+<template id="pagina-propia">
+  <section class="tarjeta">
+    <h1 data-texto="titulo"></h1>
+    <div class="texto" data-hueco="cuerpo"></div>
+  </section>
+</template>
