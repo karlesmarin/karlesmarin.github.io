@@ -215,7 +215,7 @@ async function montar(opciones) {
   // lo necesario para rehacer la figura fuera de aquí: valores, programa, resultado y el propio dibujo
   function comprobar(i) {
     const x = labs[i], {mandos} = partes[i], e = pieza('lab-comprobar').firstElementChild;
-    const enlaces = x.files.map(f => [f.split('/').pop(), x.propios?.[f] ? URL.createObjectURL(new Blob([x.propios[f]], {type: 'text/plain;charset=utf-8'}))
+    const enlaces = x.files.map(f => [f.split('/').pop(), labs.some(y => y.propios?.[f]) ? URL.createObjectURL(new Blob([fuentes[f]], {type: 'text/plain;charset=utf-8'}))
       : new URL(`${sitio}${paper.slug}/lab/${f.split('/').pop()}`, location.href).href]);
     const programas = enlaces.map(([n, u]) => u.startsWith('blob:') ? n : u);
     for (const [n, u] of enlaces)

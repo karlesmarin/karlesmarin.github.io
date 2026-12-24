@@ -236,5 +236,8 @@
  "seed": "semilla",
  "none of the claims failed": "ninguna afirmación ha fallado",
  "Evidence, not a proof": "Es un indicio, no una demostración",
- "Load the first failing case": "Cargar el primer caso que falla"
+ "Load the first failing case": "Cargar el primer caso que falla",
+ "random cases in floating point": "casos al azar en coma flotante",
+ "within the regions of the paper": "dentro de las regiones del paper",
+ "nothing to check": "nada que comprobar"
 }
