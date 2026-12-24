@@ -97,6 +97,7 @@ async function montar(opciones) {
 
   const {montarPanel} = await import('./programas/panel.js');
   const {pintarVeredicto} = await import('./programas/veredicto.js');
+  const {ponerPasos} = await import('./programas/pasos.js');
   const {cargarBotones} = await import('./programas/botones-panel.js');
   const {resultadosDe} = await import('./programas/resultado.js');
   const {paperEntero} = await import('./programas/panel-paper.js');
@@ -291,6 +292,7 @@ async function montar(opciones) {
     if (c) c.value = '';                      // cada petición de pruebas vale para un solo cálculo
   };
   partes.forEach((p, i) => sacarMandos(p, i, enBloques, juzgar));
+  partes.forEach((p, i) => ponerPasos(p.mandos, () => pedir(i, {}), {t}));
   elegir(Math.max(pedido, 0));
   if (innerWidth > 900) abrirPanel('parametros');
   // las miniaturas: el primer dibujo de cada lab, tal como salió (no se guarda ninguna imagen)
