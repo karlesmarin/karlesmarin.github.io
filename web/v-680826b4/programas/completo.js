@@ -1,5 +1,5 @@
 // Vista Complete: el texto entero del paper, una sección cada vez; la primera página es el resumen y el índice.
-import {conIdioma} from './idioma.js';
+import {conIdioma, t} from './idioma.js';
 import {pieza, hueco} from './plantilla.js';
 import {pintar, tramos} from './bloques.js';
 import {nombre, etiquetas, resultadosDe} from './resultado.js';
@@ -42,17 +42,17 @@ export async function pintarCompleto(zona, {paper, signos}, {seccion, ancla}) {
     hueco(c, 'lista').append(...capitulos.map(x => pieza('capitulo-enlace', {...x, enlace: enlace(x)})));
     zona.append(c);
   } else {
-    const c = capitulos[i], t = pieza('capitulo', c);
-    hueco(t, 'cuerpo').append(pintar(c.bloques, cabeza));
-    for (const donde of [hueco(t, 'mandos'), hueco(t, 'pie')]) {
-      donde.append(pieza('paso', {enlace: base, texto: 'Contents'}));
+    const c = capitulos[i], hoja = pieza('capitulo', c);
+    hueco(hoja, 'cuerpo').append(pintar(c.bloques, cabeza));
+    for (const donde of [hueco(hoja, 'mandos'), hueco(hoja, 'pie')]) {
+      donde.append(pieza('paso', {enlace: base, texto: t('Contents')}));
       if (c.pagina) donde.append(pieza('paso-pdf', {pagina: c.pagina}));
-      if (i > 0) donde.append(pieza('paso', {enlace: enlace(capitulos[i - 1]), texto: '← Previous'}));
-      if (i < capitulos.length - 1) donde.append(pieza('paso', {enlace: enlace(capitulos[i + 1]), texto: 'Next →'}));
+      if (i > 0) donde.append(pieza('paso', {enlace: enlace(capitulos[i - 1]), texto: t('← Previous')}));
+      if (i < capitulos.length - 1) donde.append(pieza('paso', {enlace: enlace(capitulos[i + 1]), texto: t('Next →')}));
     }
-    zona.append(t);
+    zona.append(hoja);
   }
-  const inicio = {num: '', titulo: 'At a glance', enlace: base, actual: i < 0, hijos: []};
+  const inicio = {num: '', titulo: t('At a glance'), enlace: base, actual: i < 0, hijos: []};
   return [inicio].concat(capitulos.map((c, n) => ({num: c.num, titulo: c.titulo, enlace: enlace(c), actual: n === i,
     hijos: enunciados(c.bloques).map(b => {
       const r = por.get(b.id);

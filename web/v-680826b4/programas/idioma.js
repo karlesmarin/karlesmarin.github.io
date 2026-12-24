@@ -5,9 +5,12 @@ import {ajustes} from './rutas.js';
 import {traer} from './traer.js';
 
 export const IDIOMAS = {en: 'English', es: 'Español'};
-const pedido = new URLSearchParams(location.search).get('lang') || ajustes.idioma || localStorage.getItem('idioma') || 'en';
+// Orden: lo pedido en la dirección, lo que la persona eligió antes, el idioma de su navegador; si no, inglés.
+const enDireccion = new URLSearchParams(location.search).get('lang');
+const navegador = [...(navigator.languages || []), navigator.language].map(x => (x || '').slice(0, 2).toLowerCase()).find(x => x in IDIOMAS);
+const pedido = enDireccion || ajustes.idioma || localStorage.getItem('idioma-elegido') || navegador || 'en';
 export const idioma = pedido in IDIOMAS ? pedido : 'en';
-localStorage.setItem('idioma', idioma);                      // los enlaces internos no llevan ?lang=
+if (enDireccion in IDIOMAS) localStorage.setItem('idioma-elegido', enDireccion);   // los enlaces internos no llevan ?lang=
 document.documentElement.lang = idioma;
 
 async function cargar() {
