@@ -1,10 +1,4 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blueprint</title><link rel="icon" href="data:,">
-<script type="module">
-// la página puede estar guardada en el navegador (10 min): la versión del programa se pregunta siempre
-const v = await fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '');
-const programa = /^v-[0-9a-f]{8}$/.test(v.trim()) ? `./${v.trim()}/` : './v-4dd13a31/';
-const {montar} = await import(`${programa}blueprint.js`);
-montar({datos: './datos/'});
-</script>
-</head><body></body></html>
+<link rel="stylesheet" href="abrir.css"><script type="module" src="abrir.js"></script>
+</head><body><main class="previo"></main></body></html>

@@ -1,0 +1,30 @@
+// encaje: web de blueprints (no investigación). Miré Lemmario, el comprobador de enlaces de un paper y la prueba de lector de los labs: hacen o
+// prueban páginas en Python; ninguno abre el programa común en el navegador. Aquí está, una sola vez, lo que repetía cada página de entrada.
+// Se publica en web/abrir.js. Una página solo dice qué quiere:
+//   <script type="module" src="/web/abrir.js" data-paper="ghu-x" data-vista="mapa"></script>
+// data-que="lab" abre el laboratorio. Sin data-paper, el paper va en la dirección (?p=).
+const {paper, vista, que} = document.querySelector('script[src*="abrir.js"]').dataset;
+const datos = new URL('datos/', import.meta.url).href;
+
+// abierto desde la portada del Atlas (en su marco): ocupa la ventana, que esta página ya trae su cabecera
+const enElAtlas = () => {
+  try { return self !== top && /^\/blueprints\/(index\.html)?$/.test(top.location.pathname); } catch { return false; }
+};
+
+if (enElAtlas()) top.location.replace(location.href);
+else {
+  try {
+    // la versión del programa se pregunta siempre: el navegador guarda los ficheros unos minutos y podría mezclar dos
+    const r = await fetch(new URL('version.txt', import.meta.url), {cache: 'no-store'});
+    if (!r.ok) throw new Error(`version.txt: ${r.status}`);
+    const casa = new URL(`${(await r.text()).trim()}/`, import.meta.url);
+    if (que === 'lab') (await import(new URL('lab.js', casa))).montarLab({datos, paper});
+    else (await import(new URL('blueprint.js', casa))).montar({datos, paper, vista});
+  } catch (e) {
+    console.error(e);
+    const p = document.createElement('p');
+    p.textContent = `This page could not be loaded (${e.message}). Reload it in a moment.`;
+    document.querySelector('.previo')?.classList.remove('previo');      // fuera el reloj; queda a la vista el título y la lista de resultados
+    document.body.prepend(p);
+  }
+}
