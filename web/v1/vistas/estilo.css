@@ -103,3 +103,11 @@ a { color: var(--enlace); }
 .deps p {display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0}
 .deps b {min-width: 4.5rem}
 .deps span {display: contents}
+
+/* la marca, como el título de un paper (.portada h1), con el relieve hacia oscuro porque el fondo es azul */
+.marca { font: 700 33px/1.2 var(--lectura); letter-spacing: .01em; text-shadow: 0 1px 0 #2c4f6d, 0 2px 0 #24435e, 0 3px 0 #1b354c, 0 5px 9px rgb(0 0 0 / .35); }
+@media (min-width: 1100px) {
+  .cabecera { position: relative; }
+  .cabecera .marca { position: absolute; left: 50%; top: 5px; transform: translateX(-50%); }
+  .cabecera .menor { margin-left: auto; }
+}
