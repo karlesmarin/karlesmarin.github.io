@@ -1,3 +1,4 @@
+import {conIdioma} from './idioma.js';
 import {t} from './idioma.js';
 // Pestaña «Results»: la lista de resultados y, al elegir uno, su explicación, enunciado y prueba.
 import {pieza, hueco} from './plantilla.js';
@@ -44,7 +45,7 @@ function pruebaSinTexto(paper, r) {
 async function uno({paper, dato, mostrar, signos}) {
   const r = resultadosDe(paper).find(x => x.id === dato);
   if (!r) throw new Error(`there is no result “${dato}”`);
-  const nodo = pieza('panel-resultado', {id: r.id, tipo: r.tipo, pagina: paper.pdf && r.pagina ? r.pagina : '', y: r.y ? String(r.y) : ''}).firstElementChild;
+  const nodo = pieza('panel-resultado', {lab: conIdioma(r.lab), id: r.id, tipo: r.tipo, pagina: paper.pdf && r.pagina ? r.pagina : '', y: r.y ? String(r.y) : ''}).firstElementChild;
   const donde = hueco(nodo, 'partes');
   donde.append(await partes(paper.slug, r.id));
   if (!donde.querySelector('[data-parte=prueba]')) {

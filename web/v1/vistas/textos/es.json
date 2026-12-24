@@ -208,5 +208,17 @@
  "Figure": "Figura",
  "Result": "Resultado",
  "Parameters": "Parámetros",
- "Examples": "Ejemplos"
+ "Examples": "Ejemplos",
+ "In the paper": "En el paper",
+ "Open in the blueprint": "Abrir en el blueprint",
+ "Hide": "Ocultar",
+ "Check": "Comprobar",
+ "Check this figure": "Comprobar esta figura",
+ "Values now": "Valores actuales",
+ "Program that computes it": "Programa que la calcula",
+ "(exact fractions; it runs in your browser)": "(fracciones exactas; corre en tu navegador)",
+ "Data (JSON)": "Datos (JSON)",
+ "Figure (SVG)": "Figura (SVG)",
+ "Print figure": "Imprimir figura",
+ "Try it in the lab": "Probar en el laboratorio"
 }

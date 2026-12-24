@@ -4,10 +4,10 @@
 // Ocupa la página entera. `estructura(paper)` devuelve los datos sin montar nada.
 import {ajustar} from './programas/rutas.js';
 
-const HOJAS = ['estilo', 'centro', 'panel', 'botones-panel', 'ventana', 'tipos', 'visor-dibujo', 'cinco', 'pdf', 'referee',
+export const HOJAS = ['estilo', 'centro', 'panel', 'botones-panel', 'ventana', 'tipos', 'visor-dibujo', 'cinco', 'pdf', 'referee',
   'filtros', 'guia', 'seccion', 'lectura', 'cifras', 'botones', 'forma'];
 
-const hoja = nombre => new Promise((si, no) => {
+export const hoja = nombre => new Promise((si, no) => {
   const l = Object.assign(document.createElement('link'),
     {rel: 'stylesheet', href: new URL(`vistas/${nombre}.css`, import.meta.url).href, onload: si,
       onerror: () => no(new Error(`Stylesheet not found: ${nombre}`))});

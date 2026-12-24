@@ -1,3 +1,4 @@
+import {conIdioma} from './idioma.js';
 import {t} from './idioma.js';
 // Vista Blueprint: título del paper, «At a glance», el catálogo y, por secciones, sus resultados plegables.
 import {pieza, hueco} from './plantilla.js';
@@ -54,7 +55,7 @@ function catalogo(paper, signos) {
 
 function ficha(paper, signos, r) {
   const tipo = signos.resultados[r.tipo], entero = paper.vistas.includes('completo');
-  const f = pieza('resultado', {revisar: paper.vistas.includes('referee') && `${direccion(paper, 'referee')}#ref-${r.id}`, id: r.id, tipo: r.tipo, familia: tipo.familia, signo: tipo.signo, nombre: nombre(r), titulo: r.titulo,
+  const f = pieza('resultado', {lab: conIdioma(r.lab), revisar: paper.vistas.includes('referee') && `${direccion(paper, 'referee')}#ref-${r.id}`, id: r.id, tipo: r.tipo, familia: tipo.familia, signo: tipo.signo, nombre: nombre(r), titulo: r.titulo,
     pagina: paper.pdf && r.pagina ? String(r.pagina) : '', y: r.y ? String(r.y) : '', mapa: paper.vistas.includes('mapa'),
     contexto: entero && `${direccion(paper, 'completo')}#${r.id}`}).firstElementChild;
   f.dataset.prueba = r.comprobado.map(x => x.sistema).join(' ');

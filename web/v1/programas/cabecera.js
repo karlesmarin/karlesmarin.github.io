@@ -1,4 +1,4 @@
-import {IDIOMAS, enIdioma, idioma, t} from './idioma.js';
+import {IDIOMAS, enIdioma, conIdioma, idioma, t} from './idioma.js';
 // La barra de botones (los que tiene ESTE paper), el selector de paper y el botón del índice.
 import {pieza, hueco} from './plantilla.js';
 
@@ -10,7 +10,7 @@ export function pintarCabecera(pantalla, paper, lista, signos) {
   for (const b of signos.menor) menor.append(boton(b, b.vista));
   for (const b of signos.barra) {
     if (b.clave === 'laboratorio') {
-      if (paper.laboratorio) barra.append(pieza('boton', {...b, enlace: paper.laboratorio, destino: '_blank', ayuda: t('Open the lab')}));
+      if (paper.laboratorio) barra.append(pieza('boton', {...b, ...(paper.laboratorio.startsWith('lab.html') ? {enlace: conIdioma(paper.laboratorio), destino: '_self'} : {enlace: paper.laboratorio, destino: '_blank'}), ayuda: t('Open the lab')}));
     } else if (b.enlace || b.clave === 'blueprint' || paper.vistas.includes(b.clave)) barra.append(boton(b, b.clave));
   }
   for (const [clave, texto] of Object.entries(IDIOMAS))

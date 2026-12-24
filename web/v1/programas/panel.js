@@ -12,9 +12,9 @@ import {refs} from './panel-refs.js';
 const PESTANAS = [resultados, mapa, paperEntero, refs];
 
 /** `fuera(clave, dato)`: lo que se hace con una petición en las vistas que no llevan panel. */
-export function montarPanel(raiz, paper, signos, fuera) {
+export function montarPanel(raiz, paper, signos, fuera, {pestanas: propias = PESTANAS} = {}) {
   const panel = hueco(raiz, 'panel'), cuerpo = raiz.querySelector('.cuerpo');
-  const pestanas = PESTANAS.filter(p => p.hay(paper));
+  const pestanas = propias.filter(p => p.hay(paper));
   if (!panel || !pestanas.length) return;
   panel.append(pieza('panel'));
   const titulo = hueco(panel, 'titulo'), hoja = hueco(panel, 'hoja'), acciones = hueco(panel, 'acciones');
@@ -26,6 +26,7 @@ export function montarPanel(raiz, paper, signos, fuera) {
 
   const botones = pestanas.map(p => {
     const b = boton(p.clave, () => mostrar(p.clave));
+    if (p.rotulo) b.lastElementChild.textContent = p.rotulo;
     hueco(panel, 'pestanas').append(b);
     return b;
   });
@@ -63,7 +64,7 @@ export function montarPanel(raiz, paper, signos, fuera) {
     if (habiaIndice) raiz.querySelector('.menu').click();      // al desplegar, se cierra el índice de la izquierda
     panel.hidden = false;
     lengueta.setAttribute('aria-expanded', 'true');
-    lengueta.textContent = '▸ Hide';
+    lengueta.textContent = `▸ ${t('Hide')}`;
   }
   function cerrar() {
     if (panel.hidden) return;
@@ -72,7 +73,7 @@ export function montarPanel(raiz, paper, signos, fuera) {
     hoja.replaceChildren();
     if (habiaIndice && raiz.classList.contains('sin-indice')) raiz.querySelector('.menu').click();
     lengueta.setAttribute('aria-expanded', 'false');
-    lengueta.textContent = '🗂 Panel';
+    lengueta.textContent = `🗂 ${t('Panel')}`;
     origen?.focus?.();
   }
   const alternar = () => panel.hidden ? mostrar() : cerrar();

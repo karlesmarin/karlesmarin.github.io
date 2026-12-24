@@ -44,6 +44,9 @@ export function traducirDatos(d) {
 }
 
 /** Esta misma página en otro idioma. */
+/** Un enlace a otra página de la web que conserva el idioma. */
+export const conIdioma = enlace => enlace && idioma !== 'en' ? `${enlace}&lang=${idioma}` : enlace || '';
+
 export function enIdioma(otro) {
   const u = new URL(location.href);
   u.searchParams.set('lang', otro);

@@ -1,4 +1,5 @@
 // Vista Complete: el texto entero del paper, una sección cada vez; la primera página es el resumen y el índice.
+import {conIdioma} from './idioma.js';
 import {pieza, hueco} from './plantilla.js';
 import {pintar, tramos} from './bloques.js';
 import {nombre, etiquetas, resultadosDe} from './resultado.js';
@@ -25,7 +26,7 @@ export async function pintarCompleto(zona, {paper, signos}, {seccion, ancla}) {
     const r = por.get(b.id), tipo = tipoDe(b);
     if (tipo) donde.parentElement.dataset.tipo = tipo;      // el color del enunciado entero
     if (!r) { tramos(donde, b.x); return; }
-    const f = pieza('cabeza-enunciado', {id: r.id, nombre: nombre(r), titulo: r.titulo});
+    const f = pieza('cabeza-enunciado', {lab: conIdioma(r.lab), id: r.id, nombre: nombre(r), titulo: r.titulo});
     hueco(f, 'etiquetas').append(...etiquetas(r, signos));
     donde.append(f);
   };
