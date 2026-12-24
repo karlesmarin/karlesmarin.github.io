@@ -48,8 +48,41 @@ function bajar(nombre, tipo, texto) {
 }
 
 export async function montarLab(opciones = {}) {
+  try {
+    await montar(opciones);
+  } catch (e) {
+    console.error(e);
+    await sinLab(e);
+  }
+}
+
+// no hay lab que montar aquí: si el paper tiene el suyo en otra página, se abre; si no, se dice y se enlaza
+async function sinLab(error) {
+  const slug = ajustes.paper || new URLSearchParams(location.search).get('p');
+  const {paper: leerPaper, lista} = await import('./programas/datos.js');
+  const {t} = await import('./programas/idioma.js');
+  if (slug) {
+    try {
+      await lista();
+      const otro = (await leerPaper(slug)).laboratorio;
+      if (otro && !otro.startsWith('lab.html')) return location.replace(otro);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  const aviso = Object.assign(document.createElement('p'), {textContent: slug
+    ? `${t('The laboratory could not be opened')}: ${error.message}. ${t('Reload with Ctrl+F5.')} `
+    : `${t('Choose a paper in the blueprint and press its Lab button.')} `});
+  aviso.style.cssText = 'font: 18px/1.5 system-ui; margin: 40px auto; max-width: 640px; padding: 0 16px';
+  aviso.append(Object.assign(document.createElement('a'), {textContent: `📘 ${t('Open the blueprint')}`,
+    href: new URL(`../index.html${slug ? `?p=${slug}` : ''}`, ajustes.datos).href}));
+  document.body.replaceChildren(aviso);
+}
+
+async function montar(opciones) {
   ajustar(opciones);
   const slug = ajustes.paper || new URLSearchParams(location.search).get('p');
+  if (!slug) throw new Error('no paper');
   const {idioma, t} = await import('./programas/idioma.js');
   const {cargarPlantillas, pieza, hueco} = await import('./programas/plantilla.js');
   const {paper: leerPaper, lista, laboratorios, signos: leerSignos} = await import('./programas/datos.js');
