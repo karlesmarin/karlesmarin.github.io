@@ -224,5 +224,11 @@
  "The laboratory could not be opened": "No se ha podido abrir el laboratorio",
  "Reload with Ctrl+F5.": "Recarga con Ctrl+F5.",
  "Choose a paper in the blueprint and press its Lab button.": "Elige un paper en el blueprint y pulsa su botón Lab.",
- "Open the blueprint": "Abrir el blueprint"
+ "Open the blueprint": "Abrir el blueprint",
+ "Checked at": "Comprobado en",
+ "Checked": "Comprobado",
+ "exact": "exacto",
+ "numerical": "numérico",
+ "Exact: computed with fractions": "Exacto: calculado con fracciones",
+ "Numerical: floating point, an illustration and not a proof": "Numérico: coma flotante, ilustra y no demuestra"
 }

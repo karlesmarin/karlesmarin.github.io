@@ -24,7 +24,7 @@ function rotularMotor(zona, t) {
 }
 
 // el motor busca sus piezas dentro de su caja: las que se van al panel se le siguen dando (el motor publicado no se toca)
-function sacarMandos({motor, mandos}, i, enBloques) {
+function sacarMandos({motor, mandos}, i, enBloques, juzgar) {
   mandos.append(...motor.querySelectorAll(':scope > :is(.lm-form, .lm-ex, .lm-netnote)'));
   const uno = motor.querySelector.bind(motor), todos = motor.querySelectorAll.bind(motor);
   motor.querySelector = s => uno(s) || mandos.querySelector(s);
@@ -35,6 +35,7 @@ function sacarMandos({motor, mandos}, i, enBloques) {
     enBloques(i, salida.querySelector('.lm-figs'));
     const datos = salida.querySelector('.lm-data'), error = salida.querySelector('.lm-err');
     if (!datos && !error) return;
+    juzgar(i, datos?.textContent || '');
     mandos.querySelector('.lm-data')?.remove();
     if (datos) mandos.append(datos);
   };
@@ -95,6 +96,7 @@ async function montar(opciones) {
   const sitio = location.origin === new URL(PUBLICADO).origin ? '/blueprints/' : '/sitio/';
 
   const {montarPanel} = await import('./programas/panel.js');
+  const {pintarVeredicto} = await import('./programas/veredicto.js');
   const {cargarBotones} = await import('./programas/botones-panel.js');
   const {resultadosDe} = await import('./programas/resultado.js');
   const {paperEntero} = await import('./programas/panel-paper.js');
@@ -136,9 +138,10 @@ async function montar(opciones) {
   raiz.querySelector('.prueba').hidden = true;                                 // no todos los papers tienen lab
   botonIndice(raiz);
   const galeria = pieza('lab-galeria').firstElementChild;
-  const desplegar = Object.assign(document.createElement('button'), {type: 'button', className: 'boton'});
-  raiz.querySelector('.marca').after(desplegar);
-  raiz.querySelector('.cuerpo').before(galeria);
+  const desplegar = Object.assign(document.createElement('button'), {type: 'button'});
+  const asa = Object.assign(document.createElement('div'), {className: 'lab-asa'});    // la pestaña va al pie de la cabecera y baja con la galería
+  asa.append(desplegar);
+  raiz.querySelector('.cuerpo').before(galeria, asa);
   const abrir = si => {
     galeria.hidden = !si;
     desplegar.setAttribute('aria-expanded', String(si));
@@ -262,7 +265,8 @@ async function montar(opciones) {
   window.LEMMARIO_LABS = labs;
   for (const f of MOTOR) await cargar(`${sitio}lemmario-assets/${f}`);
   const pedido = labs.findIndex(x => x.node === new URLSearchParams(location.search).get('lab'));
-  partes.forEach((p, i) => sacarMandos(p, i, enBloques));
+  const juzgar = (i, texto) => pintarVeredicto(hueco(partes[i].escena, 'veredicto'), labs[i].veredictos, texto, {idioma, t});
+  partes.forEach((p, i) => sacarMandos(p, i, enBloques, juzgar));
   elegir(Math.max(pedido, 0));
   if (innerWidth > 900) abrirPanel('parametros');
   // las miniaturas: el primer dibujo de cada lab, tal como salió (no se guarda ninguna imagen)
