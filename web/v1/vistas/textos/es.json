@@ -193,5 +193,20 @@
  "169 references": "169 referencias",
  "Gallery": "Galería",
  "Laboratory": "Laboratorio",
- "What it computes": "Qué calcula"
+ "What it computes": "Qué calcula",
+ "Compute": "Calcular",
+ "🎲 random": "🎲 al azar",
+ "Examples:": "Ejemplos:",
+ "computed in": "calculado en",
+ "drag to turn": "arrastra para girar",
+ "🔗 copy a link with these values": "🔗 copiar un enlace con estos valores",
+ "⬇ table as CSV": "⬇ tabla en CSV",
+ "✅ Python ready": "✅ Python listo",
+ "⏳ loading Python in the browser (needs internet; first time ~15 s)…": "⏳ cargando Python en el navegador (necesita internet; la primera vez ~15 s)…",
+ "🧾 result for the default inputs (computed when the page was built)": "🧾 resultado para los valores por defecto (calculado al construir la página)",
+ "Interactive mode loads Python in your browser (needs internet). Until it is ready, the result below is the one for the default inputs, computed when this page was built.": "El modo interactivo carga Python en tu navegador (necesita internet). Mientras tanto, el resultado es el de los valores por defecto, calculado al construir la página.",
+ "Figure": "Figura",
+ "Result": "Resultado",
+ "Parameters": "Parámetros",
+ "Examples": "Ejemplos"
 }

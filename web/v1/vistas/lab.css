@@ -1,27 +1,32 @@
-/* encaje: web de blueprints. Laboratorio: solo COLOCA. Colores, cabecera y botones son los del blueprint (estilo, botones, forma). */
+/* encaje: web de blueprints. Laboratorio: solo COLOCA. Disposición, colores, índice, tarjetas y botones son los del blueprint. */
 .lab-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; padding: 12px 16px; border-bottom: 2px solid var(--marco); background: #dbe6f1; max-height: 46vh; overflow: auto; flex: none; }
 .lab-tarjeta { display: flex; flex-direction: column; gap: 6px; text-align: left; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-left: 2px solid var(--demostrado); border-radius: 10px; padding: 8px; cursor: pointer; font: 13px/1.35 var(--interfaz); box-shadow: 0 1px 4px rgb(23 37 63 / .15); }
 .lab-tarjeta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgb(23 37 63 / .2); }
 .lab-tarjeta.actual { border-color: #16406f; box-shadow: 0 0 0 2px #1d4f88; }
 .lab-tarjeta .dibujo { height: 96px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 30px; }
 .lab-tarjeta .dibujo > * { width: 100%; height: 100%; }
-.lab-principal { flex: 1; min-height: 0; overflow: auto; padding: 10px 16px 24px; }
-.lab-titulo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-.lab-titulo h1 { font: 600 23px/1.3 var(--lectura); margin: 0; flex: 1 1 460px; text-shadow: 1px 2px 3px rgb(16 39 61 / .2); }
-.lab-explica[open] { flex-basis: 100%; }
-.lab-explica p { max-width: 90ch; background: var(--explicacion-f); border-left: 2px solid var(--explicacion-m); border-radius: 8px; padding: 10px 14px; }
+
+/* la columna central del blueprint, con sitio para los mandos a su derecha */
+.contenido.lab > * { max-width: 1320px; }
+.lab-que p { max-width: 90ch; background: var(--explicacion-f); border-left: 2px solid var(--explicacion-m); border-radius: 8px; padding: 10px 14px; margin-bottom: 0; }
 .lab-caja > summary { display: none; }
-/* las piezas las crea el motor común (lemmario-assets/lab.js); aquí solo se colocan */
-[data-lemmario-lab] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 0 14px; grid-auto-flow: row dense; align-items: start; }
+/* las piezas las crea el motor común (lemmario-assets/lab.js); aquí solo se colocan: figura y resultados a la izquierda, mandos a la derecha */
+[data-lemmario-lab] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 0 18px; grid-auto-flow: row dense; align-items: start; }
 [data-lemmario-lab] > * { grid-column: 2; }
 [data-lemmario-lab] > .lm-out { display: contents; }
-[data-lemmario-lab] :is(.lm-figs, .lm-form, .lm-ex, .lm-data, .lm-netnote, .lm-state, .lm-busy) { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; font-family: var(--interfaz); box-shadow: 0 1px 4px rgb(23 37 63 / .12); }
-[data-lemmario-lab] .lm-figs { grid-column: 1; grid-row: 1 / span 30; border-left: 2px solid var(--demostrado); padding: 12px; position: sticky; top: 0; max-height: calc(100dvh - 120px); overflow: auto; }
+/* cada pieza, una tarjeta del blueprint */
+[data-lemmario-lab] :is(.lm-figs, .lm-data, .lm-form, .lm-ex, .lm-netnote, .lm-state, .lm-busy) { background: var(--papel); border-radius: 11px; box-shadow: 0 3px 14px rgb(20 55 92 / .12); padding: 14px 18px; margin: 0 0 18px; font-family: var(--interfaz); }
+[data-lemmario-lab] :is(.lm-figs, .lm-data) { grid-column: 1; }
+[data-lemmario-lab] .lm-figs { grid-row: 1 / span 12; overflow-x: auto; }
 [data-lemmario-lab] .lm-figs :is(svg, canvas) { max-width: 100%; }
-[data-lemmario-lab] .lm-data { overflow-x: auto; font-size: 14px; }
+[data-lemmario-lab] .lm-data { overflow-x: auto; font: 16px/1.55 var(--lectura); }
+[data-lemmario-lab] .lm-data table { font: 14px/1.4 var(--interfaz); }
+[data-lemmario-lab] :is(.lm-figs, .lm-data, .lm-form)::before { content: var(--rotulo); display: block; flex-basis: 100%; grid-column: 1 / -1; margin: 0 0 10px; color: var(--azul); font: 400 22px/1.3 var(--interfaz); text-shadow: 1px 2px 3px rgb(20 45 75 / .2); }
+[data-lemmario-lab] .lm-figs { --rotulo: var(--t-figura); }
+[data-lemmario-lab] .lm-data { --rotulo: var(--t-resultado); }
+[data-lemmario-lab] .lm-form { --rotulo: var(--t-mandos); }
+[data-lemmario-lab] .lm-ex { color: var(--azul); font-size: 18px; }
+[data-lemmario-lab] .lm-ex button { display: flex; width: 100%; justify-content: flex-start; text-align: left; margin: 0 0 6px; }
+[data-lemmario-lab] .lm-netnote, [data-lemmario-lab] .lm-state { font-size: 13px; color: var(--tinta-2); }
 [data-lemmario-lab] .lm-full-btn { display: none !important; }
-[data-lemmario-lab] .lm-ex button { margin: 2px 0; text-align: left; }
-@media (max-width: 800px) {
-  [data-lemmario-lab] { display: block; }
-  [data-lemmario-lab] .lm-figs { position: static; max-height: none; }
-}
+@media (max-width: 900px) { [data-lemmario-lab] { display: block; } }

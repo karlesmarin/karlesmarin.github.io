@@ -1,7 +1,6 @@
-<!-- encaje: web de blueprints. Las piezas del laboratorio: galería plegable y escena. La cabecera es la del blueprint (pantalla.html). -->
-<template id="lab-marco">
-  <nav class="lab-galeria" data-hueco="galeria" hidden></nav>
-  <main class="lab-principal" data-hueco="escenas"></main>
+<!-- encaje: web de blueprints. Las piezas propias del laboratorio; la disposición (cabecera, índice, contenido) es la de pantalla.html. -->
+<template id="lab-galeria">
+  <nav class="lab-galeria" hidden></nav>
 </template>
 
 <template id="lab-ficha">
@@ -12,11 +11,11 @@
 </template>
 
 <template id="lab-escena">
-  <section class="lab-escena" hidden>
-    <div class="lab-titulo">
-      <h1 data-texto="titulo"></h1>
-      <details class="lab-explica"><summary class="boton-casa">ⓘ <span>What it computes</span></summary><p data-texto="explica"></p></details>
-    </div>
+  <div class="lab-escena" hidden>
+    <section class="tarjeta lab-que">
+      <h2><span class="num" data-texto="numero"></span> <span data-texto="titulo"></span></h2>
+      <details><summary class="boton-casa">ⓘ <span>What it computes</span></summary><p data-texto="explica"></p></details>
+    </section>
     <details class="lab-caja"><summary></summary><div data-hueco="motor"></div></details>
-  </section>
+  </div>
 </template>
