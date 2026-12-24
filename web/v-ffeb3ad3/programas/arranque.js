@@ -2,7 +2,8 @@ import {t} from './idioma.js';
 // El único programa que conoce a los demás: pide los datos, monta la pantalla y cambia de vista sin recargar
 // (el panel sigue abierto mientras se pasa de Blueprint a Complete o de una sección a otra).
 import * as datos from './datos.js';
-import {ajustes} from './rutas.js';
+import {ajustes, delPrograma} from './rutas.js';
+import {aqui} from './ventana-lab.js';
 import {cargarPlantillas, pieza, hueco} from './plantilla.js';
 import {pintarCabecera, marcarVista, botonIndice, direccion} from './cabecera.js';
 import {pintarIndice, cuidarIndice} from './indice.js';
@@ -40,6 +41,18 @@ function pedido() {
     ancla: location.hash === '#panel' ? '' : decodeURIComponent(location.hash.slice(1))};
 }
 
+/** Los papers llevan enlaces index.html?lab=<resultado>&<entrada>=<valor>…: van al laboratorio con todo lo que piden. */
+function enlaceDeLab(paper) {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('lab') || !paper.laboratorio) return '';
+  for (const k of ['p', 'v', 's']) q.delete(k);
+  const u = new URL(aqui(delPrograma(paper.laboratorio)), location.href);
+  u.searchParams.delete('solo-lab');
+  for (const [k, v] of q) u.searchParams.set(k, v);
+  u.hash = location.hash;
+  return u.href;
+}
+
 function irA(ancla) {
   const e = ancla && document.getElementById(ancla);
   if (!e) return false;
@@ -69,6 +82,8 @@ async function empezar() {
   const {slug} = pedido();
   if (!lista.some(p => p.slug === slug)) throw new Error(`There is no blueprint called “${slug}”`);
   const paper = await datos.paper(slug), contexto = {paper, signos};
+  const alLab = enlaceDeLab(paper);
+  if (alLab) { location.replace(alLab); return new Promise(() => {}); }
   document.title = `${paper.titulo} · Blueprint`;
   usarMacros(paper.macros);
   usarPaginas(d => enApp(paper, d));

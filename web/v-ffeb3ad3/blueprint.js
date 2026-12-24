@@ -8,10 +8,14 @@ export const HOJAS = ['estilo', 'cabecera', 'panel-izquierdo', 'barras', 'centro
   'filtros', 'guia', 'seccion', 'lectura', 'cifras', 'botones', 'forma'];
 
 export const hoja = nombre => new Promise((si, no) => {
-  const l = Object.assign(document.createElement('link'),
-    {rel: 'stylesheet', href: new URL(`vistas/${nombre}.css`, import.meta.url).href, onload: si,
-      onerror: () => no(new Error(`Stylesheet not found: ${nombre}`))});
-  document.head.append(l);              // en orden: el orden de HOJAS manda en la cascada
+  let intento = 1;
+  const poner = antes => {
+    const l = Object.assign(document.createElement('link'),
+      {rel: 'stylesheet', href: new URL(`vistas/${nombre}.css`, import.meta.url).href, onload: si,
+        onerror: () => intento++ < 4 ? setTimeout(poner, 300 * intento, l) : no(new Error(`Stylesheet not found: ${nombre}`))});
+    antes ? antes.replaceWith(l) : document.head.append(l);              // en orden, también al reintentar: el orden de HOJAS manda en la cascada
+  };
+  poner();
 });
 
 export async function montar(opciones = {}) {
