@@ -1,0 +1,22 @@
+<!-- «In 5 screens». Solo forma: la rellena programas/vista-cinco.js con datos/<paper>/cinco.json -->
+<template id="cinco">
+  <div class="vista-cinco">
+    <h1 data-texto="titulo"></h1>
+    <nav class="cinco-pasos" aria-label="Screens" data-hueco="pasos"></nav>
+    <section class="tarjeta cinco-tarjeta">
+      <p class="cinco-cuenta" data-texto="cuenta"></p>
+      <h2 data-texto="pantalla"></h2>
+      <p class="aviso" data-si="vacia">The published page has nothing on this screen.</p>
+      <div class="texto" data-hueco="cuerpo"></div>
+    </section>
+    <p class="cinco-mandos" data-hueco="mandos"></p>
+  </div>
+</template>
+
+<template id="cinco-paso">
+  <a class="boton-casa" data-atrib="href:enlace, aria-current:actual"><b data-texto="n"></b> <span data-texto="titulo"></span></a>
+</template>
+
+<template id="cinco-mando">
+  <a class="boton-casa" data-atrib="href:enlace, data-rumbo:rumbo" data-texto="texto"></a>
+</template>

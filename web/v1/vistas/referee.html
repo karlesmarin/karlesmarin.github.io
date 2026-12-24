@@ -1,0 +1,35 @@
+<!-- La vista «Referee». Solo forma: la rellena programas/vista-referee.js con datos/<paper>/referee.json -->
+<template id="referee">
+  <div class="vista-referee">
+    <h1>⚖️ What a referee has to check</h1>
+    <p class="referee-paper" data-texto="titulo"></p>
+    <div data-hueco="tarjetas"></div>
+  </div>
+</template>
+
+<template id="referee-tarjeta">
+  <section class="tarjeta" data-atrib="id:id">
+    <h2 data-si="titulo" data-texto="titulo"></h2>
+    <div class="texto" data-hueco="cuerpo"></div>
+  </section>
+</template>
+
+<template id="referee-filtros">
+  <p class="referee-filtros filtros-casa">
+    <input type="search" data-filtro="texto" placeholder="🔎 Search number or topic" aria-label="Search">
+    <select data-filtro="tipo" aria-label="Type"><option value="">🗂️ All types</option></select>
+    <select data-filtro="prueba" aria-label="Evidence"><option value="">🛡️ All evidence</option><option value="ninguna">✍️ Written proof only</option></select>
+    <output></output>
+  </p>
+</template>
+
+<template id="leer">
+  <p><a class="boton-casa" data-atrib="href:enlace">Read the statement →</a></p>
+</template>
+
+<template id="referee-ficha">
+  <details class="resultado ficha" data-atrib="id:id, data-tipo:tipo">
+    <summary><span class="signo" aria-hidden="true" data-texto="signo"></span> <span><b data-texto="nombre"></b><span data-si="tema"> · <span data-texto="tema"></span></span></span> <span class="etiquetas" data-hueco="etiquetas"></span></summary>
+    <div class="dentro texto" data-hueco="cuerpo"></div>
+  </details>
+</template>

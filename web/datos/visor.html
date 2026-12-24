@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The paper</title>
+<link rel="stylesheet" href="../estilo/tokens.css?v=056113e66a">
+<link rel="stylesheet" href="../estilo/base.css?v=ad56fa5e16">
+<link rel="stylesheet" href="../estilo/componentes/cabecera.css?v=1ecfbc843f">
+<link rel="stylesheet" href="../estilo/componentes/visor.css?v=e1882a06f1">
+<style>body{overflow:hidden}</style>
+<style>body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}.marca-punto{position:absolute;left:3%;right:3%;height:2.2%;margin-top:-.3%;z-index:4;pointer-events:none;background:rgba(255,196,0,.32);border-left:5px solid #e08a00;border-radius:3px}.visor{flex:1;height:auto;min-height:0}.visor-barra{justify-content:center}.visor-barra .v-titulo{display:none}</style>
+</head><body>
+
+<div class="visor" data-diferido="" data-pdf="paper.pdf" data-carpeta="/" data-nombre="paper.pdf" data-origen="en" data-destino="es" data-r-libro="📖 Book" data-r-scroll="☰ Scroll" data-r-pagina="Page" data-r-seleccion="Selection" data-r-descarga="Downloading the translation model (once, it then works offline)…" data-r-sin-traductor="This browser has no built-in translator (Chrome 138+ has one, on the device)." data-sin-visor="Your browser could not show the PDF here. Download it:" data-traducir="no" tabindex="-1"><div class="visor-barra"><span class="grupo"><button type="button" class="v-lado" aria-label="Pages and contents" title="Pages and contents">▤</button></span><span class="v-titulo">The paper</span><span class="grupo"><button type="button" class="v-ant" aria-label="Previous" title="Previous">‹</button><input class="v-n" type="number" min="1" value="1" aria-label="Page"> / <span class="v-total">…</span><button type="button" class="v-sig" aria-label="Next" title="Next">›</button></span><span class="grupo v-grupo-zoom"><button type="button" class="v-menos" aria-label="Zoom out" title="Zoom out">−</button><span class="v-zoom"></span><button type="button" class="v-mas" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="v-ancho" aria-label="Fit width" title="Fit width">↔</button><button type="button" class="v-ajuste" aria-label="Fit page" title="Fit page">⤢</button></span><span class="grupo"><button type="button" class="v-modo" aria-label="📖 Book / ☰ Scroll" title="📖 Book / ☰ Scroll">☰ Scroll</button><button type="button" class="v-presentar" aria-label="Full screen · arrows or space turn the page · Esc leaves" title="Full screen · arrows or space turn the page · Esc leaves">▶ Present</button><button type="button" class="v-imprimir" aria-label="Print" title="Print">🖨</button></span><span class="grupo"><input class="v-buscar" type="search" placeholder="Search…" aria-label="Search…"><span class="v-res"></span></span><span class="grupo"><button type="button" class="v-trad" aria-label="Translate" title="Translate">文A Translate</button><a class="v-bajar" href="paper.pdf" download="paper.pdf">⬇ Download</a></span></div><div class="visor-cuerpo"><aside class="visor-lado" hidden aria-label="Pages and contents"><nav class="v-indice" aria-label="Contents"></nav><div class="v-minis"></div></aside><div class="visor-hojas" tabindex="0"></div><aside class="visor-trad" hidden aria-live="polite"><div class="vt-cab"><span class="vt-titulo"></span><button type="button" class="vt-cerrar" aria-label="×">×</button></div><div class="vt-texto"></div><p class="vt-nota">Machine translation, not reviewed. Formulas come out as plain text; read them in the page.</p></aside></div></div>
+<script type="module" src="../estilo/componentes/visor.js?v=f66867f78e"></script>
+<script type="module">
+const pide = new URLSearchParams(location.search), v = document.querySelector('.visor');
+Object.assign(v.dataset, {pdf: pide.get('pdf'), fuente: 'pdf', adaptador: 'https://karlesmarin.github.io/js/visor-pdf.mjs', pagina: pide.get('p') || ''});
+v.querySelector('.v-bajar').href = pide.get('pdf');
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.fullscreenElement) parent.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
+});
+window.visorIniciar(v);
+// &y= (fracción de la página): el sitio exacto de una cita. El visor llega a la página; aquí se marca la línea y se centra.
+const y = parseFloat(pide.get('y')), n = pide.get('p');
+if (n && y > 0) {
+  const hasta = Date.now() + 60000; let puesta = 0;
+  const marcar = () => {
+    if (v.querySelector('.visor-hojas.modo-libro')) v.querySelector('.v-modo')?.click();      // la línea se marca en la vista continua
+    const h = v.querySelector(`.visor-hojas:not(.modo-libro) > .hoja[data-n="${CSS.escape(n)}"]`);
+    if (h && h.clientHeight && !h.querySelector('.marca-punto')) {
+      const m = Object.assign(document.createElement('div'), {className: 'marca-punto'});
+      m.style.top = `${y * 100}%`;
+      h.append(m);
+      puesta = puesta || Date.now();
+    }
+    const m = h?.querySelector('.marca-punto');
+    if (m && Date.now() - puesta < 2500) m.scrollIntoView({block: 'center'});       // el visor aún puede recolocarse al cargar
+    if (Date.now() < hasta && !(puesta && Date.now() - puesta > 2500)) setTimeout(marcar, 300);
+  };
+  marcar();
+}
+</script>
+</body></html>

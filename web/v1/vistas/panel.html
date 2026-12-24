@@ -1,0 +1,54 @@
+<!-- Las piezas del panel lateral. Solo forma: las rellenan programas/panel*.js. -->
+
+<template id="panel">
+  <div class="panel-barra">
+    <b data-hueco="titulo"></b>
+    <span class="panel-pestanas" data-hueco="pestanas"></span>
+    <span class="panel-acciones" data-hueco="acciones"></span>
+  </div>
+  <div class="panel-hoja" data-hueco="hoja" tabindex="-1"></div>
+</template>
+
+<template id="pestana-lateral">
+  <button class="pestana boton-casa" type="button" aria-expanded="false" title="Open or hide the side panel">🗂 Panel</button>
+</template>
+
+<template id="panel-lista">
+  <ul class="panel-lista"></ul>
+</template>
+
+<template id="panel-entrada">
+  <li><button type="button" data-atrib="data-abrir:id, data-tipo:tipo"><span aria-hidden="true" data-texto="signo"></span> <b data-texto="nombre"></b><span data-si="titulo"> · <span data-texto="titulo"></span></span></button></li>
+</template>
+
+<!-- Pestaña «References»: la bibliografía del paper; un clic en una cita del texto abre su entrada aquí -->
+<template id="panel-refs">
+  <ol class="panel-refs"></ol>
+</template>
+
+<template id="panel-ref">
+  <li class="panel-ref" data-atrib="data-ref:id"><span class="ref-num" data-texto="num"></span><div class="ref-texto" data-hueco="texto"></div><p class="ref-mandos" data-hueco="mandos"></p><p class="ref-puntos" data-hueco="puntos"></p><div class="ref-visor" data-hueco="visor"></div></li>
+</template>
+
+<template id="panel-ref-visor-barra">
+  <div class="ref-visor-barra"><span class="ref-visor-titulo" data-texto="titulo"></span><a class="boton-casa ref-ventana" data-atrib="href:enlace" title="Open this place in a large window"><span aria-hidden="true">⧉</span> Window</a><button type="button" class="boton-casa ref-cerrar" title="Close and go back to where you were reading (Esc)"><span aria-hidden="true">✕</span> Close</button></div>
+</template>
+
+<template id="panel-ref-punto">
+  <button type="button" class="boton-casa ref-punto" data-atrib="data-pagina:pagina, title:ayuda"><span aria-hidden="true">📍</span> <span data-texto="texto"></span></button>
+</template>
+
+<template id="panel-ref-boton">
+  <a class="boton-casa" target="_blank" rel="noopener" data-atrib="href:enlace, title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></a>
+</template>
+
+<template id="panel-resultado">
+  <div class="panel-resultado" data-atrib="data-tipo:tipo">
+    <p class="panel-mandos">
+      <button class="boton-casa" type="button" data-ir="lista">⬅️ All results</button>
+      <button class="boton-casa" type="button" data-si="pagina" data-atrib="data-pagina:pagina">📕 In the paper · p. <span data-texto="pagina"></span></button>
+      <button class="boton-casa" type="button" data-atrib="data-texto-de:id">📘 Show in the text</button>
+    </p>
+    <div class="texto" data-hueco="partes"></div>
+  </div>
+</template>

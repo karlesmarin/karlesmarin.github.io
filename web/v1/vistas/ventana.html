@@ -1,0 +1,40 @@
+<!-- La ventana flotante para leer ficheros. Solo forma: la rellena programas/ventana.js -->
+<template id="ventana">
+  <div class="velo"></div>
+  <div class="ventana" role="dialog" aria-label="File">
+    <header>
+      <span class="fuera">
+        <a data-atrib="href:enlace" data-texto="sitio" target="_blank" rel="noopener" title="Open in a new tab"></a>
+        <a class="github" target="_blank" rel="noopener" title="Open on GitHub" hidden>GitHub ↗</a>
+      </span>
+      <b data-texto="nombre"></b>
+      <button class="boton-casa" type="button" title="Close (Esc)">✕ Close</button>
+    </header>
+    <div class="fichero" data-hueco="fichero"></div>
+  </div>
+</template>
+
+<template id="visor-fichero">
+  <div class="visor-fichero">
+    <div class="herramientas" role="toolbar" aria-label="File tools">
+      <span class="ficha-fichero"><b data-texto="lenguaje"></b> · <span data-texto="cuantas"></span></span>
+      <button class="boton-casa" type="button" data-si="marca" data-hacer="marca" data-texto="marca" title="Back to the cited line"></button>
+      <span class="buscar">
+        <input type="search" placeholder="Search in file" aria-label="Search in file">
+        <button class="boton-casa" type="button" data-hacer="antes" title="Previous match (Shift+Enter)">↑</button>
+        <button class="boton-casa" type="button" data-hacer="despues" title="Next match (Enter)">↓</button>
+        <output></output>
+      </span>
+      <button class="boton-casa" type="button" data-hacer="envolver" title="Wrap long lines">Wrap</button>
+      <button class="boton-casa" type="button" data-hacer="menor" title="Smaller text">A−</button>
+      <button class="boton-casa" type="button" data-hacer="mayor" title="Larger text">A+</button>
+      <button class="boton-casa" type="button" data-hacer="copiar" title="Copy the whole file">Copy</button>
+      <button class="boton-casa" type="button" data-hacer="bajar" title="Download the file">Download</button>
+    </div>
+    <ol data-hueco="lineas"></ol>
+  </div>
+</template>
+
+<template id="sin-fichero">
+  <p class="aviso">The file could not be read. <a data-atrib="href:enlace" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>
+</template>

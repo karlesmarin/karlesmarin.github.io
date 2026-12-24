@@ -1,0 +1,26 @@
+/* Un color por tipo de resultado, el mismo en el texto, el índice, la leyenda y el panel. El signo lo da signos.json.
+   --tipo: letra y borde · --tipo-f: fondo suave · --tipo-c: la versión clara, para el índice (fondo azul) */
+[data-tipo=theorem]     {--tipo: #1d56b0; --tipo-f: #e8f0fd; --tipo-c: #9cc2ff}
+[data-tipo=proposition] {--tipo: #6a35b1; --tipo-f: #f2ecfc; --tipo-c: #d3b4ff}
+[data-tipo=lemma]       {--tipo: #2b7a36; --tipo-f: #e9f6ea; --tipo-c: #9be6a5}
+[data-tipo=corollary]   {--tipo: #a85b00; --tipo-f: #fdf1e0; --tipo-c: #ffc873}
+[data-tipo=definition]  {--tipo: #00736e; --tipo-f: #e2f5f4; --tipo-c: #7fe3dd}
+[data-tipo=example]     {--tipo: #a3276b; --tipo-f: #fcebf4; --tipo-c: #ffa8d5}
+[data-tipo=remark]      {--tipo: #566270; --tipo-f: #f0f2f5; --tipo-c: #d5dbe3}
+[data-tipo=observation] {--tipo: #7a5a3a; --tipo-f: #f6efe8; --tipo-c: #e3c5a6}
+[data-tipo=question]    {--tipo: #b3261e; --tipo-f: #fdecea; --tipo-c: #ffaaa3}
+[data-tipo=conjecture]  {--tipo: #8c1c52; --tipo-f: #f9e8f0; --tipo-c: #ff9fc6}
+[data-tipo=result]      {--tipo: #33507a; --tipo-f: #edf1f7; --tipo-c: #bccbe2}
+
+.resultado[data-tipo], .enunciado[data-tipo] {border-left: 2px solid var(--tipo)}
+.resultado[data-tipo] > summary {background: var(--tipo-f)}
+.enunciado[data-tipo] {background: var(--tipo-f)}
+.resultado[data-tipo] > summary b, .enunciado[data-tipo] h4 b {color: var(--tipo)}
+[data-tipo=question].resultado, [data-tipo=question].enunciado,
+[data-tipo=conjecture].resultado, [data-tipo=conjecture].enunciado {border-left-style: dashed}
+
+.leyenda span[data-tipo] {color: var(--tipo); background-color: var(--tipo-f); border-color: var(--tipo)}
+.indice a[data-tipo] {border-left: 4px solid var(--tipo-c); padding-left: 7px}
+.panel .panel-lista button[data-tipo] {border-left: 5px solid var(--tipo); background: var(--tipo-f)}
+.panel-lista button[data-tipo] b {color: var(--tipo)}
+.panel-resultado[data-tipo] {border-top: 5px solid var(--tipo); padding-top: 6px}

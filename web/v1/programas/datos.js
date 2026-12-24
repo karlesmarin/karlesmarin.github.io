@@ -1,0 +1,45 @@
+import {idioma} from './idioma.js';
+import {traducirDatos} from './idioma.js';
+import {traer} from './traer.js';
+import {ajustes} from './rutas.js';
+// Trae los datos. Ningún otro programa sabe dónde están guardados.
+async function json(url) {
+  const r = await traer(url, {cache: 'no-cache'});        // pregunta si ha cambiado; si no, usa la copia que tiene
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
+const traducidos = new Set();          // los blueprints con datos en el idioma puesto (lista.json)
+const bases = new Map();               // paper -> carpeta en otro repositorio (campo «base» de lista.json)
+const carpeta = slug => bases.get(slug) ?? `datos/${encodeURIComponent(slug)}/`;
+const de = (slug, n) => `${carpeta(slug)}${traducidos.has(slug) ? `${idioma}/` : ''}${n}.json`;
+export const lista = () => json('datos/lista.json').then(l => {
+  for (const p of l) {
+    if (p.idiomas?.includes(idioma)) traducidos.add(p.slug);
+    if (p.base) bases.set(p.slug, new URL(`${p.base.replace(/\/?$/, '/')}${encodeURIComponent(p.slug)}/`, ajustes.datos).href);
+  }
+  return l;
+});
+export const paper = slug => json(de(slug, 'paper'));
+const guardado = {};                          // los ficheros grandes se piden una vez
+const unaVez = url => guardado[url] ??= json(url).catch(e => { delete guardado[url]; throw e; });
+export const textos = slug => unaVez(de(slug, 'textos'));
+export const completo = slug => unaVez(de(slug, 'completo'));
+export const referencias = slug => unaVez(de(slug, 'referencias'));
+export const guia = () => unaVez('vistas/guia.json');
+export const referee = slug => unaVez(de(slug, 'referee'));
+export const cinco = slug => unaVez(de(slug, 'cinco'));
+export const vista = slug => unaVez(de(slug, 'vista'));
+export async function grafo(slug) {
+  const r = await traer(`${carpeta(slug)}grafo.dot`, {cache: 'no-cache'});
+  if (!r.ok) throw new Error(`${r.status} graph`);
+  return r.text();
+}
+
+export async function mapa(slug) {
+  const r = await traer(`${carpeta(slug)}mapa.svg`, {cache: 'no-cache'});
+  if (!r.ok) throw new Error(`map: ${r.status}`);
+  return r.text();
+}
+export const signos = () => json('vistas/signos.json').then(traducirDatos);
+export const paginas = slug => unaVez(de(slug, 'paginas'));
