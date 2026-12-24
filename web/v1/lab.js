@@ -24,7 +24,7 @@ function rotularMotor(zona, t) {
 }
 
 // el motor busca sus piezas dentro de su caja: las que se van al panel se le siguen dando (el motor publicado no se toca)
-function sacarMandos({motor, mandos}) {
+function sacarMandos({motor, mandos}, i, enBloques) {
   mandos.append(...motor.querySelectorAll(':scope > :is(.lm-form, .lm-ex, .lm-netnote)'));
   const uno = motor.querySelector.bind(motor), todos = motor.querySelectorAll.bind(motor);
   motor.querySelector = s => uno(s) || mandos.querySelector(s);
@@ -32,6 +32,7 @@ function sacarMandos({motor, mandos}) {
   // cada cálculo vuelve a escribir la salida: su texto y sus tablas van al panel, la figura se queda
   const salida = uno('.lm-out');
   const llevar = () => {
+    enBloques(i, salida.querySelector('.lm-figs'));
     const datos = salida.querySelector('.lm-data'), error = salida.querySelector('.lm-err');
     if (!datos && !error) return;
     mandos.querySelector('.lm-data')?.remove();
@@ -95,11 +96,10 @@ async function montar(opciones) {
 
   const {montarPanel} = await import('./programas/panel.js');
   const {cargarBotones} = await import('./programas/botones-panel.js');
-  const {resultados} = await import('./programas/panel-resultados.js');
+  const {resultadosDe} = await import('./programas/resultado.js');
   const {paperEntero} = await import('./programas/panel-paper.js');
-  const {refs} = await import('./programas/panel-refs.js');
   await Promise.all([...HOJAS, 'lab'].map(hoja));                  // las hojas del blueprint y, encima, la colocación
-  await Promise.all(['lab', 'pantalla', 'panel', 'bloques'].map(n => cargarPlantillas(`vistas/${n}.html`)).concat(cargarBotones()));
+  await Promise.all(['lab', 'pantalla', 'panel', 'bloques', 'pdf'].map(n => cargarPlantillas(`vistas/${n}.html`)).concat(cargarBotones()));
   const todos = await lista();                                // dice en qué repositorio están los datos de cada paper
   const [paper, labs, signos] = await Promise.all([leerPaper(slug), laboratorios(slug), leerSignos()]);
   document.title = `${paper.titulo} · ${t('Laboratory')}`;
@@ -150,20 +150,31 @@ async function montar(opciones) {
 
   const traducir = e => idioma !== 'en' && e.querySelectorAll('span, b').forEach(n => { n.textContent = t(n.textContent); });
   // a la impresora (o a PDF) va una copia: la figura, su nombre, los valores con que está dibujada y de qué paper es
-  function imprimir(i) {
-    const {escena, mandos} = partes[i], dibujo = escena.querySelector('.lm-figs');
-    if (!dibujo) return;
+  function imprimir(i, bloque) {
+    const {mandos} = partes[i];
     const hoja = Object.assign(document.createElement('div'), {className: 'lab-impresion'});
     const valores = labs[i].inputs.map(c => `${c.label || c.name}: ${mandos.querySelector(`[data-name="${c.name}"]`)?.value ?? ''}`).join('   ·   ');
-    const copia = dibujo.cloneNode(true);
-    copia.querySelectorAll('button, input, .lm-tools').forEach(e => e.remove());
+    const copia = bloque.cloneNode(true), lienzos = bloque.querySelectorAll('canvas');
+    copia.querySelectorAll('canvas').forEach((c, k) => c.replaceWith(Object.assign(new Image(), {src: lienzos[k].toDataURL()})));
+    copia.querySelectorAll('button, input, .l3-bar').forEach(e => e.remove());
     hoja.append(Object.assign(document.createElement('h1'), {textContent: labs[i].titulo}), copia,
       Object.assign(document.createElement('p'), {textContent: valores}),
       Object.assign(document.createElement('p'), {textContent: `${paper.titulo} · ${paper.autores} · ${paper.pdf || ''}`}));
     document.body.append(hoja);
     document.body.classList.add('imprimiendo-figura');
     addEventListener('afterprint', () => { hoja.remove(); document.body.classList.remove('imprimiendo-figura'); }, {once: true});
-    print();
+    Promise.all([...hoja.querySelectorAll('img')].map(x => x.decode().catch(() => {}))).then(() => print());
+  }
+  // cada dibujo que escribe el motor, en su bloque con su botón (tras cada cálculo los vuelve a escribir)
+  function enBloques(i, figs) {
+    for (const dibujo of [...(figs?.children || [])]) {
+      if (dibujo.classList.contains('lab-fig')) continue;
+      const bloque = Object.assign(document.createElement('div'), {className: 'lab-fig'});
+      const b = Object.assign(document.createElement('button'), {type: 'button', className: 'boton-casa lab-imprimir', textContent: `🖨️ ${t('Print figure')}`});
+      dibujo.replaceWith(bloque);
+      bloque.append(dibujo, b);
+      b.addEventListener('click', () => imprimir(i, bloque));
+    }
   }
   const rotulos = {'--t-figura': 'Figure', '--t-resultado': 'Result', '--t-mandos': 'Parameters'};
   const partes = labs.map((x, i) => {
@@ -172,8 +183,6 @@ async function montar(opciones) {
     motor.setAttribute('data-lemmario-lab', x.id);
     for (const [v, texto] of Object.entries(rotulos)) motor.style.setProperty(v, JSON.stringify(t(texto)));
     ficha.addEventListener('click', () => { elegir(i); abrir(false); });
-    traducir(escena.querySelector('.lab-imprimir'));
-    escena.querySelector('.lab-imprimir').addEventListener('click', () => imprimir(i));
     zona.append(escena);
     galeria.append(ficha);
     const mandos = Object.assign(document.createElement('div'), {className: 'lab-mandos'});
@@ -194,41 +203,35 @@ async function montar(opciones) {
   });
   // el panel desplegable del blueprint: los mandos de la figura y lo que dice el paper de ella
   let pestana = 'parametros';
-  const delPaper = {...resultados, rotulo: t('Check'), titulo: t('In the paper'), async pintar(c) {
-    pestana = 'resultados';
-    const dato = c.dato || labs[actual].node, v = await resultados.pintar({...c, dato});
-    v.nodo.append(Object.assign(document.createElement('a'), {className: 'boton-casa lab-al-texto', textContent: `📘 ${t('Open in the blueprint')}`,
-      href: `${vistas}?p=${paper.slug}&v=blueprint#${dato}`}));
-    v.nodo.append(comprobar(actual));
-    return v;
+  // la segunda pestaña: el PDF del paper, abierto y marcado donde dice lo que la figura dibuja
+  const delPaper = {...paperEntero, rotulo: t('Paper'), titulo: t('In the paper'), pintar(c) {
+    pestana = 'paper';
+    const r = resultadosDe(paper).find(x => x.id === labs[actual].node);
+    return paperEntero.pintar({...c, dato: c.dato || (r?.pagina ? {pagina: r.pagina, y: r.y || 0} : undefined)});
   }};
   // lo necesario para rehacer la figura fuera de aquí: valores, programa, resultado y el propio dibujo
   function comprobar(i) {
-    const x = labs[i], {mandos, escena} = partes[i], e = pieza('lab-comprobar').firstElementChild;
-    const valores = x.inputs.map(c => [c.label || c.name, mandos.querySelector(`[data-name="${c.name}"]`)?.value ?? '']);
-    for (const [n, v] of valores) {
-      const fila = hueco(e, 'valores').insertRow();
-      fila.insertCell().textContent = n;
-      fila.insertCell().textContent = v;
-    }
+    const x = labs[i], {mandos} = partes[i], e = pieza('lab-comprobar').firstElementChild;
     const programas = x.files.map(f => new URL(`${sitio}${paper.slug}/lab/${f.split('/').pop()}`, location.href).href);
     for (const u of programas)
       hueco(e, 'programas').append(Object.assign(document.createElement('a'), {href: u, target: '_blank', rel: 'noopener', textContent: u.split('/').pop()}), ' ');
     const nombre = `${paper.slug}_${x.node.replace(':', '-')}`;
     hueco(e, 'datos').addEventListener('click', () => bajar(`${nombre}.json`, 'application/json', JSON.stringify({
-      paper: paper.titulo, pdf: paper.pdf, result: x.node, inputs: Object.fromEntries(valores), programs: programas,
+      paper: paper.titulo, pdf: paper.pdf, result: x.node, programs: programas,
+      inputs: Object.fromEntries(x.inputs.map(c => [c.label || c.name, mandos.querySelector(`[data-name="${c.name}"]`)?.value ?? ''])),
       text: [...mandos.querySelectorAll('.lm-data p')].map(p => p.textContent),
       tables: [...mandos.querySelectorAll('.lm-data table')].map(tb => [...tb.rows].map(r => [...r.cells].map(c => c.textContent)))}, null, 1)));
-    hueco(e, 'figura').addEventListener('click', () => {
-      const svg = escena.querySelector('.lm-figs svg');
-      if (svg) bajar(`${nombre}.svg`, 'image/svg+xml', new XMLSerializer().serializeToString(svg));
-    });
     traducir(e);
     return e;
   }
   const parametros = {clave: 'parametros', titulo: t('Parameters'), hay: () => true,
-    async pintar() { pestana = 'parametros'; return {nodo: partes[actual].mandos}; }};
-  const abrirPanel = montarPanel(raiz, paper, signos, null, {pestanas: [parametros, delPaper, paperEntero, refs]});
+    async pintar() {
+      pestana = 'parametros';
+      const {mandos} = partes[actual];
+      if (!mandos.querySelector('.lab-comprobar')) mandos.append(comprobar(actual));
+      return {nodo: mandos};
+    }};
+  const abrirPanel = montarPanel(raiz, paper, signos, null, {pestanas: [parametros, delPaper]});
 
   // los botones que crea el motor toman la forma de los de la casa, ahora y tras cada cálculo
   const vestir = () => {
@@ -246,14 +249,20 @@ async function montar(opciones) {
     });
     if (cambia) { indice(); componer(nav); zona.scrollTop = 0; }
     partes[i].escena.querySelector('.lab-caja').open = true;            // al abrirse, el motor calcula ese lab
-    if (cambia && !hueco(raiz, 'panel').hidden) abrirPanel(pestana === 'resultados' ? 'resultados' : 'parametros');
+    if (cambia && !hueco(raiz, 'panel').hidden) abrirPanel(pestana);
     setTimeout(() => dispatchEvent(new Event('resize')), 50);
   }
 
+  let ancho = 0;
+  new ResizeObserver(([e]) => {
+    if (Math.abs(e.contentRect.width - ancho) < 3) return;
+    ancho = e.contentRect.width;
+    requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+  }).observe(zona);
   window.LEMMARIO_LABS = labs;
   for (const f of MOTOR) await cargar(`${sitio}lemmario-assets/${f}`);
   const pedido = labs.findIndex(x => x.node === new URLSearchParams(location.search).get('lab'));
-  partes.forEach(sacarMandos);
+  partes.forEach((p, i) => sacarMandos(p, i, enBloques));
   elegir(Math.max(pedido, 0));
   if (innerWidth > 900) abrirPanel('parametros');
   // las miniaturas: el primer dibujo de cada lab, tal como salió (no se guarda ninguna imagen)
