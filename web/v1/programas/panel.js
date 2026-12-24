@@ -90,7 +90,7 @@ export function montarPanel(raiz, paper, signos, fuera) {
   raiz.addEventListener('click', e => {
     const b = e.target.closest('.al-panel'), pdf = e.target.closest('a[data-pdf]'), mapa = e.target.closest('a[data-mapa]');
     if (b) mostrar('resultados', b.dataset.abrir);
-    if (pdf || mapa) { e.preventDefault(); mostrar(pdf ? 'paper' : 'mapa', pdf ? +pdf.dataset.pdf : undefined); }
+    if (pdf || mapa) { e.preventDefault(); mostrar(pdf ? 'paper' : 'mapa', pdf ? {pagina: +pdf.dataset.pdf, y: +pdf.dataset.y || 0} : undefined); }
     const cita = e.target.closest('a[href^="#"]');             // «[2]» del texto: su entrada de la bibliografía
     const clave = cita && decodeURIComponent(cita.getAttribute('href').slice(1));
     if (clave && paper.referencias?.includes(clave)) { e.preventDefault(); mostrar('refs', cita.dataset.punto ? {id: clave, punto: cita.dataset.punto, cita, arriba: cita.getBoundingClientRect().top} : clave); }

@@ -44,7 +44,7 @@ function pruebaSinTexto(paper, r) {
 async function uno({paper, dato, mostrar, signos}) {
   const r = resultadosDe(paper).find(x => x.id === dato);
   if (!r) throw new Error(`there is no result “${dato}”`);
-  const nodo = pieza('panel-resultado', {id: r.id, tipo: r.tipo, pagina: paper.pdf && r.pagina ? r.pagina : ''}).firstElementChild;
+  const nodo = pieza('panel-resultado', {id: r.id, tipo: r.tipo, pagina: paper.pdf && r.pagina ? r.pagina : '', y: r.y ? String(r.y) : ''}).firstElementChild;
   const donde = hueco(nodo, 'partes');
   donde.append(await partes(paper.slug, r.id));
   if (!donde.querySelector('[data-parte=prueba]')) {
@@ -57,7 +57,7 @@ async function uno({paper, dato, mostrar, signos}) {
     if (!b) return;
     if (b.dataset.abrir) mostrar('resultados', b.dataset.abrir);
     else if (b.dataset.ir) mostrar('resultados');
-    else if (b.dataset.pagina) mostrar('paper', +b.dataset.pagina);
+    else if (b.dataset.pagina) mostrar('paper', {pagina: +b.dataset.pagina, y: +b.dataset.y || 0});
     else if (b.dataset.textoDe) alTexto(b.dataset.textoDe);
   });
   return {nodo, titulo: `${nombre(r)}${r.titulo ? ' · ' + r.titulo : ''}`, guardar: true};

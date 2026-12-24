@@ -49,6 +49,16 @@ function irA(ancla) {
   return true;
 }
 
+/** La página crece después del salto (fórmulas, textos, figuras): vuelve al ancla hasta que el lector toque algo. */
+function sujetar(zona, ancla) {
+  const mira = new ResizeObserver(() => irA(ancla));
+  for (const e of zona.children) mira.observe(e);
+  const soltar = () => { mira.disconnect(); clearTimeout(plazo); for (const n of TOQUES) removeEventListener(n, soltar, true); };
+  const plazo = setTimeout(soltar, 6000);
+  for (const n of TOQUES) addEventListener(n, soltar, {capture: true, passive: true});
+}
+const TOQUES = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+
 async function empezar() {
   const [lista, signos] = await Promise.all([datos.lista(), datos.signos(),
     cargarPlantillas('vistas/pantalla.html'), cargarPlantillas('vistas/panel.html'), cargarPlantillas('vistas/bloques.html'),
@@ -96,7 +106,7 @@ async function empezar() {
     pintarIndice(nav, secciones);
     componer(zona);
     componer(nav);                                      // los títulos del índice también llevan fórmulas
-    irA(q.ancla);
+    if (irA(q.ancla)) sujetar(zona, q.ancla);
   }
 
   // los enlaces a este mismo paper no recargan la página

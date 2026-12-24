@@ -17,4 +17,5 @@ export function componer(raiz) {
   // de una en una; lo que ya no está en la página se olvida
   cola = cola.then(() => { MathJax.typesetClear(); return MathJax.typesetPromise([raiz]); });
   cola.catch(() => console.warn('fórmulas: no se pudo cargar MathJax'));
+  return cola.catch(() => {});
 }

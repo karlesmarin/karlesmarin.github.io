@@ -13,7 +13,8 @@ export const visorDe = (pdf, pagina, titulo = 'The paper', y = 0) => {
   return marco;
 };
 
-export const visorPaper = (paper, pagina) => visorDe(paper.pdf, pagina);
+/** `sitio`: una página, o {pagina, y} para marcar además la línea (y = fracción de la página). */
+export const visorPaper = (paper, sitio) => visorDe(paper.pdf, sitio?.pagina ?? sitio, 'The paper', sitio?.y);
 
 export function pintarPdf(zona, {paper, signos}, {seccion}) {
   const caja = pieza('vista-pdf').firstElementChild;
