@@ -1,4 +1,5 @@
 // encaje: web de blueprints (no investigación): la vista «In 5 screens». Plantilla y estilo en vistas/cinco.{html,css}.
+import {t} from './idioma.js';
 import {pieza, hueco} from './plantilla.js';
 import * as datos from './datos.js';
 import {pintar} from './bloques.js';
@@ -14,8 +15,8 @@ export async function pintarCinco(zona, {paper, abrir}, {seccion}) {
   hueco(caja, 'pasos').append(...pantallas.map((p, i) => pieza('cinco-paso', {n: String(i + 1), titulo: p.titulo, enlace: enlace(i), actual: i === n && 'page'})));
   hueco(caja, 'cuerpo').append(pintar(pantallas[n].bloques));
   const mandos = hueco(caja, 'mandos');
-  if (n > 0) mandos.append(pieza('cinco-mando', {enlace: enlace(n - 1), rumbo: 'anterior', texto: '← Previous'}));
-  if (n < pantallas.length - 1) mandos.append(pieza('cinco-mando', {enlace: enlace(n + 1), rumbo: 'siguiente', texto: 'Next →'}));
+  if (n > 0) mandos.append(pieza('cinco-mando', {enlace: enlace(n - 1), rumbo: 'anterior', texto: t('← Previous')}));
+  if (n < pantallas.length - 1) mandos.append(pieza('cinco-mando', {enlace: enlace(n + 1), rumbo: 'siguiente', texto: t('Next →')}));
   citas(caja, paper, abrir);
   zona.append(caja);
   return pantallas.map((p, i) => ({num: String(i + 1), titulo: p.titulo, enlace: enlace(i), actual: i === n, hijos: []}));

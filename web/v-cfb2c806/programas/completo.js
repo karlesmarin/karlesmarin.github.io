@@ -1,5 +1,5 @@
 // Vista Complete: el texto entero del paper, una sección cada vez; la primera página es el resumen y el índice.
-import {conIdioma} from './idioma.js';
+import {conIdioma, t} from './idioma.js';
 import {pieza, hueco} from './plantilla.js';
 import {pintar, tramos} from './bloques.js';
 import {nombre, etiquetas, resultadosDe} from './resultado.js';
@@ -47,8 +47,8 @@ export async function pintarCompleto(zona, {paper, signos}, {seccion, ancla}) {
     for (const donde of [hueco(t, 'mandos'), hueco(t, 'pie')]) {
       donde.append(pieza('paso', {enlace: base, texto: 'Contents'}));
       if (c.pagina) donde.append(pieza('paso-pdf', {pagina: c.pagina}));
-      if (i > 0) donde.append(pieza('paso', {enlace: enlace(capitulos[i - 1]), texto: '← Previous'}));
-      if (i < capitulos.length - 1) donde.append(pieza('paso', {enlace: enlace(capitulos[i + 1]), texto: 'Next →'}));
+      if (i > 0) donde.append(pieza('paso', {enlace: enlace(capitulos[i - 1]), texto: t('← Previous')}));
+      if (i < capitulos.length - 1) donde.append(pieza('paso', {enlace: enlace(capitulos[i + 1]), texto: t('Next →')}));
     }
     zona.append(t);
   }

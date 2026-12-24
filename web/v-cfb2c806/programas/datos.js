@@ -21,6 +21,15 @@ export const lista = () => json('datos/lista.json').then(l => {
   return l;
 });
 export const paper = slug => json(de(slug, 'paper'));
+/** Un dibujo en el idioma puesto; si ese blueprint no lo tiene traducido, el común. */
+async function dibujo(slug, n) {
+  if (traducidos.has(slug)) {
+    const r = await traer(`${carpeta(slug)}${idioma}/${n}`, {cache: 'no-cache'});
+    if (r.ok) return r;
+  }
+  return traer(`${carpeta(slug)}${n}`, {cache: 'no-cache'});
+}
+
 /** Las fichas de los laboratorios: una sola, sin carpeta de idioma. */
 export const laboratorios = slug => json(`${carpeta(slug)}labs.json`);
 const guardado = {};                          // los ficheros grandes se piden una vez
@@ -33,13 +42,13 @@ export const referee = slug => unaVez(de(slug, 'referee'));
 export const cinco = slug => unaVez(de(slug, 'cinco'));
 export const vista = slug => unaVez(de(slug, 'vista'));
 export async function grafo(slug) {
-  const r = await traer(`${carpeta(slug)}grafo.dot`, {cache: 'no-cache'});
+  const r = await dibujo(slug, 'grafo.dot');
   if (!r.ok) throw new Error(`${r.status} graph`);
   return r.text();
 }
 
 export async function mapa(slug) {
-  const r = await traer(`${carpeta(slug)}mapa.svg`, {cache: 'no-cache'});
+  const r = await dibujo(slug, 'mapa.svg');
   if (!r.ok) throw new Error(`map: ${r.status}`);
   return r.text();
 }

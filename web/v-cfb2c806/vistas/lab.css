@@ -75,7 +75,9 @@
 .lab-pruebas { flex-basis: 100%; margin: 0; padding: 6px 12px; border-left: 4px solid var(--lean-m); background: var(--lean-f); border-radius: 0 8px 8px 0; }
 .lab-pruebas[data-fallo=no] { border-color: #c0392b; background: #fdecea; color: #8e1f14; font-weight: 600; }
 /* subir y bajar con el ratón */
-.lab-pasos { display: inline-flex; flex-direction: column; vertical-align: middle; gap: 1px; margin: 0 6px 0 3px; }
-:root body .lab-mandos .lab-pasos button.lab-paso { min-width: 0; width: 22px; height: 15px; margin: 0; padding: 0; font: 700 9px/1 var(--interfaz); border: 1px solid var(--marco); border-radius: 4px; background: var(--papel); color: var(--azul); box-shadow: none; transform: none; cursor: pointer; }
+.lab-campo { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; margin-right: 6px; vertical-align: middle; }
+.lab-campo input { min-width: 0; max-width: 270px; flex: 0 1 auto; margin: 0; }
+.lab-pasos { display: inline-flex; flex-direction: column; flex: none; gap: 1px; }
+:root body .lab-mandos .lab-pasos button.lab-paso { min-width: 0; min-height: 0; width: 20px; height: 13px; margin: 0; padding: 0; font: 700 8px/11px var(--interfaz); border: 1px solid var(--marco); border-radius: 3px; background: var(--papel); color: var(--azul); box-shadow: none; transform: none; cursor: pointer; }
 :root body .lab-mandos .lab-pasos button.lab-paso:hover { background: #d9edfa; }
 :root body .lab-mandos .lab-pasos button.lab-paso:active { background: var(--azul); color: #fff; }

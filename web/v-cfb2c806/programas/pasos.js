@@ -67,7 +67,9 @@ export function ponerPasos(caja, calcular, {t}) {
       b.addEventListener('click', e => { e.preventDefault(); paso(signo, e.shiftKey); });
       flechas.append(b);
     }
-    campo.after(flechas);
+    const junto = Object.assign(document.createElement('span'), {className: 'lab-campo'});   // campo y flechas no se separan
+    campo.replaceWith(junto);
+    junto.append(campo, flechas);
     // la rueda solo actúa en el campo pulsado: si no, robaría el desplazamiento del panel
     campo.addEventListener('wheel', e => {
       if (document.activeElement !== campo) return;
