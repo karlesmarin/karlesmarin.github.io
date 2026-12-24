@@ -32,6 +32,12 @@ async function dibujo(slug, n) {
 
 /** Las fichas de los laboratorios: una sola, sin carpeta de idioma. */
 export const laboratorios = slug => json(`${carpeta(slug)}labs.json`);
+/** Las frases que escribe el Python de los labs, en el idioma puesto; null si no hay (salen en inglés). */
+export async function calculos(slug) {
+  if (!traducidos.has(slug)) return null;
+  const r = await traer(`${carpeta(slug)}${idioma}/calculos.json`, {cache: 'no-cache'});
+  return r.ok ? r.json() : null;
+}
 const guardado = {};                          // los ficheros grandes se piden una vez
 const unaVez = url => guardado[url] ??= json(url).catch(e => { delete guardado[url]; throw e; });
 export const textos = slug => unaVez(de(slug, 'textos'));

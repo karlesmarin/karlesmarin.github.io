@@ -1,4 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Laboratory</title><link rel="icon" href="data:,">
-<script type="module">import {montarLab} from './v-680826b4/lab.js'; montarLab({datos: './datos/'});</script>
+<script type="module">
+// la página puede estar guardada en el navegador (10 min): la versión del programa se pregunta siempre
+const v = await fetch('version.txt', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '');
+const programa = /^v-[0-9a-f]{8}$/.test(v.trim()) ? `./${v.trim()}/` : './v-9a8f3d5e/';
+const {montarLab} = await import(`${programa}lab.js`);
+montarLab({datos: './datos/'});
+</script>
 </head><body></body></html>

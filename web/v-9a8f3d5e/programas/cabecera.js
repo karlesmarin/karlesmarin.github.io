@@ -15,6 +15,11 @@ export function pintarCabecera(pantalla, paper, lista, signos) {
   }
   for (const [clave, texto] of Object.entries(IDIOMAS))
     if (clave !== idioma) menor.append(pieza('boton', {signo: '🌐', texto, clave: 'idioma', enlace: enIdioma(clave)}));
+  // la vista cambia sin recargar: el enlace se pone al pulsar, con la dirección de ese momento
+  for (const a of menor.querySelectorAll('a[data-vista=idioma]')) {
+    const otro = new URL(a.href, location.href).searchParams.get('lang');
+    for (const e of ['pointerdown', 'click']) a.addEventListener(e, () => { a.href = enIdioma(otro); });
+  }
   const papers = hueco(pantalla, 'papers');
   for (const p of lista) papers.add(new Option(`${p.slug} (${p.resultados})`, p.slug, false, p.slug === paper.slug));
   papers.addEventListener('change', () => { location.href = `?p=${papers.value}`; });

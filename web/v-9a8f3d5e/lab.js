@@ -12,7 +12,7 @@ const cargar = src => new Promise((si, no) => {
 });
 
 // el motor escribe sus rótulos en inglés: se traducen los que son suyos, sin tocar lo que sale del cálculo (.lm-data p, td)
-const DEL_MOTOR = '.lm-netnote, .lm-state, .lm-form button, .lm-ex, .lm-tools, .lm-figs span';
+const DEL_MOTOR = '.lm-netnote, .lm-state, .lm-form button, .lm-ex, .lm-tools, .lm-data button, .lm-figs span';
 function rotularMotor(zona, t) {
   for (const e of zona.querySelectorAll(DEL_MOTOR))
     for (const n of e.childNodes) {
@@ -87,7 +87,7 @@ async function montar(opciones) {
   if (!slug) throw new Error('no paper');
   const {idioma, t} = await import('./programas/idioma.js');
   const {cargarPlantillas, pieza, hueco} = await import('./programas/plantilla.js');
-  const {paper: leerPaper, lista, laboratorios, signos: leerSignos} = await import('./programas/datos.js');
+  const {paper: leerPaper, lista, laboratorios, calculos, signos: leerSignos} = await import('./programas/datos.js');
   const {pintarCabecera, botonIndice} = await import('./programas/cabecera.js');
   const {pintarIndice, cuidarIndice} = await import('./programas/indice.js');
   const {traer} = await import('./programas/traer.js');
@@ -98,6 +98,7 @@ async function montar(opciones) {
   const {montarPanel} = await import('./programas/panel.js');
   const {pintarVeredicto} = await import('./programas/veredicto.js');
   const {ponerPasos} = await import('./programas/pasos.js');
+  const {traductorDeCalculos} = await import('./programas/calculos.js');
   const {cargarBotones} = await import('./programas/botones-panel.js');
   const {resultadosDe} = await import('./programas/resultado.js');
   const {paperEntero} = await import('./programas/panel-paper.js');
@@ -116,8 +117,12 @@ async function montar(opciones) {
     if (!r.ok) throw new Error(`Missing lab file: ${f}`);
     fuentes[f.split('/').pop()] = await r.text();
   }));
+  // el Python entrega su resultado a esta función antes de que el motor lo pinte (z2mw_pruebas._decir)
+  const traductor = traductorDeCalculos(await calculos(slug));
+  window.traducirCalculo = (json, funcion) => JSON.stringify(traductor.resultado(JSON.parse(json), funcion));
   for (const x of labs) {
     x.sources = fuentes;
+    if (x.precomputed) x.precomputed = traductor.resultado(x.precomputed, x.function);
     if (idioma !== 'es' || !x.es) continue;                       // la traducción de fichas: los cálculos siguen igual
     Object.assign(x, {titulo: x.es.titulo, explica: x.es.explica});
     x.inputs.forEach((e, i) => { e.label = x.es.entradas[i]; });
@@ -130,7 +135,7 @@ async function montar(opciones) {
   raiz.querySelector('.cuerpo').classList.add('lab-cuerpo');
   zona.classList.add('lab');
   pintarCabecera(raiz, {...paper, laboratorio: location.href}, todos, signos);
-  const vistas = new URL('../index.html', ajustes.datos).pathname;            // las demás vistas, en la página del blueprint
+  const vistas = new URL('../', ajustes.datos).pathname;            // las demás vistas, en la página del blueprint
   for (const e of raiz.querySelectorAll('.cabecera a.boton')) {
     const h = e.getAttribute('href');
     if (e.dataset.vista !== 'idioma' && h?.startsWith('?p=')) e.setAttribute('href', vistas + h);
@@ -249,6 +254,11 @@ async function montar(opciones) {
   function elegir(i) {
     const cambia = i !== actual || !nav.firstChild;
     actual = i;
+    if (cambia && nav.firstChild) {                                      // la dirección dice qué lab se ve (idioma, recargar, compartir)
+      const u = new URL(location.href);
+      u.searchParams.set('lab', labs[i].node);
+      history.replaceState(history.state, '', u);
+    }
     partes.forEach(({escena, ficha}, k) => {
       escena.hidden = k !== i;
       ficha.classList.toggle('actual', k === i);
@@ -285,7 +295,8 @@ async function montar(opciones) {
   };
   const juzgar = (i, texto) => {
     const pr = labs[i].veredictos?.prueba;
-    pintarVeredicto(hueco(partes[i].escena, 'veredicto'), labs[i].veredictos, texto, {idioma, t,
+    const original = texto && (traductor.original(labs[i].function) || texto);      // se juzga lo que dijo el programa, no su traducción
+    pintarVeredicto(hueco(partes[i].escena, 'veredicto'), labs[i].veredictos, original, {idioma, t,
       intentar: pr && (() => { escondida(i).value = `${pr.casos}:${1 + Math.floor(Math.random() * 1e6)}`; pedir(i, {}); }),
       cargar: caso => pedir(i, caso)});
     const c = partes[i].mandos.querySelector('[data-name=pruebas]');
