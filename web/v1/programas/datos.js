@@ -21,6 +21,8 @@ export const lista = () => json('datos/lista.json').then(l => {
   return l;
 });
 export const paper = slug => json(de(slug, 'paper'));
+/** Las fichas de los laboratorios: una sola, sin carpeta de idioma. */
+export const laboratorios = slug => json(`${carpeta(slug)}labs.json`);
 const guardado = {};                          // los ficheros grandes se piden una vez
 const unaVez = url => guardado[url] ??= json(url).catch(e => { delete guardado[url]; throw e; });
 export const textos = slug => unaVez(de(slug, 'textos'));
