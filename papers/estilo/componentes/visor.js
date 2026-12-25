@@ -59,7 +59,7 @@
           espera.appendChild(p);
         }, 8000);
         try {
-          D = await (await import(ADAPTADOR)).leer(el.dataset.pdf, (hecho, total) => {
+          D = await (await import(el.dataset.adaptador || ADAPTADOR)).leer(el.dataset.pdf, (hecho, total) => {
             if (total) decir((en ? 'Loading the PDF from Zenodo… ' : 'Cargando el PDF desde Zenodo… ') + Math.min(100, Math.round(100 * hecho / total)) + ' %');
           }, s => decir(en ? `Zenodo is busy; trying again in ${s} s…` : `Zenodo está ocupado; reintento en ${s} s…`));
         } finally { clearTimeout(lento); espera.remove(); }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length</title>
+<meta name="description" content="How many shifts can be lost at the last level? We return to the question of Ducci III, which answers for prime moduli the problem of H-closed Ducci sequences posed by Lewis and Tefft. Each coordinate is replaced by its sum with the next one in cyclic order, modulo a prime. A shift is realizable if …">
+<link rel="canonical" href="https://karlesmarin.github.io/papers/ducci-iv/">
+<meta name="citation_title" content="The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length">
+<meta name="citation_author" content="Carles Marín Muñoz">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_online_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25635961/files/ducci_iv_en.pdf?download=1">
+<meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/ducci-iv/">
+<meta name="citation_doi" content="10.5281/zenodo.25635961">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_technical_report_institution" content="Zenodo">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.25635961">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Ducci sequences; cyclic shift; natural density; Chebotarev density; Kummer theory; cyclotomic units; multiplicative order; Wieferich primes; Lean 4; formal verification">
+<meta name="DC.title" content="The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length">
+<meta name="DC.creator" content="Carles Marín Muñoz">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.25635961">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length">
+<meta property="og:url" content="https://karlesmarin.github.io/papers/ducci-iv/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/papers.css?v=8a5b73bc">
+<link rel="icon" href="../assets/diamante.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/diamante-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/diamante-180.png">
+<meta property="og:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta property="og:image:alt" content="Five glowing panels joined by a thread of light: mathematics, physics, computing, a browser lab and a machine-checked proof. Between the panels, blue diamonds linked by rainbows; above, the words: Under different disguises, it is all deeply connected.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karlesmarin.github.io/papers/assets/cabecera.png">
+<meta name="theme-color" content="#0b1433">
+<meta name="color-scheme" content="light dark">
+</head>
+<body class="paper-page" style="--h:186">
+<a class="skip" href="#abstract">Skip to abstract</a>
+<header class="band">
+  <div class="band-in">
+    <nav class="crumbs"><a href="../">← All papers</a><span aria-hidden="true">·</span><a href="https://karlesmarin.github.io/blueprints/"><span class="te" aria-hidden="true">🏛️</span> Atlas of blueprints</a></nav>
+    <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Mathematics" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12.00,2.80 17.91,4.95 21.06,10.40 19.97,16.60 15.15,20.65 8.85,20.65 4.03,16.60 2.94,10.40 6.09,4.95" stroke-width="1.5"/><path d="M12.00 2.80L21.06 10.40M12.00 2.80L19.97 16.60M12.00 2.80L15.15 20.65M12.00 2.80L8.85 20.65M12.00 2.80L4.03 16.60M12.00 2.80L2.94 10.40" stroke-width="1" opacity=".85"/></svg></span>Mathematics</p>
+    <h1>The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length</h1>
+    <p class="authors">Carles Marín Muñoz</p>
+    <p class="facts"><time datetime="2026-12-25">2026-12-25</time><span>Version 1</span><span>DOI <a href="https://doi.org/10.5281/zenodo.25635961">10.5281/zenodo.25635961</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="tags"><span class="tag" style="--h:186"><span class="te" aria-hidden="true">💠</span> Number theory &amp; characters</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🔬</span> Lean 4</span><span class="tag" style="--h:334"><span class="te" aria-hidden="true">🧪</span> Labs in the browser</span></p>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf" href="leer/" title="PDF on Zenodo, 1.8 MB"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.25635961" rel="noopener" title="10.5281/zenodo.25635961"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo" href="https://zenodo.org/records/25635961" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a><a class="pill pill-blueprint" href="https://karlesmarin.github.io/blueprints/ducci-iv/" rel="noopener"><span class="pi" aria-hidden="true">📘</span>Blueprint</a><a class="pill pill-labs" href="https://karlesmarin.github.io/blueprints/ducci-iv/lab/ducci-iv.html" rel="noopener" title="Interactive lab of the paper"><span class="pi" aria-hidden="true">🧪</span>Lab</a><a class="pill pill-formal" href="https://github.com/karlesmarin/formalizations/tree/main/Formalizations/Dynamics/Ducci" rel="noopener" title="Formalization in karlesmarin/formalizations"><span class="pi" aria-hidden="true">🔬</span>Lean</a><a class="pill pill-es" href="leer/es/" title="ducci_iv_es.pdf"><span class="pi" aria-hidden="true">🇪🇸</span>Español</a><a class="pill pill-suplemento" href="https://zenodo.org/records/25635961/files/supplement.zip?download=1" rel="noopener" download type="application/zip" title="supplement.zip"><span class="pi" aria-hidden="true">⬇</span>Download ZIP (74 kB)</a></nav>
+  </div>
+</header>
+<main class="paper-main">
+  <section id="abstract" class="abstract">
+    <h2>Abstract</h2>
+    <p>How many shifts can be lost at the last level? We return to the question of Ducci III, which answers for prime moduli the problem of H-closed Ducci sequences posed by Lewis and Tefft. Each coordinate is replaced by its sum with the next one in cyclic order, modulo a prime. A shift is realizable if some iterate produces it on all cycles at once. We assume that at every proper divisor of length at least three all shifts are realizable for that same prime.</p><p>At length 45 only the identity may remain. The prime 233 gives an example. Under the proper closures, the density of keeping all 45 shifts is 94.4675 percent and that of keeping only the identity is 0.7292 percent. At length 90 exactly 45 or 90 shifts remain. We compute both densities. That of keeping only 45, conditioned on the proper closures, is approximately 2.46 times 10 to the power minus 27. The loss requires that the prime be congruent to one modulo 360.</p><p>In general, the possible indices are the divisors of an integer that we compute from the length. All of them are realized with positive natural density. At odd length or length divisible by four, every nontrivial shift may be lost. At twice an odd number the orders of two intervene, together with the torsion of a quotient of cyclotomic groups. At length 462 the torsion changes the minimum from 33 to 11 shifts.</p><p>We also answer the two questions of Ducci III on profiles. For odd lengths, divisibility of the indices in passing from a divisor to a multiple is enough. Among the divisors of 45 there are 56 profiles of positive density out of 288 candidates. For powers of an odd prime and their doubles two restrictions tied to the order of two appear. At twice a prime square, total loss under the proper closures is equivalent to the Wieferich condition in base two, a condition already known to govern these dynamics and which we reach here from the side of the shift group. The proofs use residual orders, Kummer theory and characters.</p><p>This paper continues <a href="https://doi.org/10.5281/zenodo.25209420" rel="noopener">Densities of Ducci Shifts. Part III</a>.</p><p><strong>Companion blueprint.</strong> <a href="https://karlesmarin.github.io/blueprints/ducci-iv/" rel="noopener">https://karlesmarin.github.io/blueprints/ducci-iv/</a>: each result, what it depends on and how it has been checked, in English and Spanish.</p>
+  </section>
+  <section class="fulltext">
+    <h2>Full text</h2>
+    <p class="pills"><a class="pill pill-pdf big" href="leer/" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">📕</span>Read the PDF (1.8 MB)</a><a class="pill pill-dl" href="https://zenodo.org/records/25635961/files/ducci_iv_en.pdf?download=1" download type="application/pdf"><span class="pi" aria-hidden="true">⬇</span>Download PDF (1.8 MB)</a></p>
+    <p class="note">The PDF is served by Zenodo.</p>
+  </section>
+  <section class="cite">
+    <h2>Cite</h2>
+    <p>Carles Marín Muñoz, The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length. Zenodo, 2026. doi:10.5281/zenodo.25635961</p>
+    <details><summary>BibTeX</summary><pre>@misc{Carles2026the,
+  author    = {Carles Marín Muñoz},
+  title     = {The shifts that survive. From closure at the divisors to Ducci&#x27;s problem at full length},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25635961},
+  url       = {https://doi.org/10.5281/zenodo.25635961}
+}</pre></details>
+  </section>
+  <nav class="pager" aria-label="More papers"><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../dilogarithm-pentagon/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">The Pentagon, Machine-Checked: Abel&#x27;s five-term relation for the dilogarithm in Lean 4</span></a></nav>
+</main>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/25635961">Zenodo</a></p></footer>
+</body>
+</html>

@@ -372,17 +372,17 @@
    "serie": "dilogarithm"
   },
   {
-   "rec": "20682716",
+   "rec": "25635537",
    "concepto": "20682715",
    "slug": "dilogarithm-pentagon",
    "titulo": "The Pentagon, Machine-Checked: Abel's five-term relation for the dilogarithm in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-13",
+   "fecha": "2026-12-25",
    "pdf": "five-term-lean.pdf",
-   "md5": "2ba3c796ece8a0d005a40cf601f77165",
-   "pdf_url": "https://zenodo.org/records/20682716/files/five-term-lean.pdf?download=1",
+   "md5": "81524de19b7ce213a7d926bbfbdc1360",
+   "pdf_url": "https://zenodo.org/records/25635537/files/five-term-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -427,7 +427,7 @@
    ],
    "fecha": "2026-12-14",
    "pdf": "ducci_ii.pdf",
-   "md5": "b4317e348065908030048149a3056065",
+   "md5": "4474fce96e20b9c8841901f9f549c3a4",
    "pdf_url": "https://zenodo.org/records/25196170/files/ducci_ii.pdf?download=1",
    "areas": [
     "mathematics",
@@ -453,6 +453,30 @@
    "pdf": "ducci_iii_en.pdf",
    "md5": "9d6a3471afa79f9520374185fbff8f64",
    "pdf_url": "https://zenodo.org/records/25209420/files/ducci_iii_en.pdf?download=1",
+   "areas": [
+    "mathematics",
+    "proof",
+    "lab"
+   ],
+   "subareas": [
+    "mathematics/number-theory",
+    "proof/lean",
+    "lab/browser-labs"
+   ],
+   "serie": ""
+  },
+  {
+   "rec": "25635961",
+   "concepto": "25635960",
+   "slug": "ducci-iv",
+   "titulo": "The shifts that survive. From closure at the divisors to Ducci's problem at full length",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-25",
+   "pdf": "ducci_iv_en.pdf",
+   "md5": "4ede5957bd85ff659551d74e4ef2002b",
+   "pdf_url": "https://zenodo.org/records/25635961/files/ducci_iv_en.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -549,7 +573,7 @@
    ],
    "fecha": "2026-11-27",
    "pdf": "Marin_Dyck_words_of_divisors_II.pdf",
-   "md5": "0d20c5eddd16bb72ab03f44e44504128",
+   "md5": "c3b05447cf71c88cecf1e93bc55b9e48",
    "pdf_url": "https://zenodo.org/records/24572754/files/Marin_Dyck_words_of_divisors_II.pdf?download=1",
    "areas": [
     "mathematics",
@@ -618,7 +642,7 @@
    "fecha": "2026-07-21",
    "pdf": "ghu_notch.pdf",
    "md5": "b4f5ca978f580771649b04b6ba47f005",
-   "pdf_url": "https://zenodo.org/records/21462827/files/ghu_notch.pdf?download=1",
+   "pdf_url": "https://zenodo.org/records/21466370/files/ghu_notch.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -641,7 +665,7 @@
    "fecha": "2026-07-21",
    "pdf": "ghu_completion.pdf",
    "md5": "f51ffb8e9b6a6b717774db75f7b173b6",
-   "pdf_url": "https://zenodo.org/records/21432626/files/ghu_completion.pdf?download=1",
+   "pdf_url": "https://zenodo.org/records/21466367/files/ghu_completion.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -687,7 +711,7 @@
    "fecha": "2026-07-21",
    "pdf": "ghu_cell.pdf",
    "md5": "b68f4ab49421a8cf9b7bd6f295db756a",
-   "pdf_url": "https://zenodo.org/records/21432628/files/ghu_cell.pdf?download=1",
+   "pdf_url": "https://zenodo.org/records/21466369/files/ghu_cell.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -709,7 +733,7 @@
    "fecha": "2026-06-02",
    "pdf": "godsil-gutman-lean.pdf",
    "md5": "feca25f6a43dda0420b6b294a4b38a60",
-   "pdf_url": "https://zenodo.org/records/20517350/files/godsil-gutman-lean.pdf?download=1",
+   "pdf_url": "https://zenodo.org/records/20600948/files/godsil-gutman-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -859,17 +883,17 @@
    "serie": ""
   },
   {
-   "rec": "20578470",
+   "rec": "25623223",
    "concepto": "20578469",
    "slug": "jacobi-newton",
    "titulo": "What a Determinant's Derivative Knows: Jacobi's Formula and Newton's Identity for Matrix Traces in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-07",
+   "fecha": "2026-12-25",
    "pdf": "jacobi-newton-lean.pdf",
-   "md5": "0c95d488ade79bc7f95d08de7e883fc9",
-   "pdf_url": "https://zenodo.org/records/20578470/files/jacobi-newton-lean.pdf?download=1",
+   "md5": "f9c0c977d939a5ff3d2f973cad60fb91",
+   "pdf_url": "https://zenodo.org/records/25623223/files/jacobi-newton-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1007,7 +1031,7 @@
    ],
    "fecha": "2026-12-14",
    "pdf": "ghu_x.pdf",
-   "md5": "0a0f4c2d4881bba212b57eedd2b3c619",
+   "md5": "bc998a3b56f8ff6ab433394708133c98",
    "pdf_url": "https://zenodo.org/records/25189922/files/ghu_x.pdf?download=1",
    "areas": [
     "physics",
@@ -1021,17 +1045,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "20693064",
+   "rec": "25623222",
    "concepto": "20693063",
    "slug": "newton-inequalities",
    "titulo": "The Inward Bow of a Real-Rooted Polynomial: Newton's Inequalities, Machine-Checked in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-14",
+   "fecha": "2026-12-25",
    "pdf": "newton-inequalities-lean.pdf",
-   "md5": "106dcaebd8c6a5c92a9dd49e5bd3a02c",
-   "pdf_url": "https://zenodo.org/records/20693064/files/newton-inequalities-lean.pdf?download=1",
+   "md5": "b7acaeb06503866846c956ead3346d91",
+   "pdf_url": "https://zenodo.org/records/25623222/files/newton-inequalities-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1068,17 +1092,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "22254864",
+   "rec": "25623246",
    "concepto": "22254863",
    "slug": "orbifold-semigroup",
    "titulo": "An Affine Semigroup from Orbifold Boundary Conditions: cut, phylogenetic and hierarchical models in the unit-weight sector, and weighted configurations beyond them (Part IX-B)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-09-02",
+   "fecha": "2026-12-25",
    "pdf": "orbifold_semigroup.pdf",
-   "md5": "5a8a82d8cf53f7fa8b97322608c6e5b9",
-   "pdf_url": "https://zenodo.org/records/22254864/files/orbifold_semigroup.pdf?download=1",
+   "md5": "8189a6e6886a331ebe6e1241f3d4ab81",
+   "pdf_url": "https://zenodo.org/records/25623246/files/orbifold_semigroup.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -1183,17 +1207,17 @@
    "serie": "s-matrix-moments"
   },
   {
-   "rec": "22886543",
+   "rec": "25623224",
    "concepto": "22886542",
    "slug": "prescribed-moments-II",
    "titulo": "Subsets of F_p with two prescribed moments, Part II: every exponent — the classification, the Cauchy-Liouville-Mirimanoff polynomials that decide the column n=3, and where this moment subset sum stops being PORC",
    "autores": [
     "Carles Marin Munoz"
    ],
-   "fecha": "2026-09-22",
+   "fecha": "2026-12-25",
    "pdf": "P3d.pdf",
-   "md5": "87fc278967c77ffe9b7b3fdd26fda865",
-   "pdf_url": "https://zenodo.org/records/22886543/files/P3d.pdf?download=1",
+   "md5": "a504d02b54bcce8eb7bcdfc82d5de95e",
+   "pdf_url": "https://zenodo.org/records/25623224/files/P3d.pdf?download=1",
    "areas": [
     "mathematics",
     "proof",
@@ -1259,17 +1283,17 @@
    "serie": "bsr"
   },
   {
-   "rec": "23836450",
+   "rec": "25623266",
    "concepto": "23836449",
    "slug": "relay-floors",
    "titulo": "Quantum state transfer through a lossy bus: fundamental error limits for every control pulse, with application to IBM's meter-scale interconnects",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-10-31",
+   "fecha": "2026-12-25",
    "pdf": "relay-floors.pdf",
-   "md5": "9b073103b07d450f46eecc485751de12",
-   "pdf_url": "https://zenodo.org/records/23836450/files/relay-floors.pdf?download=1",
+   "md5": "0822133fe134d3da8e3478e6f79a10dc",
+   "pdf_url": "https://zenodo.org/records/25623266/files/relay-floors.pdf?download=1",
    "areas": [
     "physics",
     "proof",
@@ -1332,17 +1356,17 @@
    "serie": "rooted-trees"
   },
   {
-   "rec": "22848530",
+   "rec": "25623202",
    "concepto": "22848529",
    "slug": "s-matrix-orders-I",
    "titulo": "The order generated by a column of the SU(n)_k S-matrix is locally a numerical semigroup ring (Part I)",
    "autores": [
     "Carles Marin Munoz"
    ],
-   "fecha": "2026-09-19",
+   "fecha": "2026-12-25",
    "pdf": "P3a.pdf",
-   "md5": "edf53fc92125c0589bbec138fdc6a393",
-   "pdf_url": "https://zenodo.org/records/22848530/files/P3a.pdf?download=1",
+   "md5": "d6916af7929acd07aa100ef514765ae7",
+   "pdf_url": "https://zenodo.org/records/25623202/files/P3a.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1354,17 +1378,17 @@
    "serie": "s-matrix-moments"
   },
   {
-   "rec": "22864267",
+   "rec": "25623257",
    "concepto": "22864266",
    "slug": "s-matrix-orders-II",
    "titulo": "The order generated by a column of the SU(n)_k S-matrix is locally a numerical semigroup ring (Part II)",
    "autores": [
     "Carles Marin Munoz"
    ],
-   "fecha": "2026-09-20",
+   "fecha": "2026-12-25",
    "pdf": "P3b.pdf",
-   "md5": "78ee467a1aeb6ae4aa3dc1b0a4948175",
-   "pdf_url": "https://zenodo.org/records/22864267/files/P3b.pdf?download=1",
+   "md5": "172bc956dfb0e6faf54615cfea61f4b8",
+   "pdf_url": "https://zenodo.org/records/25623257/files/P3b.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1557,17 +1581,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "22033303",
+   "rec": "25623241",
    "concepto": "22033302",
    "slug": "su7-proton-decay",
    "titulo": "Proton Decay in SU(7) Grand Gauge-Higgs Unification: An Obstruction, Its Minimal Escapes, and the One Row of Their Table 1 That Can Pay for Them (Part VI)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-08-20",
+   "fecha": "2026-12-25",
    "pdf": "su7_proton_row.pdf",
-   "md5": "3939e4cc896ae69c7ba047fc8abd1af4",
-   "pdf_url": "https://zenodo.org/records/22033303/files/su7_proton_row.pdf?download=1",
+   "md5": "7fcea4bd0aeedb29900aa8616ecc3049",
+   "pdf_url": "https://zenodo.org/records/25623241/files/su7_proton_row.pdf?download=1",
    "areas": [
     "physics",
     "proof"
