@@ -7,6 +7,7 @@ import {citas} from './citas.js';
 import {filtroEstados} from './filtro-estados.js';
 import {bloquePestanas} from './bloque-pestanas.js';
 import {ramasSiHay, conexionesSiHay} from './ramas-paper.js';
+import {grafoDeCitas} from './citas-obras.js';
 
 /** Una pestaña por entrada de signos.pestanas que tenga fichas en este paper: el estado de cada ficha dice en cuál va. */
 export async function pintarInvestigacion(zona, {paper, signos, abrir}) {
@@ -33,8 +34,8 @@ export async function pintarInvestigacion(zona, {paper, signos, abrir}) {
     filtro.append(...filtroEstados(panel, estados, {ficha: '.investigacion-ficha', parte: ':scope > .tarjeta'}));
     partes.push({...p, n, nodos: [filtro, panel]});
   }
-  // los cruces con otros papers: solo las ramas que alguno más comparte
-  const cruces = (await ramasSiHay(paper.slug)).filter(r => r.otros.length).map(r => ({...r, ancla: `inv-rama-${r.n}`}));
+  // los nexos: todos, los mismos que en el panel y en la Historia, también los que ningún otro paper comparte todavía
+  const cruces = (await ramasSiHay(paper.slug)).map(r => ({...r, ancla: `inv-rama-${r.n}`}));
   if (cruces.length) {
     const ficha = signos.pestanas.find(x => x.clave === 'cruces');
     partes.push({...ficha, n: cruces.length,
@@ -47,6 +48,13 @@ export async function pintarInvestigacion(zona, {paper, signos, abrir}) {
     const ficha = signos.pestanas.find(x => x.clave === 'papers');
     partes.push({...ficha, n: papers.length, nodos: [pieza('investigacion-papers', {papers}).firstElementChild]});
     indice.push({num: '', titulo: ficha.texto, enlace: `#${papers[0].ancla}`, hijos: papers.map(x => ({enlace: `#${x.ancla}`, texto: x.titulo}))});
+  }
+  // la bibliografía, unida a los resultados y al texto que la citan; si no se puede leer, la vista sigue sin ella
+  const grafo = await grafoDeCitas(paper, signos.citas).catch(e => { console.warn('citas:', e.message); return null; });
+  if (grafo) {
+    const hoja = pieza('investigacion-citas').firstElementChild;
+    hueco(hoja, 'grafo').append(grafo.nodo);
+    partes.push({...signos.pestanas.find(x => x.clave === 'citas'), n: grafo.n, nodos: [hoja]});
   }
   if (partes.length > 1) hueco(caja, 'apartados').append(bloquePestanas(partes));
   else for (const {nodos: [filtro, panel]} of partes) {               // con una sola parte no hay nada que elegir

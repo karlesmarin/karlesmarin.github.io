@@ -32,7 +32,7 @@ export function montarPanel(raiz, paper, signos, fuera, {pestanas: propias = PES
   async function mostrar(clave = pestanas[0].clave, dato) {
     const p = pestanas.find(x => x.clave === clave), yo = ++turno;
     if (!p) return;
-    if (!permitido) return fuera?.(clave, dato);
+    if (!permitido && clave !== 'refs') return fuera?.(clave, dato);      // una obra citada no tiene vista propia: se abre al lado, en la que se esté
     ultimo = [clave, dato];
     abrir();
     botones.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.accion === clave)));

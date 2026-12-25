@@ -7,6 +7,8 @@
   border: 1px solid #7bb4da; border-radius: 11px; background: #fff; box-shadow: 0 8px 26px rgb(23 64 95 / .28); color: var(--tinta); font-size: 15px; line-height: 1.5; text-align: left; cursor: auto;
   transition: opacity .15s ease-out .1s, visibility 0s .25s}
 .ayuda p {margin: 0}
+/* no retiene el cursor: si no, seguía abierta encima de lo de debajo (las pestañas de Investigación) */
+.con-ayuda > .ayuda {pointer-events: none}
 .con-ayuda:is(:hover, :focus, :focus-within) > .ayuda {visibility: visible; opacity: 1; transition-delay: .1s, 0s}
 /* la de un botón: programas/leyenda.js la pone junto a él; no se interpone al cursor */
 .ayuda-boton {position: fixed; top: 0; left: 0; z-index: 9999; width: max-content; max-width: min(340px, 90vw); padding: 7px 13px; translate: none; visibility: visible;
