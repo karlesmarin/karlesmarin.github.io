@@ -1,0 +1,8 @@
+/* LA PORTADA DEL SITIO: solo dónde va el botón de idioma, arriba a la derecha sobre el dibujo. El botón es el de todas las cabeceras (cabecera.css). */
+.hero > [data-barra=inicio] { position: absolute; top: 12px; right: 16px; z-index: 2; font-family: var(--interfaz); }
+.hero > [data-barra=inicio] .boton { font-size: 16px; padding: 5px 13px; background-color: rgb(23 60 96 / .72); }
+/* en el móvil el dibujo (3 por 1) es pequeño y el botón lo taparía: va justo debajo, a la altura del diamante */
+@media (max-width: 700px) {
+  .hero > [data-barra=inicio] { top: calc(100vw / 3 + 8px); right: 14px; }
+  .hero > [data-barra=inicio] .boton { font-size: 13px; padding: 3px 11px; }
+}

@@ -2,6 +2,7 @@
   "barras": {
     "cabecera-sitio":    {"forma": "boton-cabecera", "der": ["recorrido", "guia", "ramas", "reutilizable", "idiomas"]},
     "cabecera-atlas":    {"forma": "boton-cabecera", "der": ["ramas", "idiomas"]},
+    "inicio":            {"forma": "boton-cabecera", "der": ["idiomas"]},
     "cabecera-vistas":   {"forma": "boton-cabecera", "centro": ["atlas", "blueprint", "completo", "pantallas", "mapa", "pdf", "grafo", "referee", "investigacion", "historia", "laboratorio"]},
     "panel-izquierdo":   {"forma": "boton-casa"},
 
