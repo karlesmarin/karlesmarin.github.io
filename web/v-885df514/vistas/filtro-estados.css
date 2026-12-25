@@ -1,0 +1,3 @@
+/* El filtro por estado: colocación y tamaño; el botón es el de la casa (botones-panel.css) */
+.filtro-estados {display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0}
+.filtro-estados button.boton-panel {padding: 5px 15px; font-size: 15px}
