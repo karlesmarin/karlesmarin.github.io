@@ -1,0 +1,19 @@
+/* Lo propio de las ramas: su pestaña del panel, y los cruces dentro de Historia e Investigación. El mapa es el bloque general, bloque-cruces.css */
+/* pestaña «Branches» del panel */
+.panel-ramas {--hilo: var(--tono)}
+.panel-ramas .cruces-ficha {--hilo: var(--tono)}
+.panel-ramas-mapa {margin: 0 0 14px; text-align: center}
+.panel-ramas-mapa a {border-color: var(--marco); background-color: #fff; color: var(--azul); text-decoration: none}
+.panel-rama-veces {color: var(--tono); font: 700 14px/1.5 var(--interfaz)}
+.rama-otros {margin: 12px 0 4px; color: var(--tono); font: 600 13px/1.5 var(--interfaz)}
+.rama-otro {margin: 0 0 8px; padding-left: 10px; font: 14px/1.5 var(--interfaz)}
+.rama-otro > summary {flex-wrap: nowrap}
+.rama-otro .texto p {font: 15px/1.5 var(--lectura)}
+
+/* los cruces dentro de Historia y de Investigación */
+.vista-investigacion [data-ficha=cruces] {--ficha: #0e6f86}
+.investigacion-cruces-entrada {margin: 4px 0 16px; text-align: center; color: var(--tinta-2)}
+.investigacion-cruces .cruces-ficha {--hilo: var(--tono)}
+.cruce-abiertas {margin: 0 0 8px; padding-left: 20px}
+.cruce-abiertas li {margin: 0 0 4px; font: 14px/1.5 var(--interfaz)}
+.historia-rama .cruces {--tono: var(--hilo)}

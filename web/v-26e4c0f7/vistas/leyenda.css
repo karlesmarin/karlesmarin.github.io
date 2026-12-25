@@ -1,0 +1,23 @@
+/* Leyenda flotante: el texto sale al pasar el cursor por .con-ayuda, al tocarla o con el teclado, y no ocupa sitio. Vale para cualquier página:
+   <div class="con-ayuda" tabindex="0"> lo que se ve · <span class="ayuda-marca">i</span> · <div class="ayuda" role="tooltip"> el texto */
+.con-ayuda {position: relative; width: fit-content; margin: 0 auto; border-radius: 9px; cursor: help}
+.ayuda-marca {position: absolute; top: 2px; right: -26px; box-sizing: border-box; width: 18px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%;
+  color: #2f78ad; font: italic 700 12px/15px Georgia, serif; text-align: center}
+.ayuda {position: absolute; z-index: 30; top: 100%; left: 50%; box-sizing: border-box; width: min(560px, 86vw); padding: 12px 18px; translate: -50% 0; visibility: hidden; opacity: 0;
+  border: 1px solid #7bb4da; border-radius: 11px; background: #fff; box-shadow: 0 8px 26px rgb(23 64 95 / .28); color: var(--tinta); font-size: 15px; line-height: 1.5; text-align: left; cursor: auto;
+  transition: opacity .15s ease-out .1s, visibility 0s .25s}
+.ayuda p {margin: 0}
+.con-ayuda:is(:hover, :focus, :focus-within) > .ayuda {visibility: visible; opacity: 1; transition-delay: .1s, 0s}
+/* la de un botón: programas/leyenda.js la pone junto a él; no se interpone al cursor */
+.ayuda-boton {position: fixed; top: 0; left: 0; z-index: 9999; width: max-content; max-width: min(340px, 90vw); padding: 7px 13px; translate: none; visibility: visible;
+  opacity: 1; font: 14px/1.45 var(--interfaz); pointer-events: none}
+/* la que lleva contenido (una lista, una fórmula): se la da el elemento, con leyendaRica() */
+.ayuda-rica {width: min(372px, 90vw); max-width: none; padding: 10px 14px; font-size: 13.5px}
+@media print {.ayuda-boton {display: none}}
+@media (prefers-reduced-motion: reduce) {.ayuda {transition: none}}
+@media print {.ayuda {position: static; visibility: visible; opacity: 1; width: auto; translate: none; box-shadow: none}}
+/* la ⓘ de los títulos */
+.info {display: inline-block; box-sizing: border-box; width: 18px; height: 18px; margin-left: 8px; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: 3px;
+  color: #2f78ad; font: italic 700 12px/15px Georgia, serif; letter-spacing: 0; text-align: center; text-shadow: none; text-transform: none; cursor: help}
+.parte h4 > .info {width: 15px; height: 15px; margin-left: 5px; font: italic 700 10px/12px Georgia, serif; vertical-align: 1px}
+@media print {.info {display: none}}

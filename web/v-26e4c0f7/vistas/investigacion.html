@@ -1,0 +1,68 @@
+<!-- La vista «Investigación». Solo forma: la rellena programas/vista-investigacion.js con datos/<paper>/investigacion.json -->
+<template id="investigacion">
+  <div class="vista-investigacion">
+    <div class="con-ayuda" tabindex="0" aria-describedby="investigacion-ayuda">
+      <h1>🔬 Research</h1>
+      <span class="ayuda-marca" aria-hidden="true">i</span>
+      <div class="ayuda texto" role="tooltip" id="investigacion-ayuda"><p data-tramos="entrada"></p></div>
+    </div>
+    <p class="investigacion-paper" data-texto="titulo"></p>
+    <div data-hueco="filtro"></div>
+    <div data-hueco="apartados"></div>
+  </div>
+</template>
+
+<!-- lo de una pestaña (sus botones de filtro o sus apartados): se enseña o se esconde entero -->
+<template id="investigacion-parte"><div></div></template>
+
+<template id="investigacion-apartado">
+  <section class="tarjeta" data-atrib="id:id">
+    <h2 data-texto="titulo" data-info-de="ayuda"></h2>
+    <div data-hueco="fichas"></div>
+  </section>
+</template>
+
+<template id="investigacion-ficha">
+  <article class="ficha-casa investigacion-ficha" data-atrib="id:id, data-estado:estado">
+    <h3><span data-hueco="estado"></span> <span data-texto="titulo"></span></h3>
+    <div class="texto">
+      <div data-bloques="cuerpo"></div>
+      <dl class="investigacion-idea">
+        <div data-si="origen"><dt>Origin</dt><dd data-tramos="origen"></dd></div>
+        <div data-si="motivo"><dt>Why</dt><dd data-tramos="motivo"></dd></div>
+        <div data-si="retomar"><dt>To resume</dt><dd data-tramos="retomar"></dd></div>
+      </dl>
+      <ul data-si="resultados" data-lista="resultados:portada-principal"></ul>
+      <p class="investigacion-programa" data-si="programa">💻 <code data-texto="programa"></code></p>
+    </div>
+  </article>
+</template>
+
+<template id="investigacion-estado"><span class="investigacion-estado" data-atrib="data-estado:clave, title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></span></template>
+
+<!-- La pestaña «Crossings» de Investigación: por cada rama, los otros papers que la comparten y lo que tienen abierto. programas/vista-investigacion.js -->
+<template id="investigacion-cruces">
+  <div class="cruces investigacion-cruces">
+    <p class="investigacion-cruces-entrada">Papers that share a branch with this one, and what they leave open. A shared branch is a lead to check, not a result.</p>
+    <div data-lista="suyas:investigacion-cruce"></div>
+  </div>
+</template>
+
+<template id="investigacion-cruce">
+  <section class="ficha-casa cruces-ficha" data-atrib="data-tono:tono, id:ancla">
+    <h3 data-texto="nombre"></h3>
+    <div class="texto"><p data-tramos="texto"></p></div>
+    <div data-lista="otros:investigacion-cruce-otro"></div>
+  </section>
+</template>
+
+<template id="investigacion-cruce-otro">
+  <details class="plegable-casa rama-otro">
+    <summary title="What that paper shares with this branch, and what it leaves open"><span class="punta-casa" aria-hidden="true">›</span> <span data-texto="titulo"></span></summary>
+    <div class="texto"><p data-tramos="texto"></p></div>
+    <div data-si="abiertas"><p class="rama-otros"><b>What it leaves open</b></p><ul class="cruce-abiertas" data-lista="abiertas:cruce-abierta"></ul></div>
+    <p class="cruces-pie"><a data-atrib="href:investigacion">Open its research</a></p>
+  </details>
+</template>
+
+<template id="cruce-abierta"><li data-texto="titulo"></li></template>
