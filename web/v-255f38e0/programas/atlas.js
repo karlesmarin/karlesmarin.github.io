@@ -2,10 +2,11 @@
 // blueprints_web.mapas (el mapa de ramas: se enlaza), excovery.vpd (se cumple) y el sistema de diseño (otras páginas): ninguno viste una página ya escrita.
 // Viste el Atlas, que ya viene escrito: da a cada pieza la clase de la casa, añade «Ramas» y el idioma, y traduce lo que se lee.
 // No cambia nada de lo que el Atlas hace: solo añade clases, textos y palabras de búsqueda. Forma: vistas/atlas.css.
-import {IDIOMAS, idioma, enIdioma, conIdioma, ampliar, t} from './idioma.js';
+import {idioma, conIdioma, ampliar} from './idioma.js';
 import {ajustes} from './rutas.js';
 import {traer} from './traer.js';
-import {cargarBarras, rellenarBarra} from './barra.js';
+import {cargarBarras} from './barra.js';
+import {FUERA, ROTULOS, decir, rotular, traducirPagina, barraIdioma} from './traducir-pagina.js';
 import {cargarPlantillas, pieza} from './plantilla.js';
 import {ponerEsfera} from './atlas-esfera.js';
 import {ponerPestana} from './atlas-pestana.js';
@@ -31,46 +32,6 @@ function rebajar() {
 }
 
 // ---------- idioma ----------
-const CIFRA = /\d[\d.,]*/g, FUERA = '.expand, .n, .tk, .sys, code, script, style, [data-vista=lean] ul';
-
-/** Una frase del Atlas: entera; con sus cifras cambiadas por #; o por partes (signo delante, número de sección, «Theorem 2: título»). */
-function decir(s) {
-  const directa = t(s);
-  if (directa !== s || !/\p{L}{2}/u.test(s)) return directa;
-  const cifras = s.match(CIFRA);
-  if (cifras) {
-    const molde = s.replace(CIFRA, '#'), otra = t(molde);
-    if (otra !== molde) return otra.replace(/#/g, () => cifras.shift());
-  }
-  for (const corte of [/^(\s*[^\p{L}\p{N}(\\]+)([\s\S]+)$/u, /^([\s\S]+?)(\s*★\s*)$/u, /^(\s*(?:[A-Z]|[\dIVX]+(?:\.\d+)*)\s+)([\s\S]+)$/u, /^([^:]+)(: )([\s\S]+)$/]) {
-    const m = s.match(corte);
-    if (!m) continue;
-    const partes = m.slice(1), nuevas = partes.map(p => p.trim() ? decir(p) : p);
-    if (nuevas.some((p, i) => p !== partes[i])) return nuevas.join('');
-  }
-  return s;
-}
-
-const ROTULOS = ['title', 'aria-label', 'placeholder'];
-function rotular(e) {
-  for (const a of ROTULOS) {
-    const v = e.getAttribute(a), otra = v && decir(v);
-    if (v && otra !== v) e.setAttribute(a, otra);
-  }
-}
-function cambiar(n) {
-  const otra = decir(n.nodeValue);
-  if (otra !== n.nodeValue) n.nodeValue = otra;
-}
-function traducirAtlas(raiz) {
-  if (raiz.nodeType === Node.TEXT_NODE) { if (!raiz.parentElement?.closest(FUERA)) cambiar(raiz); return; }
-  if (raiz.nodeType !== Node.ELEMENT_NODE || raiz.closest(FUERA)) return;
-  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
-    n => n.nodeType === Node.ELEMENT_NODE && n.matches(FUERA) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
-  rotular(raiz);
-  for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeType === Node.TEXT_NODE) cambiar(n); else rotular(n);
-}
-
 /** El buscador del Atlas mira data-buscar, escrito en inglés: se le suma lo que ahora se lee, y así encuentra en los dos idiomas. */
 function buscarEnLosDos() {
   for (const e of document.querySelectorAll('[data-buscar]')) {
@@ -87,8 +48,8 @@ function vigilar() {
       if (c.attributeName === 'class') { if (c.target.matches('button.boton')) marcar(c.target.parentElement); }
       else if (idioma === 'en') continue;
       else if (c.type === 'attributes') rotular(c.target);
-      else if (c.type === 'characterData') traducirAtlas(c.target);
-      else c.addedNodes.forEach(traducirAtlas);
+      else if (c.type === 'characterData') traducirPagina(c.target);
+      else c.addedNodes.forEach(traducirPagina);
     }
   }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', ...ROTULOS]});
 }
@@ -102,14 +63,9 @@ async function empezar() {
   rebajar();
   vestir(document);
   marcar(document);
-  const barra = Object.assign(document.createElement('nav'), {className: 'menor'});
-  barra.dataset.barra = 'cabecera-atlas';
-  rellenarBarra(barra, {
-    ramas: conIdioma(new URL('../?v=ramas', ajustes.datos).href),
-    idiomas: Object.entries(IDIOMAS).filter(([clave]) => clave !== idioma).map(([clave, texto]) => ({texto, enlace: enIdioma(clave)})),
-  });
+  const barra = barraIdioma('cabecera-atlas', {ramas: conIdioma(new URL('../?v=ramas', ajustes.datos).href)});
   document.getElementById('opts').before(barra);
-  if (idioma !== 'en') { traducirAtlas(document.body); document.title = decir(document.title); buscarEnLosDos(); }
+  if (idioma !== 'en') { traducirPagina(document.body); document.title = decir(document.title); buscarEnLosDos(); }
   vigilar();
   await cargarPlantillas('vistas/atlas.html');
   document.querySelector('.marca').before(pieza('atlas-diamante'));

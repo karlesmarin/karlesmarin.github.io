@@ -23,8 +23,10 @@ else {
     else if (que === 'atlas') await (await import(new URL('atlas.js', casa))).montarAtlas({datos});
     else await (await import(new URL('blueprint.js', casa))).montar({datos, paper, vista});
     sessionStorage.removeItem('abrir-otra-vez');
+    delete document.documentElement.dataset.espera;     // el Atlas y la portada: ya vestidos, se enseñan
   } catch (e) {
     console.error(e);
+    delete document.documentElement.dataset.espera;
     if (que === 'atlas' || que === 'inicio') throw e;  // esas páginas funcionan sin esta pieza: se quedan como vienen escritas
     // un programa que no llegó no se puede volver a pedir desde aquí: la página se recarga sola, una vez
     if (!sessionStorage.getItem('abrir-otra-vez')) {

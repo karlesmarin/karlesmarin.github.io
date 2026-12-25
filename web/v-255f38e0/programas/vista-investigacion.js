@@ -6,7 +6,7 @@ import {citados} from './portada.js';
 import {citas} from './citas.js';
 import {filtroEstados} from './filtro-estados.js';
 import {bloquePestanas} from './bloque-pestanas.js';
-import {ramasSiHay} from './ramas-paper.js';
+import {ramasSiHay, conexionesSiHay} from './ramas-paper.js';
 
 /** Una pestaña por entrada de signos.pestanas que tenga fichas en este paper: el estado de cada ficha dice en cuál va. */
 export async function pintarInvestigacion(zona, {paper, signos, abrir}) {
@@ -37,9 +37,16 @@ export async function pintarInvestigacion(zona, {paper, signos, abrir}) {
   const cruces = (await ramasSiHay(paper.slug)).filter(r => r.otros.length).map(r => ({...r, ancla: `inv-rama-${r.n}`}));
   if (cruces.length) {
     const ficha = signos.pestanas.find(x => x.clave === 'cruces');
-    partes.push({...ficha, n: new Set(cruces.flatMap(r => r.otros.map(o => o.slug))).size,
+    partes.push({...ficha, n: cruces.length,
       nodos: [pieza('investigacion-cruces', {suyas: cruces}).firstElementChild]});
     indice.push({num: '', titulo: ficha.texto, enlace: `#${cruces[0].ancla}`, hijos: cruces.map(r => ({enlace: `#${r.ancla}`, texto: r.nombre}))});
+  }
+  // los papers nuestros con los que conecta: porque se citan o porque comparten un nexo
+  const papers = (await conexionesSiHay(paper.slug)).map((x, i) => ({...x, ancla: `inv-paper-${i + 1}`}));
+  if (papers.length) {
+    const ficha = signos.pestanas.find(x => x.clave === 'papers');
+    partes.push({...ficha, n: papers.length, nodos: [pieza('investigacion-papers', {papers}).firstElementChild]});
+    indice.push({num: '', titulo: ficha.texto, enlace: `#${papers[0].ancla}`, hijos: papers.map(x => ({enlace: `#${x.ancla}`, texto: x.titulo}))});
   }
   if (partes.length > 1) hueco(caja, 'apartados').append(bloquePestanas(partes));
   else for (const {nodos: [filtro, panel]} of partes) {               // con una sola parte no hay nada que elegir
