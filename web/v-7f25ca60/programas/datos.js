@@ -47,6 +47,7 @@ export const completo = slug => unaVez(de(slug, 'completo'));
 export const referencias = slug => unaVez(de(slug, 'referencias'));
 export const guia = () => unaVez(idioma === 'en' ? 'vistas/guia.json' : `vistas/textos/guia.${idioma}.json`);
 export const referee = slug => unaVez(de(slug, 'referee'));
+export const investigacion = slug => unaVez(de(slug, 'investigacion'));
 export const cinco = slug => unaVez(de(slug, 'cinco'));
 export const vista = slug => unaVez(de(slug, 'vista'));
 export async function grafo(slug) {

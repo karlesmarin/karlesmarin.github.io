@@ -12,6 +12,7 @@ import {pintarCompleto} from './completo.js';
 import {pintarMapa, pintarGrafo} from './vista-dibujo.js';
 import {pintarCinco} from './vista-cinco.js';
 import {pintarReferee} from './vista-referee.js';
+import {pintarInvestigacion} from './vista-investigacion.js';
 import {pintarGuia} from './vista-guia.js';
 import {pintarPdf} from './visor-paper.js';
 import {pintarPaginas, enApp} from './vista-paginas.js';
@@ -25,7 +26,7 @@ import {montarLectura} from './lectura.js';
 // cada vista, su programa. Una vista nueva se añade aquí, y su botón, en vistas/botones.json
 const CON_PANEL = ['blueprint', 'completo'];
 const VISTAS = {blueprint: pintarContenido, completo: pintarCompleto, mapa: pintarMapa, grafo: pintarGrafo,
-  pantallas: pintarCinco, pdf: pintarPdf, referee: pintarReferee, guia: pintarGuia,
+  pantallas: pintarCinco, pdf: pintarPdf, referee: pintarReferee, investigacion: pintarInvestigacion, guia: pintarGuia,
   paginas: pintarPaginas};
 
 function porHacer(zona, {paper, signos}, {vista}) {
@@ -76,7 +77,7 @@ async function empezar() {
     cargarPlantillas('vistas/pantalla.html'), cargarPlantillas('vistas/panel.html'), cargarPlantillas('vistas/bloques.html'),
     cargarPlantillas('vistas/ventana.html'), cargarBarras(), cargarPlantillas('vistas/cabecera.html'), cargarPlantillas('vistas/panel-izquierdo.html'), cargarPlantillas('vistas/portada.html'),
     cargarPlantillas('vistas/visor-dibujo.html'),
-    cargarPlantillas('vistas/cinco.html'), cargarPlantillas('vistas/pdf.html'), cargarPlantillas('vistas/referee.html'),
+    cargarPlantillas('vistas/cinco.html'), cargarPlantillas('vistas/pdf.html'), cargarPlantillas('vistas/referee.html'), cargarPlantillas('vistas/investigacion.html'),
     cargarPlantillas('vistas/guia.html'), cargarPlantillas('vistas/lectura.html'),
     cargarPlantillas('vistas/cuentas.html')]);
   const {slug} = pedido();

@@ -130,6 +130,7 @@ async function montar(opciones) {
   }
 
   // la pantalla del blueprint; los mandos van dentro de la columna central, así que su panel no hace falta
+  document.querySelector('.previo')?.remove();                    // la pantalla de espera de abrir.css: sin esto, su franja azul tapaba la figura
   document.body.append(pieza('pantalla'));
   const raiz = document.body, zona = hueco(raiz, 'contenido'), nav = hueco(raiz, 'indice');
   raiz.querySelector('.cuerpo').classList.add('lab-cuerpo');
@@ -143,6 +144,7 @@ async function montar(opciones) {
   }
   raiz.querySelector('.prueba').hidden = true;                                 // no todos los papers tienen lab
   botonIndice(raiz);
+  if (!raiz.classList.contains('sin-indice')) raiz.querySelector('.menu').click();      // en el lab, el índice sale solo si se pide con ☰
   const galeria = pieza('lab-galeria').firstElementChild;
   const desplegar = Object.assign(document.createElement('button'), {type: 'button'});
   const asa = Object.assign(document.createElement('div'), {className: 'lab-asa'});    // la pestaña va al pie de la cabecera y baja con la galería

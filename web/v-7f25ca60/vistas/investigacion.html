@@ -1,0 +1,32 @@
+<!-- La vista «Investigación». Solo forma: la rellena programas/vista-investigacion.js con datos/<paper>/investigacion.json -->
+<template id="investigacion">
+  <div class="vista-investigacion">
+    <h1>🔬 Research</h1>
+    <p class="investigacion-paper" data-texto="titulo"></p>
+    <section class="tarjeta">
+      <div class="texto"><p data-tramos="entrada"></p></div>
+      <p class="investigacion-leyenda" data-hueco="leyenda"></p>
+    </section>
+    <div data-hueco="apartados"></div>
+  </div>
+</template>
+
+<template id="investigacion-apartado">
+  <section class="tarjeta" data-atrib="id:id">
+    <h2 data-texto="titulo"></h2>
+    <div data-hueco="fichas"></div>
+  </section>
+</template>
+
+<template id="investigacion-ficha">
+  <article class="investigacion-ficha" data-atrib="id:id, data-estado:estado">
+    <h3><span data-hueco="estado"></span> <span data-texto="titulo"></span></h3>
+    <div class="texto">
+      <div data-bloques="cuerpo"></div>
+      <ul data-si="resultados" data-lista="resultados:portada-principal"></ul>
+      <p class="investigacion-programa" data-si="programa">💻 <code data-texto="programa"></code></p>
+    </div>
+  </article>
+</template>
+
+<template id="investigacion-estado"><span class="investigacion-estado" data-atrib="data-estado:clave, title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></span></template>

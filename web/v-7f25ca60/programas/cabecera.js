@@ -6,7 +6,7 @@ import {delPrograma} from './rutas.js';
 
 export const direccion = (paper, vista) => `?p=${paper.slug}` + (vista === 'blueprint' ? '' : `&v=${vista}`);
 
-const VISTAS = ['completo', 'pantallas', 'mapa', 'pdf', 'grafo', 'referee'];
+const VISTAS = ['completo', 'pantallas', 'mapa', 'pdf', 'grafo', 'referee', 'investigacion'];
 
 /** Los datos de la cabecera de ESTE paper: la dirección de cada vista que tiene. La que falta no lleva botón. */
 export function pintarCabecera(pantalla, paper, lista) {
