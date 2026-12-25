@@ -54,7 +54,22 @@ function vigilar() {
   }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', ...ROTULOS]});
 }
 
+/** Un artículo se abre en su página. El Atlas lo cargaba antes en su marco y de ahí saltaba: se veían dos pantallas. Lo demás (Lean, la capa reutilizable) sigue en el marco. */
+function abrirDirecto() {
+  const raiz = new URL('.', location.href);
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[target=panel]');
+    if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    const slug = a.href.startsWith(raiz.href) && a.href.slice(raiz.href.length).split('/')[0];
+    if (!slug || !Object.hasOwn(window.lmPortada ?? {}, slug)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    location.assign(a.href);
+  }, true);
+}
+
 async function empezar() {
+  abrirDirecto();
   await cargarBarras();
   if (idioma !== 'en') {
     const r = await traer(`datos/atlas.${idioma}.json`);
