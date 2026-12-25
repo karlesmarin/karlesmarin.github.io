@@ -4,7 +4,7 @@ import {IDIOMAS, idioma, enIdioma, t} from './idioma.js';
 import {rellenarBarra} from './barra.js';
 
 const CIFRA = /\d[\d.,]*/g;
-export const FUERA = '.expand, .n, .tk, .sys, code, script, style, [data-vista=lean] ul';
+export const FUERA = '.expand, .n, .tk, .sys, code, pre, script, style, .cite > p, .tex, [data-vista=lean] ul';
 
 /** Una frase de la página: entera; con sus cifras cambiadas por #; o por partes (signo delante, número de sección, «Theorem 2: título»). */
 export function decir(s) {

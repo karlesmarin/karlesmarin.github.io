@@ -457,5 +457,14 @@
  "Print the map on one sheet, or save it as PDF": "Imprimir el mapa en una hoja o guardarlo como PDF",
  "Fold or open the cover: the search box, the filters and the map of papers": "Recoger o abrir la portada: el buscador, los filtros y el mapa de artículos",
  "Search and filters": "Buscador y filtros",
- "Fold the cover": "Recoger la portada"
+ "Fold the cover": "Recoger la portada",
+ "Our papers": "Nuestros papers",
+ "Our papers connected with this one: citations and shared branches": "Papers nuestros conectados con este: citas y nexos en común",
+ "Our papers connected with this one, because one cites the other or because they share a branch. First, the ones that cite each other.": "Papers nuestros conectados con este, porque uno cita al otro o porque comparten un nexo. Primero, los que se citan.",
+ "Connections in common": "Nexos en común",
+ "Open questions and conjectures of that paper": "Preguntas abiertas y conjeturas de ese paper",
+ "Open its blueprint": "Abrir su blueprint",
+ "Open its page": "Abrir su página",
+ "This paper cites it": "Este paper lo cita",
+ "It cites this paper": "Cita a este paper"
 }

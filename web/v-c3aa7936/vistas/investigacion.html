@@ -66,3 +66,35 @@
 </template>
 
 <template id="cruce-abierta"><li data-texto="titulo"></li></template>
+
+<!-- La pestaña «Our papers» de Investigación: un paper por ficha; si se citan y dónde, qué nexos comparten y qué deja abierto. programas/vista-investigacion.js -->
+<template id="investigacion-papers">
+  <div class="cruces investigacion-cruces">
+    <p class="investigacion-cruces-entrada">Our papers connected with this one, because one cites the other or because they share a branch. First, the ones that cite each other.</p>
+    <div data-lista="papers:investigacion-paper"></div>
+  </div>
+</template>
+
+<template id="investigacion-paper">
+  <section class="ficha-casa cruces-ficha" data-atrib="id:ancla">
+    <h3 data-texto="titulo"></h3>
+    <div data-lista="cita:investigacion-paper-cita"></div>
+    <div data-lista="citado:investigacion-paper-citado"></div>
+    <div data-si="hayNexos"><p class="rama-otros"><b>Connections in common</b></p><div data-lista="nexos:investigacion-paper-nexo"></div></div>
+    <details class="plegable-casa rama-otro" data-si="hayAbiertas">
+      <summary title="Open questions and conjectures of that paper"><span class="punta-casa" aria-hidden="true">›</span> <span>What it leaves open</span></summary>
+      <ul class="cruce-abiertas" data-lista="abiertas:cruce-abierta"></ul>
+    </details>
+    <p class="cruces-pie"><a data-si="blueprint" data-atrib="href:blueprint">Open its blueprint</a> <span data-si="blueprint">·</span> <a data-si="investigacion" data-atrib="href:investigacion">Open its research</a><a data-si="pagina" data-atrib="href:pagina">Open its page</a></p>
+  </section>
+</template>
+
+<template id="investigacion-paper-cita"><p class="cruces-propio"><b>This paper cites it</b><span data-si="puntos">: <span data-texto="puntos"></span></span></p></template>
+<template id="investigacion-paper-citado"><p class="cruces-propio"><b>It cites this paper</b><span data-si="puntos">: <span data-texto="puntos"></span></span></p></template>
+
+<template id="investigacion-paper-nexo">
+  <details class="plegable-casa rama-otro">
+    <summary title="What that paper shares with this branch"><span class="punta-casa" aria-hidden="true">›</span> <span data-texto="nombre"></span></summary>
+    <div class="texto"><p data-tramos="texto"></p></div>
+  </details>
+</template>

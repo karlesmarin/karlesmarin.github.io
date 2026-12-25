@@ -47,6 +47,7 @@
   }
 
   dibujar(document);
+  document.addEventListener('papers-idioma', function () { dibujar(document); });      // el resumen, ya en otro idioma, trae las suyas
   document.addEventListener('toggle', function (ev) {
     if (ev.target.open) dibujar(ev.target);
   }, true);

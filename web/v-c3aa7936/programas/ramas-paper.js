@@ -18,5 +18,24 @@ export async function ramasDe(slug) {
   });
 }
 
+const PUNTOS = 6;
+const cita = c => ({puntos: c.puntos.slice(0, PUNTOS).join(' · ') + (c.puntos.length > PUNTOS ? ' …' : '')});
+/** Los papers NUESTROS con los que conecta uno: [{titulo, cita: [{puntos}], citado: [{puntos}], nexos: [{nombre, texto}], hayNexos, abiertas, blueprint, investigacion, pagina}].
+ *  Primero los que se citan; luego, los que más nexos comparten. */
+export async function conexionesDe(slug) {
+  const d = await datos.ramas(), papers = Object.fromEntries(d.papers.map(p => [p.slug, p])), sale = {};
+  const de = otro => sale[otro] ??= {titulo: (papers[otro] || d.obras[otro]).titulo, cita: [], citado: [], nexos: [], abiertas: (papers[otro]?.abiertas || []).map(titulo => ({titulo})),
+    ...(papers[otro] ? {blueprint: vista(otro, 'blueprint'), investigacion: vista(otro, 'investigacion')} : {pagina: d.obras[otro].enlace})};
+  for (const c of d.citas || []) {
+    if (c.de === slug) de(c.a).cita.push(cita(c));
+    if (c.a === slug) de(c.de).citado.push(cita(c));
+  }
+  const suyas = Object.fromEntries(d.cruces.filter(c => c.slug === slug).map(c => [c.rama, c.nombre]));
+  for (const c of d.cruces) if (c.slug !== slug && c.rama in suyas) de(c.slug).nexos.push({nombre: suyas[c.rama], texto: c.texto});
+  const peso = x => 100 * (x.cita.length + x.citado.length) + x.nexos.length;
+  return Object.values(sale).sort((a, b) => peso(b) - peso(a)).map(x => ({...x, hayNexos: x.nexos.length > 0, hayAbiertas: x.abiertas.length > 0}));
+}
+
 /** Lo mismo para las vistas que no viven de esto: si el mapa no se puede leer, se quedan sin ello y siguen. */
 export const ramasSiHay = slug => ramasDe(slug).catch(e => { console.warn('ramas:', e.message); return []; });
+export const conexionesSiHay = slug => conexionesDe(slug).catch(e => { console.warn('ramas:', e.message); return []; });

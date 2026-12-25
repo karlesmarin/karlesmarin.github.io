@@ -2,7 +2,7 @@
 // prueban páginas en Python; ninguno abre el programa común en el navegador. Aquí está, una sola vez, lo que repetía cada página de entrada.
 // Se publica en web/abrir.js. Una página solo dice qué quiere:
 //   <script type="module" src="/web/abrir.js" data-paper="ghu-x" data-vista="mapa"></script>
-// data-que="lab" abre el laboratorio; data-que="atlas" viste la portada de todos los blueprints, que ya está escrita en su página; data-que="inicio" pone el idioma en la portada del sitio. Sin data-paper, el paper va en la dirección (?p=).
+// data-que="lab" abre el laboratorio; data-que="atlas" viste la portada de todos los blueprints, que ya está escrita en su página; data-que="inicio" y "papers" ponen el idioma en la portada del sitio y en las páginas de artículos. Sin data-paper, el paper va en la dirección (?p=).
 const {paper, vista, que} = document.querySelector('script[src*="abrir.js"]').dataset;
 const datos = new URL('datos/', import.meta.url).href;
 
@@ -19,7 +19,7 @@ else {
     if (!r.ok) throw new Error(`version.txt: ${r.status}`);
     const casa = new URL(`${(await r.text()).trim()}/`, import.meta.url);
     if (que === 'lab') await (await import(new URL('lab.js', casa))).montarLab({datos, paper});
-    else if (que === 'inicio') await (await import(new URL('inicio.js', casa))).montarInicio({datos});
+    else if (que === 'inicio' || que === 'papers') await (await import(new URL('inicio.js', casa))).montarInicio({datos, que});
     else if (que === 'atlas') await (await import(new URL('atlas.js', casa))).montarAtlas({datos});
     else await (await import(new URL('blueprint.js', casa))).montar({datos, paper, vista});
     sessionStorage.removeItem('abrir-otra-vez');
@@ -27,7 +27,7 @@ else {
   } catch (e) {
     console.error(e);
     delete document.documentElement.dataset.espera;
-    if (que === 'atlas' || que === 'inicio') throw e;  // esas páginas funcionan sin esta pieza: se quedan como vienen escritas
+    if (['atlas', 'inicio', 'papers'].includes(que)) throw e;  // esas páginas funcionan sin esta pieza: se quedan como vienen escritas
     // un programa que no llegó no se puede volver a pedir desde aquí: la página se recarga sola, una vez
     if (!sessionStorage.getItem('abrir-otra-vez')) {
       sessionStorage.setItem('abrir-otra-vez', '1');

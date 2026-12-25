@@ -18,11 +18,14 @@
     var area = '', subs = {};
     // what the search reads: title, authors, keywords, DOI (data-q) and the folded part (abstract, tags, links),
     // which is in the static HTML even while the card is closed; read once, before MathJax touches the formulas
-    cards.forEach(function (c) {
+    // (y otra vez cuando la página pasa a otro idioma: se busca en los dos)
+    function read() { cards.forEach(function (c) {
       var more = c.querySelector('.more-body'), tz = c.querySelector('.teaser');
-      c._q = (c.dataset.q + ' ' + (tz ? tz.textContent : '') + ' ' + (more ? more.textContent : ''))
+      c._q = ((c._q || c.dataset.q) + ' ' + c.querySelector('.card-title').textContent + ' ' + (tz ? tz.textContent : '') + ' ' + (more ? more.textContent : ''))
         .replace(/\s+/g, ' ').toLowerCase();
-    });
+    }); }
+    read();
+    document.addEventListener('papers-idioma', function () { read(); apply(); });
     function has(list, k) { return (' ' + list + ' ').indexOf(' ' + k + ' ') >= 0; }
     function apply() {
       var t = ((q && q.value) || '').toLowerCase().trim().split(/\s+/).filter(Boolean), y = sel ? sel.value : '', n = 0;
