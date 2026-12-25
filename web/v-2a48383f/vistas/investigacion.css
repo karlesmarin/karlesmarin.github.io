@@ -1,0 +1,32 @@
+/* «Investigación»: una tarjeta por apartado y una ficha por hallazgo; el color dice qué se sabe de él */
+.vista-investigacion {max-width: 920px; margin: 0 auto}
+.vista-investigacion h1 {margin: 0 0 4px; font-size: 1.45rem; text-align: center}
+.investigacion-paper {margin: 0 0 14px; text-align: center; color: #52637a; font: 14px var(--interfaz)}
+.vista-investigacion .tarjeta {margin-top: 18px}
+.vista-investigacion .filtro-estados {justify-content: center}
+.vista-investigacion .bloque-pestanas {margin-top: 0}
+[data-estado=demostrado] {--estado: #1d56b0}
+[data-estado=calculado] {--estado: #0b6b43}
+[data-estado=sospechado] {--estado: #6a35b1}
+[data-estado=abierto] {--estado: #a35f00}
+/* las ideas: el mismo color que lo que más se les parece de lo sabido */
+[data-estado=explorada] {--estado: #0b6b43}
+[data-estado=a_medias] {--estado: #6a35b1}
+[data-estado=sin_explorar] {--estado: #a35f00}
+[data-estado=descartada] {--estado: #52637a}
+/* las dos fichas de la página y sus hojas: azul lo sabido, ámbar las ideas */
+.vista-investigacion [data-ficha=ideas] {--ficha: #b7791f}
+.vista-investigacion .bloque-hoja .filtro-estados {margin-top: 0}
+.vista-investigacion .bloque-hoja .tarjeta {margin-top: 14px}
+.investigacion-idea {margin: 8px 0 0}
+.investigacion-idea:not(:has(div)) {display: none}
+.investigacion-idea div {display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 5px 0; border-top: 1px solid var(--linea)}
+.investigacion-idea dt {color: var(--estado); font: 600 13px/1.9 var(--interfaz)}
+.investigacion-idea dd {margin: 0}
+@media (max-width: 760px) {.investigacion-idea div {grid-template-columns: 1fr; gap: 0}}
+.investigacion-estado {display: inline-block; padding: 1px 9px; border: 1px solid var(--estado); border-radius: 999px; color: var(--estado);
+  background: color-mix(in srgb, var(--estado) 9%, #fff); font: 600 13px/1.6 var(--interfaz); white-space: nowrap}
+.investigacion-ficha {margin: 14px 0 0; padding: 12px 16px; border: 1px solid var(--marco); border-left: 3px solid var(--estado); border-radius: 9px; background: #fff}
+.investigacion-ficha[data-estado=sospechado], .investigacion-ficha[data-estado=abierto] {border-left-style: dashed}
+.investigacion-ficha h3 {margin: 0 0 8px; font: 600 17px/1.5 var(--interfaz); color: var(--tinta)}
+.investigacion-programa {margin: 8px 0 0; color: #52637a; font-size: .9em}
