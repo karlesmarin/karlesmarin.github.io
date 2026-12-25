@@ -1,11 +1,11 @@
 import {t} from './idioma.js';
 // encaje: web de blueprints. excovery.lemmario y lemmario.lab3d CONSTRUYEN los laboratorios; esto no construye ni reescribe
 // ninguno: la web nueva carga la página ya publicada en un marco y, si el lab vive dentro del blueprint
-// (?solo-lab=N, o vacío para todos los del paper), deja a la vista solo él.
+// (laboratorio.html?solo-lab=N, o vacío para todos los del paper), deja a la vista solo él.
 const SITIO = 'https://karlesmarin.github.io/blueprints/';
-const LAB = /\/lab\/[^/?#]+\.html|\/index\.html\?solo-lab=\d*/;
+const LAB = /\/lab\/[^/?#]+\.html|\/laboratorio\.html\?solo-lab=\d*/;
 // en el PC el sitio publicado se sirve en /sitio/; publicado, es el mismo origen y la dirección vale como está
-const aqui = href => location.origin === new URL(SITIO).origin ? href : href.replace(SITIO, '/sitio/');
+export const aqui = href => location.origin === new URL(SITIO).origin ? href : href.replace(SITIO, '/sitio/');
 
 export const laboratorio = href => href.startsWith(SITIO) && LAB.test(href) ? {tipo: 'lab', sitio: t('New tab ↗'), src: aqui(href)} : null;
 

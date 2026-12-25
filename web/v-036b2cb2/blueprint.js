@@ -4,7 +4,7 @@
 // Ocupa la página entera. `estructura(paper)` devuelve los datos sin montar nada.
 import {ajustar} from './programas/rutas.js';
 
-export const HOJAS = ['estilo', 'cabecera', 'panel-izquierdo', 'barras', 'centro', 'panel', 'botones-panel', 'ventana', 'tipos', 'visor-dibujo', 'cinco', 'pdf', 'referee',
+export const HOJAS = ['estilo', 'cabecera', 'panel-izquierdo', 'barras', 'centro', 'panel', 'botones-panel', 'ventana', 'tipos', 'visor-dibujo', 'cinco', 'pdf', 'referee', 'investigacion',
   'filtros', 'guia', 'seccion', 'lectura', 'cifras', 'botones', 'forma'];
 
 export const hoja = nombre => new Promise((si, no) => {

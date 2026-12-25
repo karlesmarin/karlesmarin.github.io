@@ -2,7 +2,8 @@ import {t} from './idioma.js';
 // El único programa que conoce a los demás: pide los datos, monta la pantalla y cambia de vista sin recargar
 // (el panel sigue abierto mientras se pasa de Blueprint a Complete o de una sección a otra).
 import * as datos from './datos.js';
-import {ajustes} from './rutas.js';
+import {ajustes, delPrograma} from './rutas.js';
+import {aqui} from './ventana-lab.js';
 import {cargarPlantillas, pieza, hueco} from './plantilla.js';
 import {pintarCabecera, marcarVista, botonIndice, direccion} from './cabecera.js';
 import {pintarIndice, cuidarIndice} from './indice.js';
@@ -11,6 +12,7 @@ import {pintarCompleto} from './completo.js';
 import {pintarMapa, pintarGrafo} from './vista-dibujo.js';
 import {pintarCinco} from './vista-cinco.js';
 import {pintarReferee} from './vista-referee.js';
+import {pintarInvestigacion} from './vista-investigacion.js';
 import {pintarGuia} from './vista-guia.js';
 import {pintarPdf} from './visor-paper.js';
 import {pintarPaginas, enApp} from './vista-paginas.js';
@@ -24,7 +26,7 @@ import {montarLectura} from './lectura.js';
 // cada vista, su programa. Una vista nueva se añade aquí, y su botón, en vistas/botones.json
 const CON_PANEL = ['blueprint', 'completo'];
 const VISTAS = {blueprint: pintarContenido, completo: pintarCompleto, mapa: pintarMapa, grafo: pintarGrafo,
-  pantallas: pintarCinco, pdf: pintarPdf, referee: pintarReferee, guia: pintarGuia,
+  pantallas: pintarCinco, pdf: pintarPdf, referee: pintarReferee, investigacion: pintarInvestigacion, guia: pintarGuia,
   paginas: pintarPaginas};
 
 function porHacer(zona, {paper, signos}, {vista}) {
@@ -38,6 +40,18 @@ function pedido() {
   const q = new URLSearchParams(location.search);
   return {slug: q.get('p') || ajustes.paper || 'ghu-x', vista: q.get('v') || (q.get('p') ? '' : ajustes.vista) || 'blueprint', seccion: q.get('s') || '',
     ancla: location.hash === '#panel' ? '' : decodeURIComponent(location.hash.slice(1))};
+}
+
+/** Los papers llevan enlaces index.html?lab=<resultado>&<entrada>=<valor>…: van al laboratorio con todo lo que piden. */
+function enlaceDeLab(paper) {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('lab') || !paper.laboratorio) return '';
+  for (const k of ['p', 'v', 's']) q.delete(k);
+  const u = new URL(aqui(delPrograma(paper.laboratorio)), location.href);
+  u.searchParams.delete('solo-lab');
+  for (const [k, v] of q) u.searchParams.set(k, v);
+  u.hash = location.hash;
+  return u.href;
 }
 
 function irA(ancla) {
@@ -63,12 +77,14 @@ async function empezar() {
     cargarPlantillas('vistas/pantalla.html'), cargarPlantillas('vistas/panel.html'), cargarPlantillas('vistas/bloques.html'),
     cargarPlantillas('vistas/ventana.html'), cargarBarras(), cargarPlantillas('vistas/cabecera.html'), cargarPlantillas('vistas/panel-izquierdo.html'), cargarPlantillas('vistas/portada.html'),
     cargarPlantillas('vistas/visor-dibujo.html'),
-    cargarPlantillas('vistas/cinco.html'), cargarPlantillas('vistas/pdf.html'), cargarPlantillas('vistas/referee.html'),
+    cargarPlantillas('vistas/cinco.html'), cargarPlantillas('vistas/pdf.html'), cargarPlantillas('vistas/referee.html'), cargarPlantillas('vistas/investigacion.html'),
     cargarPlantillas('vistas/guia.html'), cargarPlantillas('vistas/lectura.html'),
     cargarPlantillas('vistas/cuentas.html')]);
   const {slug} = pedido();
   if (!lista.some(p => p.slug === slug)) throw new Error(`There is no blueprint called “${slug}”`);
   const paper = await datos.paper(slug), contexto = {paper, signos};
+  const alLab = enlaceDeLab(paper);
+  if (alLab) { location.replace(alLab); return new Promise(() => {}); }
   document.title = `${paper.titulo} · Blueprint`;
   usarMacros(paper.macros);
   usarPaginas(d => enApp(paper, d));

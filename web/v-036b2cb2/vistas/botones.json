@@ -1,7 +1,7 @@
 {
   "barras": {
     "cabecera-sitio":    {"forma": "boton-cabecera", "der": ["recorrido", "guia", "reutilizable", "idiomas"]},
-    "cabecera-vistas":   {"forma": "boton-cabecera", "centro": ["atlas", "blueprint", "completo", "pantallas", "mapa", "pdf", "grafo", "referee", "laboratorio"]},
+    "cabecera-vistas":   {"forma": "boton-cabecera", "centro": ["atlas", "blueprint", "completo", "pantallas", "mapa", "pdf", "grafo", "referee", "investigacion", "laboratorio"]},
     "panel-izquierdo":   {"forma": "boton-casa"},
 
     "portada":           {"forma": "boton-pastilla", "izq": ["resumen", "abiertas", "figuras", "tablas", "referencias", "lab3d"]},
@@ -46,6 +46,7 @@
     "pdf":          {"signo": "📕", "texto": "PDF", "destino": "{pdf}", "dato": {"data-vista": "pdf"}},
     "grafo":        {"signo": "🕸️", "texto": "Graph", "destino": "{grafo}", "dato": {"data-vista": "grafo"}},
     "referee":      {"signo": "⚖️", "texto": "Referee", "destino": "{referee}", "dato": {"data-vista": "referee"}},
+    "investigacion": {"signo": "🔬", "texto": "Research", "destino": "{investigacion}", "ayuda": "What did not work, how far it was checked and what is open", "dato": {"data-vista": "investigacion"}},
     "laboratorio":  {"signo": "🧪", "texto": "Lab", "destino": "{laboratorio}", "ayuda": "Open the lab", "dato": {"data-vista": "laboratorio"}},
 
     "resumen":      {"tono": "ir-otro", "texto": "Full abstract", "destino": "{resumen}"},

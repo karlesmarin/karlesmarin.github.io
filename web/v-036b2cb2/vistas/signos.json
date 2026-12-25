@@ -23,6 +23,12 @@
     "ajeno":   {"signo": "✓", "sufijo": " · Mathlib", "ayuda": "already in Mathlib, not ours"}
   },
   "escrito": {"signo": "✍️", "texto": "Written proof", "color": "gris", "alcance": "total", "ayuda": "Proved in the paper; no formal check"},
+  "investigacion": {
+    "demostrado": {"signo": "📐", "texto": "Proved", "ayuda": "there is a proof, written or checked by a program with exact arithmetic"},
+    "calculado":  {"signo": "💻", "texto": "Computed", "ayuda": "a calculation, without a proof that it always holds"},
+    "sospechado": {"signo": "🔮", "texto": "Suspected", "ayuda": "there are signs of it, but no proof"},
+    "abierto":    {"signo": "❓", "texto": "Open", "ayuda": "not known"}
+  },
   "explicacion": {"signo": "ⓘ", "texto": "Explained", "color": "explicacion", "ayuda": "has an explanation in plain words"},
   "cuentas": [
     {"clave": "resultados",     "tono": "resultados", "texto": "results"},
