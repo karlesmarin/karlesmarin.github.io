@@ -20,3 +20,11 @@
 :root body :is(.boton-casa, .filtros-casa :is(input, select)):focus-visible { outline: 2px solid #1d56b0; outline-offset: 2px; }
 :root body .etiqueta-casa[data-alcance=parcial] { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { :root body :is(.boton-casa, .etiqueta-casa, .filtros-casa *) { transition: none; } }
+/* Variante «dato»: una cifra con su nombre (portada del Atlas). */
+:root body .dato.etiqueta-casa { --cifra: #17548c; flex-direction: row; align-items: baseline; gap: 6px; padding: 3px 11px; border-color: var(--cifra); color: #24394d; background-color: #fff; font: 13px/1.35 var(--interfaz); text-shadow: none; }
+:root body .dato.etiqueta-casa b { color: var(--cifra); font: 700 16px/1.2 var(--interfaz); }
+:root body .dato.etiqueta-casa span { color: inherit; font: inherit; }
+:root body .dato.etiqueta-casa:nth-child(3) { --cifra: #1b7a34; }
+:root body .dato.etiqueta-casa:nth-child(4) { --cifra: #6440c0; }
+:root body .dato.etiqueta-casa:nth-child(5) { --cifra: #2569a9; }
+:root body .dato.etiqueta-casa:nth-child(6) { --cifra: #5d6b78; }

@@ -6,8 +6,8 @@
 .marca { flex: 1; color: #fff; font-size: 26px; line-height: 35px; text-decoration: none; white-space: nowrap; text-shadow: 1px 2px 3px rgba(0, 0, 0, .5); }
 .prueba { font-size: 13px; white-space: nowrap; }
 .prueba select { max-width: 210px; padding: 4px 8px; border: 0; border-radius: 6px; font: inherit; }
-.menor, .barra { display: flex; flex-wrap: wrap; gap: 7px 6px; }
-.barra { flex: 1 0 100%; justify-content: center; }
+.menor, :where(.cabecera) > .barra { display: flex; flex-wrap: wrap; gap: 7px 6px; }
+:where(.cabecera) > .barra { flex: 1 0 100%; justify-content: center; }
 
 /* EL BOTÓN, uno para todos: en reposo, con relieve; al pasar el ratón se eleva; presionado se hunde, y así se queda en la vista abierta */
 .boton { position: relative; padding: 5px 13px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; color: #fff; font-size: 16px;
@@ -29,9 +29,9 @@
   .marca { font-size: 21px; }
   .prueba select { max-width: 130px; }
   .rotulo { font-size: 16px; }
-  .menor, .barra { flex: 1 0 100%; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
+  .menor, :where(.cabecera) > .barra { flex: 1 0 100%; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
   .cabecera { padding-bottom: 2px; row-gap: 0; }
-  .menor .lado, .barra .lado { flex: none; }
+  .menor .lado, :where(.cabecera) > .barra .lado { flex: none; }
 }
 
 /* un rótulo de la cabecera: las letras de la marca, en pequeño */

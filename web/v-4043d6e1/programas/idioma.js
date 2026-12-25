@@ -27,6 +27,9 @@ export function t(s) {
   return otra === undefined ? s : s.replace(/\S(?:[\s\S]*\S)?/, () => otra);
 }
 
+/** Suma frases de otra página (el Atlas): las que ya están mandan. */
+export const ampliar = otras => { for (const [k, v] of Object.entries(otras)) frases[k] ??= v; };
+
 /** Traduce en el sitio los textos y los rótulos de un árbol (una plantilla recién cargada). */
 export function traducir(arbol) {
   const w = document.createTreeWalker(arbol, NodeFilter.SHOW_TEXT);

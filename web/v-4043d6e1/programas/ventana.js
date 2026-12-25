@@ -93,10 +93,12 @@ export function montarVentana() {
     if (!history.state?.ventana) history.pushState({ventana: true}, '');
     vuelve = a;
     const nombre = que.tipo === 'texto' ? decodeURIComponent(que.src.split('/').pop()) : que.tipo === 'pdf' ? que.nombre : a.textContent.trim();
-    const v = pieza('ventana', {nombre, sitio: que.sitio, enlace: a.href});
+    const v = pieza('ventana', {nombre, sitio: que.sitio, enlace: que.tipo === 'lab' ? que.src : a.href});
     partes = [...v.children];
     partes[0].addEventListener('click', cerrar);
     partes[1].querySelector('[data-accion=cerrar-ventana]').addEventListener('click', cerrar);
+    // se va a leer en otra pestaña: aquí no queda la ventana abierta detrás (cuando el navegador ya ha abierto la otra)
+    for (const f of partes[1].querySelectorAll('.fuera a')) f.addEventListener('click', () => setTimeout(cerrar, 0));
     const donde = hueco(v, 'fichero');
     if (enMarco(que)) partes[1].classList.add('lab');
     else cargar(que, a.href, donde, v.querySelector('.github'));

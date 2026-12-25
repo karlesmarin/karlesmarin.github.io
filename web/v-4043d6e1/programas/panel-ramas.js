@@ -5,7 +5,7 @@ import {direccion} from './cabecera.js';
 import {ramasDe} from './ramas-paper.js';
 
 export const ramas = {
-  clave: 'ramas', titulo: 'Where it meets other branches',
+  clave: 'ramas', titulo: 'Connections with other branches',
   hay: paper => paper.vistas.includes('historia'),
   async pintar({paper}) {
     return {nodo: pieza('panel-ramas', {suyas: await ramasDe(paper.slug), mapa: `${direccion(paper, 'ramas')}&s=${encodeURIComponent(`paper:${paper.slug}`)}`}).firstElementChild};

@@ -56,7 +56,7 @@
     "verTodas": {"texto": "All the branches", "ayuda": "Show also the branches that only one paper meets"},
     "abrir":    {"texto": "Open its history"},
     "ver":      {"texto": "See it in its history"},
-    "titulo":   {"texto": "Map of branches"},
+    "titulo":   {"texto": "Map of connections"},
     "usan":     {"texto": "Where the paper uses it"},
     "hitos":    {"texto": "In its history"},
     "fuente":   {"texto": "Read in"},
@@ -69,7 +69,7 @@
   "pestanas": [
     {"clave": "notas", "estados": "investigacion", "signo": "🔬", "texto": "Results and notes", "ayuda": "what is known beyond the paper: checks, limits, conjectures and open problems"},
     {"clave": "ideas", "estados": "ideas", "signo": "💡", "texto": "Ideas", "ayuda": "ideas that came up in this research, followed or not, and how to resume them"},
-    {"clave": "cruces", "signo": "⇄", "texto": "Crossings", "ayuda": "Papers that share a branch with this one, and what they leave open"}
+    {"clave": "cruces", "signo": "⇄", "texto": "Connections", "ayuda": "Papers that share a branch with this one, and what they leave open"}
   ],
   "cuentas": [
     {"clave": "resultados",     "tono": "resultados", "texto": "results"},

@@ -1,4 +1,4 @@
-import {t} from './idioma.js';
+import {conIdioma, t} from './idioma.js';
 // encaje: web de blueprints. excovery.lemmario y lemmario.lab3d CONSTRUYEN los laboratorios; esto no construye ni reescribe
 // ninguno: la web nueva carga la página ya publicada en un marco y, si el lab vive dentro del blueprint
 // (laboratorio.html?solo-lab=N, o vacío para todos los del paper), deja a la vista solo él.
@@ -7,7 +7,7 @@ const LAB = /\/lab\/[^/?#]+\.html|\/laboratorio\.html\?solo-lab=\d*/;
 // en el PC el sitio publicado se sirve en /sitio/; publicado, es el mismo origen y la dirección vale como está
 export const aqui = href => location.origin === new URL(SITIO).origin ? href : href.replace(SITIO, '/sitio/');
 
-export const laboratorio = href => href.startsWith(SITIO) && LAB.test(href) ? {tipo: 'lab', sitio: t('New tab ↗'), src: aqui(href)} : null;
+export const laboratorio = href => href.startsWith(SITIO) && LAB.test(href) ? {tipo: 'lab', sitio: t('New tab ↗'), src: conIdioma(aqui(href))} : null;
 
 function soloLab(doc, cual) {
   const todos = [...doc.querySelectorAll('details.b-lab')];
@@ -37,11 +37,28 @@ function soloLab(doc, cual) {
   }
 }
 
+/** Un enlace del lab que sale del lab. A su propio blueprint: ya está debajo, basta cerrar la ventana. A otro sitio: va la página entera, no el marco. */
+function salir(destino, src, cerrar) {
+  const casa = new URL(src, location.href).pathname.replace(/(lab\/)?[^/]*$/, '');
+  if (destino.pathname === casa || destino.pathname === `${casa}index.html`) cerrar();
+  else location.assign(destino.href);
+}
+
 export function ponerLab(donde, src, cerrar) {
   const marco = Object.assign(document.createElement('iframe'), {title: 'Lab', className: 'marco-lab', allow: 'fullscreen'});
   marco.addEventListener('load', () => {
     const doc = marco.contentDocument;
     if (!doc) return;
+    if (marco.contentWindow.location.pathname !== new URL(src, location.href).pathname)     // ha salido sin pasar por un enlace
+      return salir(new URL(marco.contentWindow.location.href), src, cerrar);
+    doc.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const u = new URL(a.getAttribute('href'), doc.baseURI);
+      if (!u.protocol.startsWith('http') || u.pathname === marco.contentWindow.location.pathname) return;
+      e.preventDefault();
+      salir(u, src, cerrar);
+    });
     doc.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
     const n = /[?&]solo-lab=(\d*)/.exec(src);
     // los scripts del propio lab terminan de colgar sus mandos justo después de «load»: abrirlo antes los deja sin sitio

@@ -46,7 +46,7 @@ export async function pintarHistoria(zona, {paper, signos, abrir}) {
     if (r.fuente) hueco(ficha, 'fuente').append(uno('historia-fuente', r.fuente));
     hueco(caja, 'ramas').append(ficha);
   }
-  if (ramas.length) indice.push({num: '', titulo: t('Where it meets other branches'), enlace: '#hist-ramas', hijos: ramas.map(r => ({enlace: `#${r.id}`, texto: r.nombre}))});
+  if (ramas.length) indice.push({num: '', titulo: t('Connections with other branches'), enlace: '#hist-ramas', hijos: ramas.map(r => ({enlace: `#${r.id}`, texto: r.nombre}))});
   const mapa = dibujarHilos(hitos, d.hilos.length, {id: 'hist-fin', anio: f.anio, titulo: f.titulo});
   hueco(caja, 'mapa').append(mapa.svg);
   alImprimir(caja, () => ({dibujo: mapa.svg, que: signos.titulos.hilos.texto, clase: 'historia-dibujo', claves: d.hilos.map((h, i) => ({texto: h.nombre, hilo: String(i)})),

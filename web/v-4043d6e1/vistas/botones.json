@@ -1,6 +1,7 @@
 {
   "barras": {
     "cabecera-sitio":    {"forma": "boton-cabecera", "der": ["recorrido", "guia", "ramas", "reutilizable", "idiomas"]},
+    "cabecera-atlas":    {"forma": "boton-cabecera", "der": ["ramas", "idiomas"]},
     "cabecera-vistas":   {"forma": "boton-cabecera", "centro": ["atlas", "blueprint", "completo", "pantallas", "mapa", "pdf", "grafo", "referee", "investigacion", "historia", "laboratorio"]},
     "panel-izquierdo":   {"forma": "boton-casa"},
 
@@ -36,7 +37,7 @@
   "botones": {
     "recorrido":    {"signo": "🧭", "texto": "Tour", "visible": false, "destino": "{recorrido}", "dato": {"data-vista": "tour"}, "ayuda": "Guided tour of the blueprint"},
     "guia":         {"signo": "🛟", "texto": "How to use", "destino": "{guia}", "dato": {"data-vista": "guia"}, "ayuda": "What each view is for and how to use it"},
-    "ramas":        {"signo": "⇄", "texto": "Branches", "destino": "{ramas}", "dato": {"data-vista": "ramas"}, "ayuda": "The branches of mathematics and science where all the papers meet"},
+    "ramas":        {"signo": "⇄", "texto": "Connections", "destino": "{ramas}", "dato": {"data-vista": "ramas"}, "ayuda": "The branches of mathematics and science where all the papers meet"},
     "reutilizable": {"signo": "💎", "texto": "Reusable", "destino": "https://karlesmarin.github.io/blueprints/reusable/", "aqui": true, "ayuda": "Results from all the papers that can be used elsewhere"},
     "idiomas":      {"signo": "🌐", "texto": "{texto}", "destino": "{enlace}", "aqui": true, "dato": {"data-vista": "idioma"}, "ayuda": "Read this same page in the other language"},
 
@@ -84,7 +85,7 @@
     "ver-resultados": {"signo": "📋", "texto": "Results", "si": "resultados", "dato": {"data-accion": "resultados"}, "ayuda": "List of results, with statement and proof"},
     "ver-mapa":       {"signo": "🗺️", "texto": "Map", "si": "mapa", "dato": {"data-accion": "mapa"}, "ayuda": "The map of results, beside the text"},
     "ver-paper":      {"signo": "📕", "texto": "Paper", "si": "paper", "dato": {"data-accion": "paper"}, "ayuda": "The published PDF, beside the text"},
-    "ver-ramas":      {"signo": "⇄", "texto": "Branches", "si": "ramas", "dato": {"data-accion": "ramas"}, "ayuda": "The branches this paper meets, and which other papers meet them"},
+    "ver-ramas":      {"signo": "⇄", "texto": "Connections", "si": "ramas", "dato": {"data-accion": "ramas"}, "ayuda": "The branches this paper meets, and which other papers meet them"},
     "ver-refs":       {"signo": "📚", "texto": "References", "si": "refs", "dato": {"data-accion": "refs"}, "ayuda": "The works cited and where each one is used"},
     "lista":          {"signo": "⬅️", "texto": "All results", "dato": {"data-ir": "lista"}, "ayuda": "Back to the list of results"},
     "en-paper":       {"signo": "📕", "texto": "In the paper · p. {pagina}", "dato": {"data-pagina": "{pagina}", "data-y": "{y}"}, "ayuda": "See this result in the published PDF"},
