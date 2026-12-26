@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://karlesmarin.github.io/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/papers/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/labs/hrv/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/labs/legendre/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/labs/legendre/es/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/labs/hrv/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/labs/legendre/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/labs/legendre/es/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/a-closed-form-ring-identity-for-the-smeft-higgs-trilinear/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/a-divisor-sum-criterion-for-kassel-reutenauer-polynomial/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/airy-function/</loc><lastmod>2026-11-21</lastmod></url>
@@ -34,14 +34,14 @@
   <url><loc>https://karlesmarin.github.io/papers/eulerian-idempotent/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/ghu-centre-charge/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/ghu-fermion-completion/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/papers/ghu-higgs-cannot-see/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/ghu-higgs-cannot-see/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/ghu-quark-generation/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/godsil-gutman/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/godsil-moment/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/heilmann-lieb/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/huddling-scales/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/integer-frieze-sign-changes/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/inversion-height-two/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/jacobi-newton/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/matrix-tree/</loc><lastmod>2026-11-21</lastmod></url>
@@ -55,10 +55,10 @@
   <url><loc>https://karlesmarin.github.io/papers/orbifold-semigroup/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/path-tree-walks/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/per-voice-fourier/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/papers/phase-taxonomy/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/phase-taxonomy/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/prescribed-moments-I/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/prescribed-moments-II/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/papers/qsl-diagnostics/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/qsl-diagnostics/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/real-rational-integer/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/relay-floors/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/robust-offset/</loc><lastmod>2026-11-26</lastmod></url>
