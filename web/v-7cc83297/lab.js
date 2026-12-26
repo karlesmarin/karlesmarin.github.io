@@ -118,13 +118,15 @@ async function montar(opciones) {
 
   // el Python de cada lab: el publicado, una sola copia
   const fuentes = Object.assign({}, ...labs.map(x => x.propios));      // los que ya vienen en los datos
+  const generales = new Set(labs.flatMap(x => x.comunes || []));       // los de todos los labs: una sola copia, con el programa
+  const direccion = f => generales.has(f) ? new URL(`./lab-comun/${f}`, import.meta.url).href : new URL(`${sitio}${slug}/lab/${f}`, location.href).href;
   await Promise.all([...new Set(labs.flatMap(x => x.files))].filter(f => !(f in fuentes)).map(async f => {
-    const r = await traer(`${sitio}${slug}/lab/${f.split('/').pop()}`);
+    const r = await traer(direccion(f.split('/').pop()));
     if (!r.ok) throw new Error(`Missing lab file: ${f}`);
     fuentes[f.split('/').pop()] = await r.text();
   }));
   // el Python entrega su resultado a esta función antes de que el motor lo pinte (z2mw_pruebas._decir)
-  const traductor = traductorDeCalculos(await calculos(slug));
+  const traductor = traductorDeCalculos(generales.size ? null : await calculos(slug));      // con marco común, el Python ya escribe en los dos idiomas
   window.traducirCalculo = (json, funcion) => JSON.stringify(traductor.resultado(JSON.parse(json), funcion));
   for (const x of labs) {
     x.sources = fuentes;
@@ -231,7 +233,7 @@ async function montar(opciones) {
   function comprobar(i) {
     const x = labs[i], {mandos} = partes[i], e = pieza('lab-comprobar').firstElementChild;
     const enlaces = x.files.map(f => [f.split('/').pop(), labs.some(y => y.propios?.[f]) ? URL.createObjectURL(new Blob([fuentes[f]], {type: 'text/plain;charset=utf-8'}))
-      : new URL(`${sitio}${paper.slug}/lab/${f.split('/').pop()}`, location.href).href]);
+      : direccion(f.split('/').pop())]);
     const programas = enlaces.map(([n, u]) => u.startsWith('blob:') ? n : u);
     for (const [n, u] of enlaces)
       hueco(e, 'programas').append(Object.assign(document.createElement('a'), {href: u, target: '_blank', rel: 'noopener', textContent: n}), ' ');

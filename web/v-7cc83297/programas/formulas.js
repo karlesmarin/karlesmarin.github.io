@@ -1,7 +1,9 @@
 // Compone el TeX de la página con MathJax. Solo se carga si hay fórmulas a la vista; se puede llamar cada vez que cambia el texto.
 let cola, macros = {};
+// las que MathJax no trae y usan varios papers (la prueba tests/probar_formulas.py lee esta línea)
+const COMUNES = {"allowbreak": "", "mathds": ["\\mathbb{#1}", 1]};
 /** Las macros del paper; hay que darlas antes de la primera fórmula. */
-export const usarMacros = m => { macros = m || {}; };
+export const usarMacros = m => { macros = {...COMUNES, ...m}; };
 /** Una fórmula del texto más ancha que su párrafo (en el móvil) se desliza, en vez de salirse de la pantalla. */
 function deslizar(raiz) {
   for (const f of raiz.querySelectorAll('.formula-ancha')) f.classList.remove('formula-ancha');

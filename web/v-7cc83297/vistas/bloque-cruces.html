@@ -47,11 +47,14 @@
 
 <template id="cruces-elegido"><p class="cruces-elegido"><small data-texto="que"></small> <strong data-texto="nombre"></strong> <a data-si="enlace" data-atrib="href:enlace" data-texto="abrir"></a></p></template>
 
+<template id="cruces-cita"><p data-tramos="texto"></p></template>
+
 <template id="cruces-ficha">
   <article class="ficha-casa cruces-ficha" data-atrib="data-tono:tono">
     <h3><button type="button" data-atrib="data-ir:ir, title:ayuda" data-texto="titulo"></button></h3>
     <p class="cruces-propio" data-si="propio" data-texto="propio"></p>
-    <div class="texto"><p data-tramos="texto"></p></div>
+    <div class="texto" data-si="texto"><p data-tramos="texto"></p></div>
+    <div class="texto" data-si="citas" data-lista="citas:cruces-cita"></div>
     <p class="cruces-pie" data-si="enlace"><a data-atrib="href:enlace" data-texto="ver"></a></p>
   </article>
 </template>

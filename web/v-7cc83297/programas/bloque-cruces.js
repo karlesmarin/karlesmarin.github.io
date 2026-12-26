@@ -5,7 +5,8 @@
 //   montarCruces({grupos: [{id, nombre, nodos: [{id, nombre}]}],                       la lista de la izquierda, por grupos (hasta 9 colores)
 //                 otros: [{id, nombre, enlace, este, abiertas}],                       la de la derecha; «este» la resalta; abiertas: cuántas cosas deja sin cerrar
 //                 cruces: [{nodo, otro, texto (tramos), corto, enlace, propio, apoyos}],   una línea y una ficha cada uno; corto: qué comparten, en la leyenda si no hay fichas a la vista; apoyos: [{titulo, filas: [{texto, nota}]}], en la leyenda
-//                 frases: {nodo, otro, deNodo, deOtro, verTodas, ayudaTodas, abrir, ver, conNodos, conOtros, solo, dejan, sinApoyo}, titulo, elegido, alElegir(id)})
+//                 frases: {nodo, otro, deNodo, deOtro, verTodas, ayudaTodas, abrir, ver, conNodos, conOtros, solo, dejan, sinApoyo}, titulo, elegido, alElegir(id),
+//                 enteras: con true salen todos los nodos, también los que solo tienen un cruce; cruces[].citas: [{texto (tramos)}], una línea cada una, además de «texto» o en su lugar})
 // Los id de las dos listas no se pueden repetir. Devuelve {caja, indice}.
 import {pieza, hueco} from './plantilla.js';
 import {componer} from './formulas.js';
@@ -18,14 +19,15 @@ const SVG = 'http://www.w3.org/2000/svg';
 export const tonoDe = i => String(i % 9);
 const estrecha = matchMedia('(max-width: 760px)');
 
-export function montarCruces({grupos, otros, cruces, frases, titulo, elegido = '', alElegir = () => {}}) {
+export function montarCruces({grupos, otros, cruces, frases, titulo, elegido = '', enteras = false, alElegir = () => {}}) {
   const deNodo = new Map(), deOtro = new Map(otros.map(o => [o.id, o]));
   const cuantos = (campo, otro, id) => String(new Set(cruces.filter(c => c[campo] === id).map(c => c[otro])).size);
   const suyos = grupos.map((g, i) => ({...g, ancla: `grupo-${g.id}`, tono: tonoDe(i), nodos: g.nodos.map(n => {
     deNodo.set(n.id, {...n, tono: tonoDe(i)});
     return {...n, veces: cuantos('nodo', 'otro', n.id), ayuda: frases.nodo};
   })}));
-  const caja = uno('cruces', {grupos: suyos, total: String(deNodo.size), solos: suyos.some(g => g.nodos.some(n => n.veces === '1')), ...frases});
+  const caja = uno('cruces', {grupos: suyos, total: String(deNodo.size), solos: !enteras && suyos.some(g => g.nodos.some(n => n.veces === '1')), ...frases});
+  caja.toggleAttribute('data-todas', enteras);
   const izq = caja.querySelector('.cruces-izq'), der = hueco(caja, 'der'), lineas = hueco(caja, 'lineas');
   const limpiar = caja.querySelector('.cruces-limpiar'), todas = caja.querySelector('.cruces-todas');
   const boton = new Map([...izq.querySelectorAll('.cruces-nodo')].map(b => [b.dataset.ir, b]));

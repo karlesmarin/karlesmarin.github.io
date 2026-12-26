@@ -48,6 +48,20 @@
     {"texto": "Open problems", "ayuda": "Questions that this paper leaves unanswered"},
     {"texto": "Ideas", "ayuda": "Ideas that came up during the research, with their origin and how to resume them"}
   ],
+  "citas": {"titulo": {"texto": "References"},
+    "texto": {"texto": "Text of the section"},
+    "nodo": {"ayuda": "See the works cited here"},
+    "otro": {"ayuda": "See where this work is cited"},
+    "deNodo": {"texto": "Works cited in"},
+    "deOtro": {"texto": "Where this work is cited"},
+    "abrir": {"texto": "Open its entry"},
+    "ver": {"texto": "Read it in the paper"},
+    "puntos": {"texto": "Exact points cited"},
+    "sinApoyo": {"texto": "Cited as a whole, without an exact point"},
+    "conNodos": {"texto": "Other places that cite the same works, and how many"},
+    "dejan": {"texto": ""},
+    "conOtros": {"texto": "Works cited in the same places"},
+    "solo": {"texto": "No other work is cited in the same places"}},
   "ramas": {
     "nodo":     {"ayuda": "See what each paper shares with this branch"},
     "otro":     {"ayuda": "See all the branches of this paper"},
@@ -69,8 +83,9 @@
   "pestanas": [
     {"clave": "notas", "estados": "investigacion", "signo": "🔬", "texto": "Results and notes", "ayuda": "what is known beyond the paper: checks, limits, conjectures and open problems"},
     {"clave": "ideas", "estados": "ideas", "signo": "💡", "texto": "Ideas", "ayuda": "ideas that came up in this research, followed or not, and how to resume them"},
-    {"clave": "cruces", "signo": "⇄", "texto": "Connections", "ayuda": "Papers that share a branch with this one, and what they leave open"},
-    {"clave": "papers", "signo": "📚", "texto": "Our papers", "ayuda": "Our papers connected with this one: citations and shared branches"}
+    {"clave": "cruces", "signo": "⇄", "texto": "Connections", "ayuda": "The branches this paper meets, the papers that share them and what those leave open"},
+    {"clave": "papers", "signo": "📚", "texto": "Our papers", "ayuda": "Our papers connected with this one: citations and shared branches"},
+    {"clave": "citas", "signo": "🔗", "texto": "References", "ayuda": "The works this paper cites, and the results and sections that cite them"}
   ],
   "cuentas": [
     {"clave": "resultados",     "tono": "resultados", "texto": "results"},

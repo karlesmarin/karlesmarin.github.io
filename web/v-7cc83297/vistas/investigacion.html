@@ -43,7 +43,7 @@
 <!-- La pestaña «Crossings» de Investigación: por cada rama, los otros papers que la comparten y lo que tienen abierto. programas/vista-investigacion.js -->
 <template id="investigacion-cruces">
   <div class="cruces investigacion-cruces">
-    <p class="investigacion-cruces-entrada">Papers that share a branch with this one, and what they leave open. A shared branch is a lead to check, not a result.</p>
+    <p class="investigacion-cruces-entrada">The branches this paper meets, the papers that share them and what those leave open. A shared branch is a lead to check, not a result.</p>
     <div data-lista="suyas:investigacion-cruce"></div>
   </div>
 </template>
@@ -53,6 +53,7 @@
     <h3 data-texto="nombre"></h3>
     <div class="texto"><p data-tramos="texto"></p></div>
     <div data-lista="otros:investigacion-cruce-otro"></div>
+    <p class="cruces-pie" data-si="solo">No other paper meets this branch yet.</p>
   </section>
 </template>
 
@@ -66,6 +67,14 @@
 </template>
 
 <template id="cruce-abierta"><li data-texto="titulo"></li></template>
+
+<!-- La pestaña «References» de Investigación: el bloque general de vistas/bloque-cruces.html. programas/citas-obras.js -->
+<template id="investigacion-citas">
+  <div class="investigacion-citas">
+    <p class="investigacion-cruces-entrada">Each line joins a result, or the text of a section, with a work it cites. Choose one of them to read the sentences where it is cited; the citation opens the work at its exact point.</p>
+    <div data-hueco="grafo"></div>
+  </div>
+</template>
 
 <!-- La pestaña «Our papers» de Investigación: un paper por ficha; si se citan y dónde, qué nexos comparten y qué deja abierto. programas/vista-investigacion.js -->
 <template id="investigacion-papers">
