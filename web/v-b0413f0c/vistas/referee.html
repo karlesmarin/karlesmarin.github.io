@@ -1,0 +1,42 @@
+<!-- La vista «Referee». Solo forma: la rellena programas/vista-referee.js con datos/<paper>/referee.json -->
+<template id="referee">
+  <div class="vista-referee">
+    <h1 data-info="For whoever reviews the paper: what a program has already checked and what is left to read by hand">⚖️ What a referee has to check</h1>
+    <p class="referee-paper" data-texto="titulo"></p>
+    <section class="tarjeta" id="ref-1">
+      <div class="texto">
+        <p data-si="intro" data-tramos="intro"></p>
+        <div data-hueco="cuentas"></div>
+        <p class="nota" data-clase="nota" data-si="nota" data-tramos="nota"></p>
+        <p data-si="etiquetas" data-tramos="etiquetas"></p>
+        <p data-si="cuentan" data-tramos="cuentan"></p>
+        <p data-si="comprobado" data-tramos="comprobado"></p>
+        <div data-barra="revisor"></div>
+        <p data-si="limites" data-tramos="limites"></p>
+      </div>
+    </section>
+    <section class="tarjeta" id="ref-2" data-si="orden">
+      <h2 data-info="The proofs that no program has checked, in the order in which it is best to read them">📋 To check by hand, in order</h2>
+      <div class="texto"><p data-si="orden_texto" data-tramos="orden_texto"></p><ol data-lista="orden:referee-orden"></ol></div>
+    </section>
+    <div data-hueco="fichas"></div>
+  </div>
+</template>
+
+<template id="referee-orden"><li data-tramos="x"></li></template>
+
+<template id="referee-filtros">
+  <p class="referee-filtros filtros-casa">
+    <input type="search" data-filtro="texto" placeholder="🔎 Search number or topic" aria-label="Search">
+    <select data-filtro="tipo" aria-label="Type"><option value="">🗂️ All types</option></select>
+    <select data-filtro="prueba" aria-label="Evidence"><option value="">🛡️ All evidence</option><option value="ninguna">✍️ Written proof only</option></select>
+    <output></output>
+  </p>
+</template>
+
+<template id="referee-ficha">
+  <details class="resultado ficha" data-atrib="id:id, data-tipo:tipo">
+    <summary><span class="signo" aria-hidden="true" data-texto="signo"></span> <span><b data-texto="nombre"></b><span data-si="tema"> · <span data-texto="tema"></span></span></span> <span class="etiquetas" data-hueco="etiquetas"></span></summary>
+    <div class="dentro texto"><div data-bloques="cuerpo"></div><div data-barra="revisor-ficha"></div><p data-barra="revisor-leer"></p></div>
+  </details>
+</template>

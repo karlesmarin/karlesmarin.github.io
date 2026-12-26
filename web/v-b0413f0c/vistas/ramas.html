@@ -1,0 +1,20 @@
+<!-- «Mapa de ramas», de TODOS los papers: título y ayuda. El mapa es el bloque general de vistas/bloque-cruces.html; los datos, de blueprints_web/ramas.py -->
+<template id="ramas">
+  <div class="vista-cruces vista-ramas">
+    <div class="con-ayuda" tabindex="0" aria-describedby="ramas-ayuda">
+      <h1>⇄ Map of connections</h1>
+      <span class="ayuda-marca" aria-hidden="true">i</span>
+      <div class="ayuda texto" role="tooltip" id="ramas-ayuda"><p>Each line joins a branch of mathematics or science with a paper that shares an object, a tool or a theorem with it. Two papers on the same branch need not share the same theorem.</p></div>
+    </div>
+    <p class="entrada">Choose a branch to see what each paper shares with it, or a paper to see all its branches.</p>
+  </div>
+</template>
+
+<!-- Otro paper que se cruza con la misma rama: lo usan el panel y la Historia -->
+<template id="rama-otro">
+  <details class="plegable-casa rama-otro">
+    <summary title="What that paper shares with this branch"><span class="punta-casa" aria-hidden="true">›</span> <span data-texto="titulo"></span></summary>
+    <div class="texto"><p data-tramos="texto"></p></div>
+    <p class="cruces-pie"><a data-atrib="href:enlace">See it in its history</a></p>
+  </details>
+</template>

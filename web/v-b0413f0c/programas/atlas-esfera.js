@@ -1,0 +1,67 @@
+// encaje: web de blueprints (no investigación). Miré blueprints_web.mapas (bloque-cruces.js: dos listas unidas por líneas, plano), excovery.lemmario lab3d.js (el motor de los laboratorios, pesa y
+// necesita su página) y excovery.vpd (se cumple): ninguno pinta una esfera en una portada. Los datos son los del mapa de ramas.
+// La esfera de la portada del Atlas: un punto por paper y una línea entre dos que comparten rama; gira despacio. El dibujo está en vistas/atlas.html; los colores, en atlas.css.
+import * as datos from './datos.js';
+import {pieza, hueco} from './plantilla.js';
+
+const NS = 'http://www.w3.org/2000/svg', CENTRO = [193.8, 108.0], RADIO = 105.0, VUELTA = 90000;      // una vuelta, en milisegundos
+const nuevo = (nombre, atributos = {}) => { const e = document.createElementNS(NS, nombre); for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v); return e; };
+
+/** Los papers en orden de familia, repartidos por igual en la esfera, y los pares que comparten alguna rama. */
+function red(d) {
+  const familia = new Map(d.familias.flatMap((f, i) => f.ramas.map(r => [r.id, i]))), suyas = new Map(d.papers.map(p => [p.slug, new Set()]));
+  for (const c of d.cruces) suyas.get(c.slug)?.add(c.rama);
+  const tono = p => {
+    const n = {};
+    for (const r of suyas.get(p.slug)) n[familia.get(r)] = (n[familia.get(r)] || 0) + 1;
+    return +Object.entries(n).sort((a, b) => b[1] - a[1])[0][0];
+  };
+  const papers = d.papers.map(p => ({...p, tono: tono(p)})).sort((a, b) => a.tono - b.tono), N = papers.length;
+  papers.forEach((p, i) => {
+    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
+    p.en = [r * Math.cos(a), y, r * Math.sin(a)];
+  });
+  const lineas = papers.flatMap((p, i) => papers.slice(i + 1).filter(q => [...suyas.get(p.slug)].some(r => suyas.get(q.slug).has(r))).map(q => [p, q]));
+  return {papers, lineas};
+}
+
+export async function ponerEsfera(zona) {
+  const [d] = await Promise.all([datos.ramas(), datos.lista()]);      // la lista dice dónde está la página de cada uno
+  const {papers, lineas} = red(d);
+  const dibujo = pieza('atlas-dibujo').firstElementChild, caja = hueco(dibujo, 'red');
+  for (const l of lineas) { const e = nuevo('path'); caja.append(e); l.push(e); }
+  for (const p of papers) {
+    p.a = nuevo('a', {href: datos.pagina(p.slug), 'aria-label': p.titulo, 'data-ayuda': p.titulo, 'data-tono': p.tono});
+    p.a.append(nuevo('circle', {r: 9, class: 'toque'}), p.punto = nuevo('circle'));
+    caja.append(p.a);
+  }
+  zona.append(dibujo);
+
+  const pintar = giro => {
+    const c = Math.cos(giro), s = Math.sin(giro), ci = Math.cos(.38), si = Math.sin(.38);
+    for (const p of papers) {
+      const [x, y, z] = p.en, x1 = x * c + z * s, z1 = z * c - x * s;
+      p.x = CENTRO[0] + RADIO * x1; p.y = CENTRO[1] - RADIO * (y * ci - z1 * si); p.z = z1 * ci + y * si;
+      p.a.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      p.a.toggleAttribute('data-detras', p.z < 0);
+      p.punto.setAttribute('r', (3.6 + 1.9 * p.z).toFixed(1));
+    }
+    for (const [p, q, e] of lineas) {      // la cuerda, empujada hacia fuera: sigue la esfera
+      const mx = (p.x + q.x) / 2 - CENTRO[0], my = (p.y + q.y) / 2 - CENTRO[1];
+      e.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${(CENTRO[0] + 1.25 * mx).toFixed(1)} ${(CENTRO[1] + 1.25 * my).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`);
+      e.toggleAttribute('data-detras', p.z + q.z < 0);
+    }
+  };
+  pintar(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // gira solo mientras se ve, y se para bajo el cursor para poder elegir un punto
+  let giro = 0, antes = 0, seVe = false, quieta = false;
+  const paso = t => {
+    if (!seVe) return;
+    if (!quieta && antes) pintar(giro += 2 * Math.PI * Math.min(t - antes, 60) / VUELTA);
+    antes = t;
+    requestAnimationFrame(paso);
+  };
+  for (const [suceso, parar] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) dibujo.addEventListener(suceso, () => { quieta = parar; });
+  new IntersectionObserver(([e]) => { const ya = seVe; seVe = e.isIntersecting; antes = 0; if (seVe && !ya) requestAnimationFrame(paso); }).observe(dibujo);
+}
