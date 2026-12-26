@@ -1,0 +1,85 @@
+/* encaje: web de blueprints. Laboratorio: solo COLOCA. Disposición, colores, índice, tarjetas y botones son los del blueprint. */
+.lab-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; padding: 12px 16px; border-bottom: 2px solid var(--marco); background: #dbe6f1; max-height: 46vh; overflow: auto; flex: none; }
+.lab-tarjeta { display: flex; flex-direction: column; gap: 6px; text-align: left; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-left: 2px solid var(--demostrado); border-radius: 10px; padding: 8px; cursor: pointer; font: 13px/1.35 var(--interfaz); box-shadow: 0 1px 4px rgb(23 37 63 / .15); }
+.lab-tarjeta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgb(23 37 63 / .2); }
+.lab-tarjeta.actual { border-color: #16406f; box-shadow: 0 0 0 2px #1d4f88; }
+.lab-tarjeta .dibujo { height: 96px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 30px; }
+.lab-tarjeta .dibujo > * { width: 100%; height: 100%; }
+
+/* la columna central del blueprint, con sitio para los mandos a su derecha */
+.contenido.lab > * { max-width: 1320px; }
+.lab-que p { max-width: 90ch; background: var(--explicacion-f); border-left: 2px solid var(--explicacion-m); border-radius: 8px; padding: 10px 14px; margin-bottom: 0; }
+.lab-caja > summary { display: none; }
+.lab-caja, .lab-caja [data-lemmario-lab] { scroll-margin-top: 240px; }      /* al llegar con un enlace, el título y lo comprobado quedan a la vista */
+/* las piezas las crea el motor común (lemmario-assets/lab.js): la figura y el resultado, en el centro; los mandos, en el panel */
+.lab-cuerpo { --ancho-panel: clamp(340px, 30vw, 620px); }
+.contenido.lab > * { max-width: none; }
+.lab-nombre { margin: 0 0 14px; color: var(--azul); font: 400 22px/1.3 var(--interfaz); text-shadow: 1px 2px 3px rgb(20 45 75 / .2); }
+.lab-mandos { display: flex; flex-direction: column; }
+.lab-mandos .lab-explica { margin: 0 0 14px; }
+.lab-mandos .lab-explica p { background: var(--explicacion-f); border-left: 2px solid var(--explicacion-m); border-radius: 8px; padding: 10px 14px; font: 15px/1.5 var(--lectura); overflow-x: auto; }
+.lab-mandos .lab-explica { order: -1; }
+.lab-mandos .lm-ex { order: 2; }
+.lab-mandos .lm-data { order: 1; border-left: 2px solid var(--demostrado); background: var(--papel); border-radius: 11px; box-shadow: 0 3px 14px rgb(20 55 92 / .12); padding: 10px 14px; margin: 0 0 14px; flex: none; overflow-x: auto; font: 15px/1.55 var(--lectura); }
+.lab-mandos .lm-data table { font: 13px/1.4 var(--interfaz); }
+.lab-mandos .lm-netnote { order: 3; }
+.lab-mandos :is(.lm-form, .lm-ex) { background: var(--fondo); border: 1px solid var(--linea); border-radius: 11px; padding: 12px 14px; margin: 0 0 14px; }
+.lab-mandos .lm-ex { color: var(--azul); font-size: 17px; }
+.panel .lab-mandos .lm-ex button { display: flex; width: 100%; justify-content: flex-start; text-align: left; margin: 6px 0 0; }
+.lab-mandos .lm-netnote, .lab-mandos .lm-state { font-size: 13px; color: var(--tinta-2); }
+.lab-mandos .lm-full-btn { display: none !important; }
+.lab-cuerpo .panel-resultado :is([data-ir], [data-texto-de]) { display: none; }
+.lab-al-texto { display: inline-block; margin-top: 14px; }
+@media (max-width: 900px) { .lab-cuerpo { --ancho-panel: min(420px, 92vw); } .lab-cuerpo .panel { position: absolute; inset: 0 0 0 auto; z-index: 5; } }
+.lab-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.lab-barra .lab-nombre { margin: 0; flex: 1 1 360px; }
+.lab-impresion { display: none; }
+@media print {
+  body.imprimiendo-figura { display: block; height: auto; background: #fff; }
+  body.imprimiendo-figura > :not(.lab-impresion) { display: none !important; }
+  body.imprimiendo-figura > .lab-impresion { display: block; font: 12px/1.5 var(--interfaz); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lab-impresion h1 { font: 600 17px/1.3 var(--lectura); }
+}
+.lab-cuerpo .lab-probar { display: none; }
+/* las figuras, lado a lado; cada una en su bloque con su botón de imprimir. El 3D mide el ancho de su hueco: sin relleno lateral */
+[data-lemmario-lab] .lm-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; align-items: start; }
+[data-lemmario-lab] .lab-fig { min-width: 0; display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+[data-lemmario-lab] .lab-fig > svg { width: 100%; height: auto; max-height: calc(100dvh - 230px); border: 0 !important; }
+[data-lemmario-lab] .lab-fig .l3 { margin: 0; }
+[data-lemmario-lab] .lab-fig canvas { border: 0; border-radius: 0; }
+[data-lemmario-lab] .lab-fig :is(.l3-title, .l3-bar, .l3-legend, .lm-svgtitle) { padding-inline: 10px; }
+[data-lemmario-lab] .lab-fig > .lab-imprimir { align-self: flex-end; margin: 8px; }
+.lab-impresion :is(svg, img) { max-width: 100%; height: auto; }
+/* el panel: dos pestañas horizontales */
+.lab-cuerpo .panel-cabeza { flex-direction: row-reverse; gap: 6px; padding: 8px 10px 0; border-bottom: 1px solid var(--marco); align-items: flex-end; }
+.lab-cuerpo .panel-titulo b, .lab-cuerpo .panel-herramientas { display: none; }
+.lab-cuerpo .panel-pestanas { flex: 1; gap: 4px; }
+.lab-cuerpo .panel-pestanas .lado { flex: 1; }
+/* dos fichas: redondeadas por arriba; la abierta es blanca y se une con la hoja */
+.lab-cuerpo .panel .panel-pestanas button { flex: 1; margin: 0 0 -1px; padding: 9px 8px; border: 1px solid var(--marco); border-radius: 14px 14px 0 0; background: #d9edfa; color: #17405f; box-shadow: none; transform: none; }
+.lab-cuerpo .panel .panel-pestanas button[aria-pressed=true] { background: var(--papel); border-bottom-color: var(--papel); color: var(--azul); font-weight: 600; }
+.lab-cuerpo .panel .panel-acciones { margin-bottom: 5px; }
+.lab-cuerpo:has([data-accion=paper][aria-pressed=true]) { --ancho-panel: clamp(420px, 42vw, 760px); }
+.lab-comprobar { order: 4; margin-top: 8px; font: 14px/1.5 var(--interfaz); }
+/* la pestaña de la galería: cuelga de la cabecera, redondeada por abajo, sin ocupar sitio propio */
+.lab-asa { position: relative; height: 0; flex: none; z-index: 7; }
+.lab-asa button { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 3px 28px 6px; border: 0; border-radius: 0 0 14px 14px; background: var(--cab-2); color: #fff; font: 600 14px/1.4 var(--interfaz); white-space: nowrap; cursor: pointer; box-shadow: 0 3px 7px rgb(0 0 0 / .3); }
+.lab-asa button:hover { background: var(--indice-2); }
+.contenido.lab { padding-top: 36px; }
+/* lo que dice el cálculo, de un vistazo */
+.lab-veredicto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -6px 0 14px; font: 14px/1.4 var(--interfaz); }
+.lab-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--linea); background: var(--papel); }
+.lab-chip[data-fallo=si][data-clase=exacto] { border-color: var(--lean-m); background: var(--lean-f); color: var(--lean); }
+.lab-chip[data-fallo=si][data-clase=numerico] { border-style: dashed; border-color: var(--programa-m); background: var(--programa-f); color: var(--programa); }
+.lab-chip[data-fallo=no] { border-color: #c0392b; background: #fdecea; color: #8e1f14; font-weight: 600; }
+.lab-veredicto small { color: var(--tinta-2); }
+.lab-romper { font: 600 13px/1.4 var(--interfaz); cursor: pointer; }
+.lab-pruebas { flex-basis: 100%; margin: 0; padding: 6px 12px; border-left: 4px solid var(--lean-m); background: var(--lean-f); border-radius: 0 8px 8px 0; }
+.lab-pruebas[data-fallo=no] { border-color: #c0392b; background: #fdecea; color: #8e1f14; font-weight: 600; }
+/* subir y bajar con el ratón */
+.lab-campo { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; margin-right: 6px; vertical-align: middle; }
+.lab-campo input { min-width: 0; max-width: 270px; flex: 0 1 auto; margin: 0; }
+.lab-pasos { display: inline-flex; flex-direction: column; flex: none; gap: 1px; }
+:root body .lab-mandos .lab-pasos button.lab-paso { min-width: 0; min-height: 0; width: 20px; height: 13px; margin: 0; padding: 0; font: 700 8px/11px var(--interfaz); border: 1px solid var(--marco); border-radius: 3px; background: var(--papel); color: var(--azul); box-shadow: none; transform: none; cursor: pointer; }
+:root body .lab-mandos .lab-pasos button.lab-paso:hover { background: #d9edfa; }
+:root body .lab-mandos .lab-pasos button.lab-paso:active { background: var(--azul); color: #fff; }

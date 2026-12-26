@@ -1,0 +1,100 @@
+{
+  "resultados": {
+    "theorem":     {"signo": "📐", "familia": "demostrado", "plural": "theorems"},
+    "proposition": {"signo": "🧩", "familia": "demostrado", "plural": "propositions"},
+    "lemma":       {"signo": "🔎", "familia": "demostrado", "plural": "lemmas"},
+    "corollary":   {"signo": "💡", "familia": "demostrado", "plural": "corollaries"},
+    "result":      {"signo": "📊", "familia": "demostrado", "plural": "results"},
+    "definition":  {"signo": "✏️", "familia": "definicion", "plural": "definitions"},
+    "remark":      {"signo": "💬", "familia": "comentario", "plural": "remarks"},
+    "observation": {"signo": "👁️", "familia": "comentario", "plural": "observations"},
+    "example":     {"signo": "🧮", "familia": "comentario", "plural": "examples"},
+    "question":    {"signo": "❓", "familia": "abierto", "plural": "questions"},
+    "conjecture":  {"signo": "🔮", "familia": "abierto", "plural": "conjectures"}
+  },
+  "comprobado": {
+    "lean":     {"texto": "Lean", "color": "lean", "emoji": "✅"},
+    "isabelle": {"texto": "Isabelle", "color": "isabelle", "emoji": "🏛️"},
+    "program":  {"texto": "Program", "color": "programa", "emoji": "💻"}
+  },
+  "alcance": {
+    "total":   {"signo": "✓", "sufijo": "", "ayuda": "checked by this system"},
+    "parcial": {"signo": "◐", "sufijo": " · part", "ayuda": "only a part is checked by this system"},
+    "ajeno":   {"signo": "✓", "sufijo": " · Mathlib", "ayuda": "already in Mathlib, not ours"}
+  },
+  "escrito": {"signo": "✍️", "texto": "Written proof", "color": "gris", "alcance": "total", "ayuda": "Proved in the paper; no formal check"},
+  "investigacion": {
+    "demostrado": {"signo": "📐", "texto": "Proved", "ayuda": "there is a proof, written or checked by a program with exact arithmetic"},
+    "calculado":  {"signo": "💻", "texto": "Computed", "ayuda": "a calculation, without a proof that it always holds"},
+    "sospechado": {"pendiente": true, "signo": "🔮", "texto": "Suspected", "ayuda": "there are signs of it, but no proof"},
+    "abierto":    {"pendiente": true, "signo": "❓", "texto": "Open", "ayuda": "not known"}
+  },
+  "ideas": {
+    "explorada":    {"signo": "✅", "texto": "Explored", "ayuda": "the idea was followed to a conclusion"},
+    "a_medias":     {"pendiente": true, "signo": "🚧", "texto": "Partly explored", "ayuda": "work on the idea began and stopped"},
+    "sin_explorar": {"pendiente": true, "signo": "💡", "texto": "Not explored", "ayuda": "the idea is written down and nobody has worked on it here"},
+    "descartada":   {"signo": "🚫", "texto": "Discarded", "ayuda": "the idea was set aside for the reason given"}
+  },
+  "explicacion": {"signo": "ⓘ", "texto": "Explained", "color": "explicacion", "ayuda": "has an explanation in plain words"},
+  "titulos": {
+    "hilos": {"texto": "Map of the threads", "ayuda": "The questions of the story as coloured lines through time; they meet in this paper"},
+    "map": {"ayuda": "The results as boxes and what each one uses as arrows; press a box to open it"},
+    "graph": {"ayuda": "The same relations drawn automatically, with every definition and result"}
+  },
+  "apartados": [
+    {"texto": "Negative results", "ayuda": "What was tried and does not hold, with the reason or the counterexample"},
+    {"texto": "Scope of the verification", "ayuda": "What the programs check, up to where, and what they leave out"},
+    {"texto": "Conjectures", "ayuda": "Statements supported by computation, without a proof"},
+    {"texto": "Open problems", "ayuda": "Questions that this paper leaves unanswered"},
+    {"texto": "Ideas", "ayuda": "Ideas that came up during the research, with their origin and how to resume them"}
+  ],
+  "citas": {"titulo": {"texto": "References"},
+    "texto": {"texto": "Text of the section"},
+    "nodo": {"ayuda": "See the works cited here"},
+    "otro": {"ayuda": "See where this work is cited"},
+    "deNodo": {"texto": "Works cited in"},
+    "deOtro": {"texto": "Where this work is cited"},
+    "abrir": {"texto": "Open its entry"},
+    "ver": {"texto": "Read it in the paper"},
+    "puntos": {"texto": "Exact points cited"},
+    "sinApoyo": {"texto": "Cited as a whole, without an exact point"},
+    "conNodos": {"texto": "Other places that cite the same works, and how many"},
+    "dejan": {"texto": ""},
+    "conOtros": {"texto": "Works cited in the same places"},
+    "solo": {"texto": "No other work is cited in the same places"}},
+  "ramas": {
+    "nodo":     {"ayuda": "See what each paper shares with this branch"},
+    "otro":     {"ayuda": "See all the branches of this paper"},
+    "deNodo":   {"texto": "Papers that meet this branch"},
+    "deOtro":   {"texto": "Branches that this paper meets"},
+    "verTodas": {"texto": "All the branches", "ayuda": "Show also the branches that only one paper meets"},
+    "abrir":    {"texto": "Open its history"},
+    "ver":      {"texto": "See it in its history"},
+    "titulo":   {"texto": "Map of connections"},
+    "usan":     {"texto": "Where the paper uses it"},
+    "hitos":    {"texto": "In its history"},
+    "fuente":   {"texto": "Read in"},
+    "sinApoyo": {"texto": "It enters through the text of the paper, not through a numbered result"},
+    "conNodos": {"texto": "Other branches in the same papers, and in how many"},
+    "dejan":    {"texto": "Questions and ideas that these papers leave open"},
+    "conOtros": {"texto": "Papers on the same branches (a clue, not a proved relation)"},
+    "solo":     {"texto": "No other paper meets its branches"}
+  },
+  "pestanas": [
+    {"clave": "notas", "estados": "investigacion", "signo": "🔬", "texto": "Results and notes", "ayuda": "what is known beyond the paper: checks, limits, conjectures and open problems"},
+    {"clave": "ideas", "estados": "ideas", "signo": "💡", "texto": "Ideas", "ayuda": "ideas that came up in this research, followed or not, and how to resume them"},
+    {"clave": "cruces", "signo": "⇄", "texto": "Connections", "ayuda": "The branches this paper meets, the papers that share them and what those leave open"},
+    {"clave": "papers", "signo": "📚", "texto": "Our papers", "ayuda": "Our papers connected with this one: citations and shared branches"},
+    {"clave": "citas", "signo": "🔗", "texto": "References", "ayuda": "The works this paper cites, and the results and sections that cite them"}
+  ],
+  "cuentas": [
+    {"clave": "resultados",     "tono": "resultados", "texto": "results"},
+    {"clave": "lean",           "tono": "lean",       "texto": "in Lean"},
+    {"clave": "lean_parte",     "tono": "parcial",    "texto": "partly in Lean"},
+    {"clave": "mathlib",        "tono": "lean",       "texto": "already in Mathlib"},
+    {"clave": "isabelle",       "tono": "isabelle",   "texto": "in Isabelle"},
+    {"clave": "isabelle_parte", "tono": "parcial",    "texto": "partly in Isabelle"},
+    {"clave": "programa",       "tono": "programa",   "texto": "with a program"},
+    {"clave": "escrito",        "tono": "escrito",    "texto": "written proof only"}
+  ]
+}
