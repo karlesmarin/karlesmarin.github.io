@@ -1,8 +1,0 @@
-/* LA PORTADA DEL SITIO Y LAS PÁGINAS DE ARTÍCULOS (.band, su cabecera): solo dónde va el botón de idioma, arriba a la derecha. El botón es el de todas las cabeceras (cabecera.css). */
-:is(.hero, .band) > [data-barra=inicio] { position: absolute; top: 12px; right: 16px; z-index: 2; font-family: var(--interfaz); }
-:is(.hero, .band) > [data-barra=inicio] .boton { font-size: 16px; padding: 5px 13px; background-color: rgb(23 60 96 / .72); }
-/* en el móvil el dibujo (3 por 1) es pequeño y el botón lo taparía: va justo debajo, a la altura del diamante */
-@media (max-width: 700px) {
-  .hero > [data-barra=inicio] { top: calc(100vw / 3 + 8px); right: 14px; }
-  :is(.hero, .band) > [data-barra=inicio] .boton { font-size: 13px; padding: 3px 11px; }
-}
