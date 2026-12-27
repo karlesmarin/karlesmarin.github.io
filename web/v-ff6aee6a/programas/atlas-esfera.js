@@ -49,7 +49,7 @@ export async function ponerEsfera(zona) {
     const c = Math.cos(giro), s = Math.sin(giro), ci = Math.cos(.38), si = Math.sin(.38);
     for (const p of papers) {
       const [x, y, z] = p.en, x1 = x * c + z * s, z1 = z * c - x * s;
-      p.x = CENTRO[0] + RADIO * x1; p.y = CENTRO[1] - RADIO * (y * ci - z1 * si); p.z = z1 * ci + y * si;
+      p.x = CENTRO[0] + RADIO * x1; p.y = CENTRO[1] - RADIO * (y * ci - z1 * si); p.z = z1 * ci + y * si; p.vuelta = Math.atan2(x1, z1);
       p.a.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
       p.a.toggleAttribute('data-detras', p.z < 0);
       p.punto.setAttribute('r', (2.7 + 1.4 * p.z).toFixed(1));
@@ -62,11 +62,13 @@ export async function ponerEsfera(zona) {
   };
   pintar(0);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const escrito = await formulas(zona), lienzo = caja.ownerSVGElement;
-  const llega = (q, t, tono) => {      // el punto, en píxeles de la portada
+  const lienzo = caja.ownerSVGElement;
+  const enPortada = q => {      // el punto, en píxeles de la portada
     const l = lienzo.getBoundingClientRect(), z = zona.getBoundingClientRect(), k = l.width / lienzo.viewBox.baseVal.width;
-    escrito?.nace([l.x + k * q.x - z.x, l.y + k * q.y - z.y], t, tono);
+    return [l.x + k * q.x - z.x, l.y + k * q.y - z.y];
   };
+  const articulo = slug => { const p = papers.find(x => x.slug === slug); return p && {en: () => enPortada(p), z: () => p.z, queda: () => p.z > .1 ? (Math.PI / 2 - p.vuelta) / (2 * Math.PI) * VUELTA : 0, abre: datos.pagina(p.slug), titulo: p.titulo, marca: si => p.a.toggleAttribute('data-suyo', si)}; };
+  const escrito = await formulas(zona, articulo), llega = (q, t, tono) => escrito?.nace(enPortada(q), t, tono);
   const luz = luces(papers, curva, hueco(dibujo, 'luces'), llega);
   for (const p of papers) for (const suceso of ['pointerenter', 'focus']) p.a.addEventListener(suceso, () => luz.tocar(p, performance.now()));
   // gira solo mientras se ve, y se para bajo el cursor para poder elegir un punto; las luces siguen

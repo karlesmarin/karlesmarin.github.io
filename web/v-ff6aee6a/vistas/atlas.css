@@ -50,7 +50,8 @@ nav.toc .otra a.res { font-family: var(--interfaz); }
 .portada { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 18px; align-content: center; min-height: 280px; padding-bottom: 0; overflow: hidden; }
 .portada > * { grid-column: 1; }
 .portada > .ambitos { align-self: start; margin-bottom: 18px; }
-.portada > .atlas-dibujo { grid-column: 2; grid-row: 1 / span 7; place-self: end center; width: 265px; margin: 80px 6px 14px 0; }      /* pequeño: encima queda el cielo por el que suben las fórmulas */
+.portada > .atlas-dibujo { grid-column: 2; grid-row: 1 / span 7; place-self: end center; width: 265px; margin: 0 6px 14px 0; }      /* arriba del todo: las fórmulas suben por el hueco entre el título y la esfera */
+@media (max-width: 1200px) { .portada > .atlas-dibujo { margin-top: 80px; } }      /* sin ese hueco, el cielo va encima de la esfera */
 .portada h1 { font-size: 40px; align-self: end; }
 .portada h1:has(.atlas-cuaderno) { display: flex; align-items: center; gap: 14px; }
 .atlas-cuaderno { flex: none; width: 118px; height: auto; overflow: visible; }
@@ -95,6 +96,14 @@ nav.toc .otra a.res { font-family: var(--interfaz); }
 .at-formulas .onda { fill: none; stroke: var(--viva); stroke-width: 1.2; }
 .portada h1[data-recibe] { animation: titulo-recibe 1.9s ease-out; }
 @keyframes titulo-recibe { 25% { color: hsl(var(--giro) 100% 90%); text-shadow: 0 0 8px hsl(var(--giro) 100% 78%), 0 0 26px hsl(var(--giro) 100% 62%), 0 3px 0 #1b354c; } }
+/* lo nuestro, en oro: el punto del artículo, el hilo y la conclusión, que se pulsa */
+.at-formulas .hilo { fill: none; stroke: #ffd76a; stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; filter: drop-shadow(0 0 3px #ffb400); }
+.at-formulas .toque { fill: transparent; stroke: none; }
+.at-formulas a[data-abre] { pointer-events: auto; cursor: pointer; }
+.at-formulas a .formula { stroke: #ffe9ae; stroke-width: 80; }
+.at-formulas a:hover .formula { fill: #0f3d66; stroke: #fff; }
+.at-red a[data-suyo] circle:not(.toque) { fill: #ffd76a; stroke: #fff; stroke-width: 2; animation: punto-suyo 1.6s ease-in-out infinite alternate; }
+@keyframes punto-suyo { to { stroke: #ffb400; stroke-width: 7; } }
 .at-luces circle.onda { fill: none; stroke: var(--luz); stroke-width: 1.4; }
 .at-red a { --tono: #c62f1d; cursor: pointer; }
 .at-red a[data-tono="1"] { --tono: #c2267d; }

@@ -2,40 +2,44 @@
 // excovery.grafo (grafos quietos) y lab-comun/lab3d.js (escenas de los laboratorios): ninguno junta fórmulas ni las lleva por la portada.
 // Las fórmulas de la portada del Atlas (Carles, 27-dic): el titán no solo sostiene el mundo: sus pensamientos salen de él y se vuelven las fórmulas que describen el mundo real.
 // De los puntos que se conectan salen piezas diminutas; suben por pisos, más grandes en cada uno (los datos, lo que sale de ellos, la conclusión), y arriba entran en las letras del
-// título, que se encienden. Con ellas salen símbolos sueltos, encendidos, que se pierden en el vacío. Las fórmulas están en vistas/atlas-simbolos.svg; las piezas de la página, en vistas/atlas.html; el aspecto, en atlas.css.
+// título, que se encienden. De vez en cuando la cadena es de un artículo nuestro: sale del punto de ese artículo, y la conclusión, unida a él por un hilo, abre su blueprint. Con ellas salen símbolos sueltos, encendidos, que se pierden en el vacío. Las fórmulas están en vistas/atlas-simbolos.svg; las piezas de la página, en vistas/atlas.html; el aspecto, en atlas.css.
 import {pieza} from './plantilla.js';
 
 const LETRA = .026, CHICA = .08, PISOS = [.74, .95, 1.2];      // píxeles por milésima de letra, el tamaño al nacer y el de cada piso
 const VUELA = 1900, SE_LEEN = 1300, JUNTA = 900, SUBE = 1500, SE_LEE = 2100, FINAL = 3200, ENTRA = 1900, SEGUIDAS = 170;      // milisegundos
 const AIRE = 14, HUECO = 30, RENGLON = 17, CIELO = 135;      // de aire a los lados, entre dos fórmulas, medio renglón, y lo que hay encima de la esfera en el móvil (el margen de atlas.css)
+const ORO = 44, PULSA = 5000, DURA = 29000;      // el color de lo nuestro, lo que se queda más su conclusión, para poder pulsarla, y lo que tarda la cadena entera
 const VIVE = 6500, CADA = 130, JUNTOS = 26, INTENTOS = 24;      // lo que dura un símbolo suelto, lo que pasa entre dos de la misma conexión, y cuántos caben a la vez
 const entre = x => Math.max(0, Math.min(1, x)), suave = x => { const u = entre(x); return u * u * (3 - 2 * u); }, va = (a, b, u) => a + (b - a) * u, vaP = (a, b, u) => [va(a[0], b[0], u), va(a[1], b[1], u)];
 const nuevo = clase => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', clase); return g; };
 /** Devuelve de la lista una cada vez, sin repetir hasta acabarla. */
 const baraja = lista => { let quedan = []; return () => { if (!quedan.length) quedan = [...lista]; return quedan.splice(Math.floor(Math.random() * quedan.length), 1)[0]; }; };
 
-/** Devuelve {nace([x, y], t, giro), pintar(t)}, o null si el dibujo no llega: entonces quedan las luces solas. */
-export async function formulas(portada) {
+/** `articulo(slug)`: {en() → [x, y] en la portada, z() → si está delante, queda() → los milisegundos que seguirá a la vista, abre, titulo, marca(sí)}. Devuelve {nace([x, y], t, giro), pintar(t)}, o null si el dibujo no llega: entonces quedan las luces solas. */
+export async function formulas(portada, articulo) {
   const r = await fetch(new URL('../vistas/atlas-simbolos.svg', import.meta.url)).catch(() => null);
   if (!r?.ok) return null;
   const dibujo = new DOMParser().parseFromString(await r.text(), 'image/svg+xml').documentElement, capa = pieza('atlas-formulas').firstElementChild;
   const todas = [...dibujo.querySelectorAll('symbol')], deducciones = [];
   for (const s of todas) if ('deduce' in s.dataset) (deducciones[s.dataset.deduce] ||= []).push(s);
-  const suelto = baraja(todas.filter(s => 'suelto' in s.dataset)), conocida = baraja(todas.filter(s => !('deduce' in s.dataset || 'suelto' in s.dataset))), deduccion = baraja(deducciones);
+  const suelto = baraja(todas.filter(s => 'suelto' in s.dataset)), conocida = baraja(todas.filter(s => !('deduce' in s.dataset || 'suelto' in s.dataset))), deduccion = baraja(deducciones.filter(d => !d[0].dataset.de));
+  let nuestras = deducciones.filter(d => articulo(d[0].dataset.de)).sort(() => Math.random() - .5);
   capa.append(dibujo.querySelector('defs'));
   const fondo = nuevo('fondo');      // los símbolos sueltos, detrás de las fórmulas
   capa.append(fondo);
   portada.append(capa);
 
-  /** Por dónde suben, en píxeles de la portada: tres pisos encima de la esfera, cada uno con su sitio libre a la derecha de lo escrito. Null si no caben. */
+  /** Por dónde suben, en píxeles de la portada: tres pisos encima de la esfera o, si está arriba del todo, entre el título y ella; cada uno con su sitio libre a la derecha de lo escrito. Null si no caben. */
   const camino = () => {
     const p = portada.getBoundingClientRect(), g = portada.querySelector('.atlas-tierra').getBoundingClientRect(), titulo = portada.querySelector('h1');
     const caja = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
     const escrito = [...portada.children].filter(e => e !== capa && !e.matches('.atlas-dibujo')).map(caja).filter(r => r.width), l = caja(titulo.lastChild), debajo = g.left < l.right;
-    const abajo = g.top - p.y - 13, arriba = debajo ? abajo - CIELO + 2 * RENGLON : RENGLON + 6;
+    const radio = g.width / 2, medio = g.left + radio - p.x, alto = g.top - p.y, lado = !debajo && alto < 75;
+    const borde = y => { const d = alto + radio - y; return lado && Math.abs(d) < radio + RENGLON ? medio - Math.sqrt(Math.max(0, (radio + RENGLON) ** 2 - d * d)) : p.width - AIRE; };      // hasta dónde deja la esfera a esa altura
+    const abajo = lado ? caja(portada.querySelector('.lema')).top - p.y - RENGLON : alto - 13, arriba = debajo ? abajo - CIELO + 2 * RENGLON : RENGLON + 6;
     if (abajo - arriba < 62) return null;
-    const piso = [abajo, (abajo + arriba) / 2, arriba].map(y => ({y, der: p.width - AIRE, izq: AIRE + Math.max(0, ...escrito.filter(r => r.top - p.y < y + RENGLON && r.bottom - p.y > y - RENGLON).map(r => r.right - p.x))}));
-    return piso.some(x => x.der - x.izq < 170) ? null : {titulo, piso, medio: g.left + g.width / 2 - p.x, letras: [l.x + l.width / 2 - p.x, l.y + l.height / 2 - p.y]};
+    const piso = [abajo, (abajo + arriba) / 2, arriba].map(y => ({y, der: borde(y), izq: AIRE + Math.max(0, ...escrito.filter(r => r.top - p.y < y + RENGLON && r.bottom - p.y > y - RENGLON).map(r => r.right - p.x))}));
+    return piso.some(x => x.der - x.izq < 170) ? null : {titulo, piso, medio, cielo: y => ({der: p.width - AIRE, izq: lado && y > abajo + RENGLON ? medio - radio - 60 : piso[0].izq}), letras: [l.x + l.width / 2 - p.x, l.y + l.height / 2 - p.y]};
   };
   const largo = x => x.der - x.izq, cabe = (x, donde, medio) => Math.max(x.izq + medio, Math.min(x.der - medio, donde));
   /** Una fórmula en la capa, sin ver todavía. */
@@ -55,9 +59,10 @@ export async function formulas(portada) {
   const chispa = (c, donde, s) => pon(c, donde, .4 + 2.2 * entre(s / 900), s > 0 ? 1 - entre(s / 900) : 0);
   /** Lo último de cada obra: la fórmula sube al piso de arriba, crece, va hacia la izquierda y entra en las letras del título. Devuelve false al acabar. */
   const despide = (o, e, x0, z0, s) => {
-    const {c, giro} = o, [, , alto] = c.piso, grande = Math.min(PISOS[2], largo(alto) / e.ancho), x1 = alto.izq + grande * e.ancho / 2, u = suave(s / FINAL), k = (s - FINAL) / ENTRA;
+    const {c, giro} = o, [, , alto] = c.piso, grande = Math.min(PISOS[2], largo(alto) / e.ancho), x1 = alto.izq + grande * e.ancho / 2, u = suave(s / FINAL), k = (s - FINAL - (o.suya ? PULSA : 0)) / ENTRA;
     o.sale = k > 0;
     pon(e.f, vaP([va(x0, x1, u), va(c.piso[1].y, alto.y, suave(s / SUBE))], c.letras, suave(k)), va(va(z0, grande, u), .3, suave(k)), entre(s / 200) * (1 - suave((k - .4) / .6)));
+    o.suya?.(s, k, [va(x0, x1, u), va(c.piso[1].y, alto.y, suave(s / SUBE))]);
     if (k > .35 && !o.recibe) {
       o.recibe = true;
       c.titulo.style.setProperty('--giro', giro);
@@ -94,18 +99,42 @@ export async function formulas(portada) {
         return sigue;
       }};
   };
-  /** Dos y dos: cada pareja se junta en el piso de abajo y lo que da sube al de en medio; allí se juntan los dos resultados, y la conclusión sube al de arriba. */
-  const deducir = c => {
+  /** La conclusión de un artículo nuestro: un enlace a su blueprint, con un hilo hasta su punto de la esfera. Devuelve lo que la pone al día: (s, k, dónde está). */
+  const conecta = (g, fin, de, encima) => {
+    const enlace = document.createElementNS('http://www.w3.org/2000/svg', 'a'), hilo = document.createElementNS('http://www.w3.org/2000/svg', 'path'), toque = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    for (const [n, v] of Object.entries({href: de.abre, 'data-ayuda': de.titulo, tabindex: -1})) enlace.setAttribute(n, v);      // con el teclado se llega por el punto
+    for (const [n, v] of Object.entries({x: -fin.ancho / 2 - 6, y: -RENGLON, width: fin.ancho + 12, height: 2 * RENGLON, class: 'toque'})) toque.setAttribute(n, v);
+    hilo.setAttribute('class', 'hilo');
+    fin.f.append(toque);
+    enlace.append(fin.f);
+    g.prepend(hilo);
+    g.append(enlace);
+    enlace.addEventListener('pointerenter', () => encima(true));
+    enlace.addEventListener('pointerleave', () => encima(false));
+    return (s, k, [x, y]) => {
+      const [a, b] = de.en(), abajo = y + 15;
+      enlace.toggleAttribute('data-abre', k < .1);
+      hilo.setAttribute('d', `M${a.toFixed(1)} ${b.toFixed(1)}Q${x.toFixed(1)} ${((abajo + b) / 2 + 12).toFixed(1)} ${x.toFixed(1)} ${abajo.toFixed(1)}`);
+      hilo.style.opacity = (entre((s - 500) / 900) * (1 - suave(3 * k)) * entre(de.z() / .2)).toFixed(3);
+    };
+  };
+  /** Dos y dos: cada pareja se junta en el piso de abajo y lo que da sube al de en medio; allí se juntan los dos resultados, y la conclusión sube al de arriba. `art`: el artículo, si es nuestra. */
+  const deducir = (c, siete, art) => {
     const g = nuevo('obra'), [bajo, medio] = c.piso;
     capa.append(g);
-    const [a, b, ab, d, e, de, fin] = deduccion().map(s => crea(s, g)), luces = chispas(g, 3), nacen = [];
+    const [a, b, ab, d, e, de, fin] = siete.map(s => crea(s, g)), luces = chispas(g, 3), nacen = [];
     const juntas = (piso, una, otra, z) => { const total = una.ancho + otra.ancho + HUECO, k = Math.min(z, largo(piso) / total), x = cabe(piso, c.medio, k * total / 2); return {k, x, dos: [x - k * (otra.ancho + HUECO) / 2, x + k * (una.ancho + HUECO) / 2]}; };
     const parejas = [[a, b, ab], [d, e, de]].map(([una, otra, sale]) => ({sale, son: [una, otra], ...juntas(bajo, una, otra, PISOS[0])})), arriba = juntas(medio, ab, de, PISOS[1]);
     const lista = i => nacen.length > 2 * i + 1 ? nacen[2 * i + 1].t + VUELA + SE_LEEN + JUNTA : Infinity;      // cuándo sale lo que da la pareja i
     const apaga = ven => 1 - suave((ven - .55) / .45);
-    return {g, c, quiere: t => nacen.length < 4 && (nacen.length !== 2 || t > lista(0)) && !(nacen.length && t < nacen.at(-1).t + 2 * SEGUIDAS),
+    let parada = 0, antes = 0, encima = false;      // con el cursor encima de lo nuestro, espera
+    const suya = art && conecta(g, fin, art, si => { encima = si; });
+    return {g, c, art, suya, quiere: t => nacen.length < 4 && (nacen.length !== 2 || t > lista(0)) && !(nacen.length && t < nacen.at(-1).t + 2 * SEGUIDAS),
       nace(desde, t) { [a, b, d, e][nacen.length].f.setAttribute('data-luz', ''); nacen.push({desde, t}); },
-      pinta(t) {
+      pinta(ahora) {
+        if (encima) parada += ahora - antes;
+        antes = ahora;
+        const t = ahora - parada;
         const cruce = lista(1) + SUBE + SE_LEE, cruzan = suave((t - cruce) / JUNTA);
         parejas.forEach(({sale, son, k, x, dos}, i) => {
           const s = t - lista(i), ven = suave((s + JUNTA) / JUNTA);
@@ -134,7 +163,7 @@ export async function formulas(portada) {
     let hasta, falta = Infinity;      // de varios sitios del abanico, el que menos pise a los demás
     for (let i = 0; i < INTENTOS && falta > 0; i++) {
       const a = angulo + i / INTENTOS * 2.4 * (Math.random() - .5), lejos = 70 + 170 * Math.random();
-      const x = cabe(c.piso[0], desde[0] + lejos * Math.sin(a), medio + 4), y = Math.max(RENGLON, desde[1] - lejos * Math.cos(a));
+      const y = Math.max(RENGLON, desde[1] - lejos * Math.cos(a)), x = cabe(c.cielo(y), desde[0] + lejos * Math.sin(a), medio + 4);
       const pisa = Math.max(0, ...[...destinos].map(([p, q, m]) => Math.min(medio + m + 9 - Math.abs(x - p), 2.1 * RENGLON - Math.abs(y - q))));
       if (pisa < falta) [hasta, falta] = [[x, y, medio], pisa];
     }
@@ -150,25 +179,35 @@ export async function formulas(portada) {
     };
   };
 
-  let obras = [], turno = 0, espera = 0, sueltos = [], sitio = null;
+  const pide = (o, desde, t, giro) => { o.giro = giro; o.g.style.setProperty('--giro', giro); o.nace(desde, t); };
+  /** La que toca: una conocida y una deducción, por turnos; la deducción es nuestra si la anterior no lo fue y el punto de alguna va a seguir a la vista. */
+  const siguiente = c => {
+    if (turno++ % 2 === 0) return componer(c);
+    const i = eraNuestra ? -1 : nuestras.findIndex(d => articulo(d[0].dataset.de).queda() > DURA);
+    eraNuestra = i >= 0;
+    if (i < 0) return deducir(c, deduccion());
+    const [siete] = nuestras.splice(i, 1), de = articulo(siete[0].dataset.de);
+    nuestras.push(siete);
+    de.marca(true);
+    return deducir(c, siete, de);
+  };
+  let obras = [], turno = 0, eraNuestra = false, espera = 0, sueltos = [], sitio = null;
   return {
     /** Una conexión acaba de llegar a un punto. */
     nace(desde, t, giro) {
       const son = sitio && sueltos.length < JUNTOS ? 3 + Math.round(Math.random()) : 0;      // de cada conexión, tres o cuatro símbolos en abanico
       for (let i = 0; i < son; i++) sueltos.push(vuela(sitio, desde, t + i * CADA, giro, 1.35 * ((2 * i + 1 + .7 * (Math.random() - .5)) / son - 1)));
-      const o = obras.find(x => x.quiere(t));
-      if (!o) return;
-      o.giro = giro;
-      o.g.style.setProperty('--giro', giro);
-      o.nace(desde, t);
+      const o = obras.find(x => !x.art && x.quiere(t));
+      if (o) pide(o, desde, t, giro);
     },
     pintar(t) {
       if (t > espera && obras.every(o => o.sale)) {
         const c = sitio = camino();
-        if (c) obras.push(turno++ % 2 ? deducir(c) : componer(c)); else espera = t + 2000;
+        if (c) obras.push(siguiente(c)); else espera = t + 2000;
       }
       ocupado = [];
-      obras = obras.filter(o => o.pinta(t) || (o.g.remove(), false));
+      for (const o of obras) if (o.art && o.quiere(t)) pide(o, o.art.en(), t, ORO);      // lo nuestro sale de su propio punto
+      obras = obras.filter(o => o.pinta(t) || (o.g.remove(), o.art?.marca(false), false));
       sueltos = sueltos.filter(pinta => pinta(t));
     },
   };
