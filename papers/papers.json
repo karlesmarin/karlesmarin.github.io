@@ -931,17 +931,17 @@
    "serie": "graph-walks-lean"
   },
   {
-   "rec": "20629746",
+   "rec": "25700422",
    "concepto": "20629745",
    "slug": "matrix-tree",
    "titulo": "Counting Trees Without Listing Them: A Machine-Checked Proof of Kirchhoff's Matrix-Tree Theorem in Lean 4 (Part V)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-10",
+   "fecha": "2026-12-28",
    "pdf": "matrix-tree-lean.pdf",
-   "md5": "2b85090e5b728f1db19692908493c154",
-   "pdf_url": "https://zenodo.org/records/20629746/files/matrix-tree-lean.pdf?download=1",
+   "md5": "d7ead4f77b54074c8a86b62aea19ef7a",
+   "pdf_url": "https://zenodo.org/records/25700422/files/matrix-tree-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1142,17 +1142,17 @@
    "arxiv": "2609.02630"
   },
   {
-   "rec": "20600326",
+   "rec": "25700421",
    "concepto": "20600325",
    "slug": "path-tree-walks",
    "titulo": "Walks that Forget the Cycles: A Machine-Checked Bijection between Tree-Like Walks and Godsil's Path Tree in Lean 4 (Part III)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-08",
+   "fecha": "2026-12-28",
    "pdf": "path-tree-walks-lean.pdf",
-   "md5": "ead86460a79df7b4b0b652978244a8ba",
-   "pdf_url": "https://zenodo.org/records/20600326/files/path-tree-walks-lean.pdf?download=1",
+   "md5": "381b2158068dcb35263736454d3bd2a8",
+   "pdf_url": "https://zenodo.org/records/25700421/files/path-tree-walks-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1536,17 +1536,17 @@
    "serie": ""
   },
   {
-   "rec": "21419285",
+   "rec": "25700423",
    "concepto": "21419284",
    "slug": "separation-canon",
    "titulo": "When Separation Fails, a Canon Appears: One counting identity behind separation, synchronization, and symmetry-breaking in permutation groups, formalized in Lean 4 (Part I)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-07-17",
+   "fecha": "2026-12-28",
    "pdf": "neumann-separation-lean.pdf",
-   "md5": "e47bff422c46b904deaa51885be4efb3",
-   "pdf_url": "https://zenodo.org/records/21419285/files/neumann-separation-lean.pdf?download=1",
+   "md5": "19c0559da5be62113ce16352933c091d",
+   "pdf_url": "https://zenodo.org/records/25700423/files/neumann-separation-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
