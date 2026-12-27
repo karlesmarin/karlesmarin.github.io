@@ -300,17 +300,17 @@
    "serie": "characters"
   },
   {
-   "rec": "20762280",
+   "rec": "25687283",
    "concepto": "20762279",
    "slug": "connes-kreimer-foissy",
    "titulo": "How a Tree Remembers Its Cuts: the Connes--Kreimer--Foissy Hopf Algebra of Rooted Trees, Machine-Checked in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-19",
+   "fecha": "2026-12-27",
    "pdf": "rooted-trees-hopf-lean.pdf",
-   "md5": "a5e1e063af66af42230ee9316b226eb9",
-   "pdf_url": "https://zenodo.org/records/20762280/files/rooted-trees-hopf-lean.pdf?download=1",
+   "md5": "7ae25a2c35e288950b2c865d6c42416c",
+   "pdf_url": "https://zenodo.org/records/25687283/files/rooted-trees-hopf-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -323,17 +323,17 @@
    "serie": "rooted-trees"
   },
   {
-   "rec": "20736391",
+   "rec": "25687578",
    "concepto": "20736390",
    "slug": "descartes-sturm-budan",
    "titulo": "One Engine, Three Counts: Descartes, Sturm and Budan-Fourier through one sign-variation engine in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-17",
+   "fecha": "2026-12-27",
    "pdf": "sign-variation-lean.pdf",
-   "md5": "d5bea215b27971d245ad0ceb8c4553fc",
-   "pdf_url": "https://zenodo.org/records/20736391/files/sign-variation-lean.pdf?download=1",
+   "md5": "d668f757b36bbb7c6d4f5b530088d07b",
+   "pdf_url": "https://zenodo.org/records/25687578/files/sign-variation-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -633,17 +633,17 @@
    "serie": "how-transformers-attend"
   },
   {
-   "rec": "20774821",
+   "rec": "25687277",
    "concepto": "20774820",
    "slug": "eulerian-idempotent",
-   "titulo": "How a Tree Forgets Its Order: the Eulerian idempotent and the Adams spectrum on the commutative Connes–Kreimer–Butcher Hopf algebra of rooted trees, machine-checked in Lean 4",
+   "titulo": "How a Tree Forgets Its Order: the Eulerian idempotent and the Adams spectrum on the abelianized planar Hopf algebra of rooted trees, machine-checked in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-20",
+   "fecha": "2026-12-27",
    "pdf": "eulerian-idempotent-lean.pdf",
-   "md5": "b405fb6dab7db2db3f5eb39dff2fae2c",
-   "pdf_url": "https://zenodo.org/records/20774821/files/eulerian-idempotent-lean.pdf?download=1",
+   "md5": "f256a78b38f320f01856a70a200f7a8c",
+   "pdf_url": "https://zenodo.org/records/25687277/files/eulerian-idempotent-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -747,17 +747,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "20600948",
+   "rec": "25687615",
    "concepto": "20517349",
    "slug": "godsil-gutman",
    "titulo": "Random Signs into Matchings: A Godsil-Gutman Identity, Formalized in Lean 4 (Part I)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-02",
+   "fecha": "2026-12-27",
    "pdf": "godsil-gutman-lean.pdf",
-   "md5": "feca25f6a43dda0420b6b294a4b38a60",
-   "pdf_url": "https://zenodo.org/records/20600948/files/godsil-gutman-lean.pdf?download=1",
+   "md5": "3bf1b19616a3c4a40c38e0516dcc47af",
+   "pdf_url": "https://zenodo.org/records/25687615/files/godsil-gutman-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1024,17 +1024,17 @@
    "serie": "graph-walks-lean"
   },
   {
-   "rec": "20953768",
+   "rec": "25687456",
    "concepto": "20953767",
    "slug": "music-theory-core",
    "titulo": "One transform and one duality: a machine-checked core of music theory in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-27",
+   "fecha": "2026-12-27",
    "pdf": "corpus_paper.pdf",
-   "md5": "1ae389b77cc39df8c890b36f237bb46f",
-   "pdf_url": "https://zenodo.org/records/20953768/files/corpus_paper.pdf?download=1",
+   "md5": "da212bef9dee67ce53ef7262f4dd5ecb",
+   "pdf_url": "https://zenodo.org/records/25687456/files/corpus_paper.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1355,17 +1355,17 @@
    "serie": "quantum-hardware"
   },
   {
-   "rec": "20787666",
+   "rec": "25687288",
    "concepto": "20787665",
    "slug": "runge-kutta-order",
    "titulo": "What Order a Method Knows: certified Runge–Kutta order conditions over rooted trees, machine-checked in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-21",
+   "fecha": "2026-12-27",
    "pdf": "runge-kutta-order-conditions-lean.pdf",
-   "md5": "f55b20635b47c704e31525bc9eddda9b",
-   "pdf_url": "https://zenodo.org/records/20787666/files/runge-kutta-order-conditions-lean.pdf?download=1",
+   "md5": "64ca019309cda71950517171ee9227fb",
+   "pdf_url": "https://zenodo.org/records/25687288/files/runge-kutta-order-conditions-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1559,17 +1559,17 @@
    "serie": "graph-walks-lean"
   },
   {
-   "rec": "20707348",
+   "rec": "25687467",
    "concepto": "20707347",
    "slug": "sturm",
    "titulo": "The Staircase of Signs: Sturm's Root-Counting Theorem, Machine-Checked in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-15",
+   "fecha": "2026-12-27",
    "pdf": "sturm-lean.pdf",
-   "md5": "ea2af49dc4a43ac52de08fcbc22c7ae8",
-   "pdf_url": "https://zenodo.org/records/20707348/files/sturm-lean.pdf?download=1",
+   "md5": "2237866a56bdcdaa19386ddb45d9bf1e",
+   "pdf_url": "https://zenodo.org/records/25687467/files/sturm-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1676,17 +1676,17 @@
    "serie": ""
   },
   {
-   "rec": "23121105",
+   "rec": "25687454",
    "concepto": "20862821",
    "slug": "tonnetz-spectrum",
    "titulo": "The Tonnetz spectrum is the generating triad's Fourier balance profile",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-10-03",
+   "fecha": "2026-12-27",
    "pdf": "spectral_note.pdf",
-   "md5": "34efcdda194f9bcf7db1547aab9d11a8",
-   "pdf_url": "https://zenodo.org/records/23121105/files/spectral_note.pdf?download=1",
+   "md5": "4af6c15415236872071bf4ac24968c59",
+   "pdf_url": "https://zenodo.org/records/25687454/files/spectral_note.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
@@ -1768,17 +1768,17 @@
    "serie": "how-transformers-attend"
   },
   {
-   "rec": "21470202",
+   "rec": "25687455",
    "concepto": "21470201",
    "slug": "transversal-matroids",
    "titulo": "The Set That Says No: Transversal Matroids in Lean 4, a Tight-Set Proof of Augmentation, and the Canonical Obstruction It Makes Possible",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-07-21",
+   "fecha": "2026-12-27",
    "pdf": "the-set-that-says-no.pdf",
-   "md5": "a61100106daabe37e34c054d3abe1a29",
-   "pdf_url": "https://zenodo.org/records/21470202/files/the-set-that-says-no.pdf?download=1",
+   "md5": "5bbe5259c4196e4a38e0eb14e3e5fa1d",
+   "pdf_url": "https://zenodo.org/records/25687455/files/the-set-that-says-no.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
