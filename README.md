@@ -44,7 +44,7 @@
 | Date | Paper | Links |
 |---|---|---|
 | 2026-12-27 | 📉 [Counting with the Derivative Tower: the Budan-Fourier Theorem, Machine-Checked in Lean 4](https://karlesmarin.github.io/papers/budan-fourier/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25689809) · [📘 blueprint](https://karlesmarin.github.io/blueprints/budan-fourier/) |
-| 2026-12-27 | 🕸️ [Random Signs into Matchings: A Godsil-Gutman Identity, Formalized in Lean 4 (Part I)](https://karlesmarin.github.io/papers/godsil-gutman/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25687615) |
+| 2026-12-27 | 🕸️ [Random Signs into Matchings: A Godsil-Gutman Identity, Formalized in Lean 4 (Part I)](https://karlesmarin.github.io/papers/godsil-gutman/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25687615) · [📘 blueprint](https://karlesmarin.github.io/blueprints/godsil-gutman/) |
 | 2026-12-27 | 📉 [One Engine, Three Counts: Descartes, Sturm and Budan-Fourier through one sign-variation engine in Lean 4](https://karlesmarin.github.io/papers/descartes-sturm-budan/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25687578) |
 | 2026-12-27 | 📉 [The Staircase of Signs: Sturm's Root-Counting Theorem, Machine-Checked in Lean 4](https://karlesmarin.github.io/papers/sturm/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25687467) · [📘 blueprint](https://karlesmarin.github.io/blueprints/sturm/) |
 | 2026-12-27 | 🎵 [One transform and one duality: a machine-checked core of music theory in Lean 4](https://karlesmarin.github.io/papers/music-theory-core/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25687456) |
