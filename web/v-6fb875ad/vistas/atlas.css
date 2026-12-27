@@ -47,10 +47,11 @@ nav.toc .otra a.res { font-family: var(--interfaz); }
 @keyframes portada-vuelve { from { opacity: 0; transform: translateY(-26px); } }
 @media (prefers-reduced-motion: reduce) { .portada[data-vuelve] { animation: none; } }
 /* la portada: a la izquierda, el título y los buscadores; a la derecha, el titán con la esfera (atlas.html), que apoya en el borde de abajo */
-.portada { display: grid; grid-template-columns: minmax(0, 1fr) 264px; column-gap: 22px; align-content: center; min-height: 280px; padding-bottom: 0; overflow: hidden; }
+.portada { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 18px; align-content: center; min-height: 280px; padding-bottom: 0; overflow: hidden; }
 .portada > * { grid-column: 1; }
 .portada > .ambitos { align-self: start; margin-bottom: 18px; }
-.portada > .atlas-dibujo { grid-column: 2; grid-row: 1 / span 7; align-self: end; margin: 10px 34px 14px 0; }
+.portada > .atlas-dibujo { grid-column: 2; grid-row: 1 / span 7; place-self: end center; width: 265px; margin: 0 6px 14px 0; }      /* arriba del todo: las fórmulas suben por el hueco entre el título y la esfera */
+@media (max-width: 1200px) { .portada > .atlas-dibujo { margin-top: 80px; } }      /* sin ese hueco, el cielo va encima de la esfera */
 .portada h1 { font-size: 40px; align-self: end; }
 .portada h1:has(.atlas-cuaderno) { display: flex; align-items: center; gap: 14px; }
 .atlas-cuaderno { flex: none; width: 118px; height: auto; overflow: visible; }
@@ -87,6 +88,10 @@ nav.toc .otra a.res { font-family: var(--interfaz); }
 .portada > .at-formulas { position: absolute; inset: 0; grid-area: auto; width: 100%; height: 100%; pointer-events: none; }
 .at-formulas .obra { --viva: hsl(var(--giro) 100% 72%); }
 .at-formulas .formula { fill: #000; stroke: rgb(255 255 255 / .85); stroke-width: 46; stroke-linejoin: round; paint-order: stroke; }
+/* lo que sale de la esfera sale encendido: lo que va a una fórmula se apaga a negro al llegar; los símbolos sueltos se pierden encendidos */
+.at-formulas .suelto { fill: hsl(var(--giro) 100% 88%); stroke: hsl(var(--giro) 100% 62% / .5); stroke-width: 95; stroke-linejoin: round; paint-order: stroke; }
+.at-formulas [data-luz] { animation: formula-enfria 2.3s ease-in both; }
+@keyframes formula-enfria { 0%, 35% { fill: hsl(var(--giro) 100% 90%); stroke: hsl(var(--giro) 100% 60% / .6); stroke-width: 95; } }
 .at-formulas .aura { fill: var(--viva); opacity: .7; filter: blur(7px); }
 .at-formulas .onda { fill: none; stroke: var(--viva); stroke-width: 1.2; }
 .portada h1[data-recibe] { animation: titulo-recibe 1.9s ease-out; }
@@ -135,7 +140,7 @@ h2.grupo { border: 0; color: var(--tinta); font: 700 26px/1.25 var(--lectura);
   .cabecera .menor { flex: 1 0 100%; }
   .menor:is(.vertabs, .ambitos) { flex-wrap: wrap; }
   .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .portada > .atlas-dibujo { grid-column: 1; grid-row: auto; justify-self: center; width: min(260px, 80%); }
+  .portada > .atlas-dibujo { grid-column: 1; grid-row: auto; justify-self: center; width: min(299px, 90%); margin-top: 135px; }
   .portada h1 { font-size: 32px; }
   h2.grupo { font-size: 24px; }
   .ficha { padding: 14px 12px; }
