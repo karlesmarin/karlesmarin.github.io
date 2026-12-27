@@ -4,6 +4,7 @@
 import * as datos from './datos.js';
 import {pieza, hueco} from './plantilla.js';
 import {luces} from './atlas-luces.js';
+import {tierra} from './atlas-tierra.js';
 
 const NS = 'http://www.w3.org/2000/svg', CENTRO = [193.8, 108.0], RADIO = 105.0, VUELTA = 90000;      // una vuelta, en milisegundos
 const nuevo = (nombre, atributos = {}) => { const e = document.createElementNS(NS, nombre); for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v); return e; };
@@ -38,17 +39,19 @@ export async function ponerEsfera(zona) {
     caja.append(p.a);
   }
   zona.append(dibujo);
+  const mundo = await tierra(hueco(dibujo, 'tierra'));      // el mapa gira con la red; si no llega, queda el globo de la foto
 
   // la cuerda entre dos puntos, empujada hacia fuera: sigue la esfera
   const curva = (p, q) => [[p.x, p.y], [CENTRO[0] + 1.25 * ((p.x + q.x) / 2 - CENTRO[0]), CENTRO[1] + 1.25 * ((p.y + q.y) / 2 - CENTRO[1])], [q.x, q.y]];
   const pintar = giro => {
+    mundo?.(giro);
     const c = Math.cos(giro), s = Math.sin(giro), ci = Math.cos(.38), si = Math.sin(.38);
     for (const p of papers) {
       const [x, y, z] = p.en, x1 = x * c + z * s, z1 = z * c - x * s;
       p.x = CENTRO[0] + RADIO * x1; p.y = CENTRO[1] - RADIO * (y * ci - z1 * si); p.z = z1 * ci + y * si;
       p.a.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
       p.a.toggleAttribute('data-detras', p.z < 0);
-      p.punto.setAttribute('r', (3.6 + 1.9 * p.z).toFixed(1));
+      p.punto.setAttribute('r', (2.7 + 1.4 * p.z).toFixed(1));
     }
     for (const [p, q, e] of lineas) {
       const [a, c, b] = curva(p, q).map(n => n.map(v => v.toFixed(1)).join(' '));
