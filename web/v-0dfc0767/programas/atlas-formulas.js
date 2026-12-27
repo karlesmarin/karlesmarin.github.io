@@ -218,7 +218,7 @@ export async function formulas(portada, articulo, mundo, estatua) {
     de.marca(true);
     return deducir(c, siete, de);
   };
-  let obras = [], turno = 0, eraNuestra = false, espera = 0, sueltos = [], sitio = null;
+  let obras = [], turno = Math.round(Math.random()), eraNuestra = Math.random() < .5, espera = 0, sueltos = [], sitio = null;
   return {
     /** Una conexión acaba de llegar a un punto. */
     nace(desde, t, giro) {

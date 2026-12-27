@@ -9,7 +9,7 @@ import {formulas} from './atlas-formulas.js';
 import {titan} from './atlas-titan.js';
 import {lupa} from './atlas-lupa.js';
 
-const NS = 'http://www.w3.org/2000/svg', CENTRO = [193.8, 108.0], RADIO = 105.0, VUELTA = 90000;      // una vuelta, en milisegundos
+const NS = 'http://www.w3.org/2000/svg', CENTRO = [193.8, 108.0], RADIO = 105.0, ORBITA = 110, VUELTA = 90000;      // el radio del globo, el de la red, que lo rodea como los satélites, y una vuelta, en milisegundos
 const nuevo = (nombre, atributos = {}) => { const e = document.createElementNS(NS, nombre); for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v); return e; };
 
 /** Los papers en orden de familia, repartidos por igual en la esfera, y los pares que comparten alguna rama. */
@@ -21,7 +21,7 @@ function red(d) {
     for (const r of suyas.get(p.slug)) n[familia.get(r)] = (n[familia.get(r)] || 0) + 1;
     return +Object.entries(n).sort((a, b) => b[1] - a[1])[0][0];
   };
-  const papers = d.papers.map(p => ({...p, tono: tono(p), ramas: suyas.get(p.slug)})).sort((a, b) => a.tono - b.tono), N = papers.length;
+  const papers = d.papers.filter(p => suyas.get(p.slug).size).map(p => ({...p, tono: tono(p), ramas: suyas.get(p.slug)})).sort((a, b) => a.tono - b.tono), N = papers.length;
   papers.forEach((p, i) => {
     const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
     p.en = [r * Math.cos(a), y, r * Math.sin(a)];
@@ -59,9 +59,9 @@ export async function ponerEsfera(zona) {
     const c = Math.cos(giro), s = Math.sin(giro), ci = Math.cos(.38), si = Math.sin(.38);
     for (const p of papers) {
       const [x, y, z] = p.en, x1 = x * c + z * s, z1 = z * c - x * s;
-      p.x = CENTRO[0] + RADIO * x1; p.y = CENTRO[1] - RADIO * (y * ci - z1 * si); p.z = z1 * ci + y * si; p.vuelta = Math.atan2(x1, z1);
+      p.x = CENTRO[0] + ORBITA * x1; p.y = CENTRO[1] - ORBITA * (y * ci - z1 * si); p.z = z1 * ci + y * si; p.vuelta = Math.atan2(x1, z1);
       p.a.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-      p.a.toggleAttribute('data-detras', p.z < 0);
+      p.a.toggleAttribute('data-detras', p.z < 0 && Math.hypot(p.x - CENTRO[0], p.y - CENTRO[1]) < RADIO);      // lo que asoma por el borde se ve; la cabeza y la mano, delante (capa «manos»)
       p.punto.setAttribute('r', (2.7 + 1.4 * p.z).toFixed(1));
     }
     for (const [p, q, e] of lineas) {
@@ -70,7 +70,8 @@ export async function ponerEsfera(zona) {
       e.toggleAttribute('data-detras', p.z + q.z < 0);
     }
   };
-  pintar(0);
+  let giro = 2 * Math.PI * Math.random();      // cada visita empieza por un lado del mundo: así también cambia qué artículos quedan a la vista, y cuál de sus fórmulas sale
+  pintar(giro);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const lienzo = caja.ownerSVGElement;
   const enPortada = q => {      // el punto, en píxeles de la portada
@@ -83,7 +84,7 @@ export async function ponerEsfera(zona) {
   const luz = luces(papers, curva, hueco(dibujo, 'luces'), llega);
   for (const p of papers) for (const suceso of ['pointerenter', 'focus']) p.a.addEventListener(suceso, () => luz.tocar(p, performance.now()));
   // gira solo mientras se ve, y se para bajo el cursor para poder elegir un punto; las luces siguen
-  let giro = 0, antes = 0, seVe = false, quieta = false;
+  let antes = 0, seVe = false, quieta = false;
   const paso = t => {
     if (!seVe) return;
     if (!quieta && antes) pintar(giro += 2 * Math.PI * Math.min(t - antes, 60) / VUELTA);
