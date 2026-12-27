@@ -42,7 +42,18 @@
 <template id="atlas-dibujo">
   <figure class="atlas-dibujo" title="Each point is a paper; a line joins two papers that meet in a branch of mathematics. Pick a point to open its blueprint">
     <span class="atlas-capa estatua"></span>
-    <svg viewBox="0 0 360 697" role="img" aria-label="Atlas holding a sphere: the papers and the branches that join them"><g class="at-red" data-hueco="red"></g></svg>
+    <canvas class="atlas-tierra" data-hueco="tierra" aria-hidden="true"></canvas>
+    <svg viewBox="0 0 360 697" role="img" aria-label="Atlas holding a sphere: the papers and the branches that join them"><g class="at-red" data-hueco="red"><g class="at-luces" data-hueco="luces"></g></g></svg>
     <span class="atlas-capa manos"></span>
   </figure>
+</template>
+
+<!-- Una conexión encendida: el arco entre dos papers de la misma rama, con su halo, la chispa que lo recorre y la onda de la llegada. La mueve programas/atlas-luces.js -->
+<template id="atlas-luz">
+  <svg><g>
+    <linearGradient gradientUnits="userSpaceOnUse" data-hueco="degradado"><stop offset="0"/><stop class="destello"/><stop offset="1"/></linearGradient>
+    <circle class="aura" r="11" data-hueco="origen"/><circle class="aura" r="11" data-hueco="destino"/><circle class="onda" r="9" data-hueco="onda"/>
+    <path class="halo" pathLength="1" data-hueco="halo"/><path class="cuerpo" pathLength="1" data-hueco="cuerpo"/><path class="nucleo" pathLength="1" data-hueco="nucleo"/>
+    <g data-hueco="cabeza"><circle class="aura" r="8"/><circle class="brasa" r="3"/></g>
+  </g></svg>
 </template>

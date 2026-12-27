@@ -3,6 +3,8 @@
 // La esfera de la portada del Atlas: un punto por paper y una línea entre dos que comparten rama; gira despacio. El dibujo está en vistas/atlas.html; los colores, en atlas.css.
 import * as datos from './datos.js';
 import {pieza, hueco} from './plantilla.js';
+import {luces} from './atlas-luces.js';
+import {tierra} from './atlas-tierra.js';
 
 const NS = 'http://www.w3.org/2000/svg', CENTRO = [193.8, 108.0], RADIO = 105.0, VUELTA = 90000;      // una vuelta, en milisegundos
 const nuevo = (nombre, atributos = {}) => { const e = document.createElementNS(NS, nombre); for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v); return e; };
@@ -16,7 +18,7 @@ function red(d) {
     for (const r of suyas.get(p.slug)) n[familia.get(r)] = (n[familia.get(r)] || 0) + 1;
     return +Object.entries(n).sort((a, b) => b[1] - a[1])[0][0];
   };
-  const papers = d.papers.map(p => ({...p, tono: tono(p)})).sort((a, b) => a.tono - b.tono), N = papers.length;
+  const papers = d.papers.map(p => ({...p, tono: tono(p), ramas: suyas.get(p.slug)})).sort((a, b) => a.tono - b.tono), N = papers.length;
   papers.forEach((p, i) => {
     const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
     p.en = [r * Math.cos(a), y, r * Math.sin(a)];
@@ -30,14 +32,19 @@ export async function ponerEsfera(zona) {
   const {papers, lineas} = red(d);
   const dibujo = pieza('atlas-dibujo').firstElementChild, caja = hueco(dibujo, 'red');
   for (const l of lineas) { const e = nuevo('path'); caja.append(e); l.push(e); }
+  caja.append(hueco(dibujo, 'luces'));      // sobre las líneas y bajo los puntos
   for (const p of papers) {
     p.a = nuevo('a', {href: datos.pagina(p.slug), 'aria-label': p.titulo, 'data-ayuda': p.titulo, 'data-tono': p.tono});
     p.a.append(nuevo('circle', {r: 9, class: 'toque'}), p.punto = nuevo('circle'));
     caja.append(p.a);
   }
   zona.append(dibujo);
+  const mundo = await tierra(hueco(dibujo, 'tierra'));      // el mapa gira con la red; si no llega, queda el globo de la foto
 
+  // la cuerda entre dos puntos, empujada hacia fuera: sigue la esfera
+  const curva = (p, q) => [[p.x, p.y], [CENTRO[0] + 1.25 * ((p.x + q.x) / 2 - CENTRO[0]), CENTRO[1] + 1.25 * ((p.y + q.y) / 2 - CENTRO[1])], [q.x, q.y]];
   const pintar = giro => {
+    mundo?.(giro);
     const c = Math.cos(giro), s = Math.sin(giro), ci = Math.cos(.38), si = Math.sin(.38);
     for (const p of papers) {
       const [x, y, z] = p.en, x1 = x * c + z * s, z1 = z * c - x * s;
@@ -46,19 +53,22 @@ export async function ponerEsfera(zona) {
       p.a.toggleAttribute('data-detras', p.z < 0);
       p.punto.setAttribute('r', (3.6 + 1.9 * p.z).toFixed(1));
     }
-    for (const [p, q, e] of lineas) {      // la cuerda, empujada hacia fuera: sigue la esfera
-      const mx = (p.x + q.x) / 2 - CENTRO[0], my = (p.y + q.y) / 2 - CENTRO[1];
-      e.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${(CENTRO[0] + 1.25 * mx).toFixed(1)} ${(CENTRO[1] + 1.25 * my).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`);
+    for (const [p, q, e] of lineas) {
+      const [a, c, b] = curva(p, q).map(n => n.map(v => v.toFixed(1)).join(' '));
+      e.setAttribute('d', `M${a}Q${c} ${b}`);
       e.toggleAttribute('data-detras', p.z + q.z < 0);
     }
   };
   pintar(0);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // gira solo mientras se ve, y se para bajo el cursor para poder elegir un punto
+  const luz = luces(papers, curva, hueco(dibujo, 'luces'));
+  for (const p of papers) for (const suceso of ['pointerenter', 'focus']) p.a.addEventListener(suceso, () => luz.tocar(p, performance.now()));
+  // gira solo mientras se ve, y se para bajo el cursor para poder elegir un punto; las luces siguen
   let giro = 0, antes = 0, seVe = false, quieta = false;
   const paso = t => {
     if (!seVe) return;
     if (!quieta && antes) pintar(giro += 2 * Math.PI * Math.min(t - antes, 60) / VUELTA);
+    luz.pintar(t);
     antes = t;
     requestAnimationFrame(paso);
   };
