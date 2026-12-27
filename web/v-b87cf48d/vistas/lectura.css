@@ -1,5 +1,0 @@
-/* Los mandos de lectura y el tamaño que ponen */
-.lectura {position: fixed; right: 14px; bottom: 14px; z-index: 1; display: flex; gap: 6px}
-.lectura[hidden] {display: none}
-.contenido > * {zoom: var(--lectura, 1)}
-@media print {.lectura {display: none}}
