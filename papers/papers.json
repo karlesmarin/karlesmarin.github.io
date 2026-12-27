@@ -1724,17 +1724,17 @@
    "serie": "how-transformers-attend"
   },
   {
-   "rec": "19960573",
+   "rec": "25678398",
    "concepto": "19960572",
    "slug": "transformers-attend-II",
    "titulo": "Predicting How Transformers Attend, Part II: A Six-Axis Decomposition with the Learned Imprint ν = -1/(2π), Sink-Dominated Precision Boundaries, Bimodal Phase Structure, and Honest Revisions",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-05-01",
+   "fecha": "2026-12-27",
    "pdf": "Predicting How Transformers Attend_part2.pdf",
-   "md5": "eded1b9bdf23d6606530acbc0543bec5",
-   "pdf_url": "https://zenodo.org/records/19960573/files/Predicting%20How%20Transformers%20Attend_part2.pdf?download=1",
+   "md5": "facce8514455d44f8a3d5f198b09532e",
+   "pdf_url": "https://zenodo.org/records/25678398/files/Predicting%20How%20Transformers%20Attend_part2.pdf?download=1",
    "areas": [
     "computing",
     "proof"
