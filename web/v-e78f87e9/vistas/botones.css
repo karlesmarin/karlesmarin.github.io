@@ -1,0 +1,12 @@
+/* El color del botón corriente (la forma está en forma.css): gris. */
+:root body .boton-casa { border-color: #a3abb6; color: #26303d; background-color: #e2e5ea; text-decoration: none; cursor: pointer; }
+:root body .boton-casa:disabled { opacity: .5; cursor: default; }
+/* el paso en el que se está: azul y hundido */
+:root body .boton-casa[aria-current] {
+  color: #fff; border-color: #16406f; background: #1d4f88; box-shadow: inset 0 2px 6px rgb(0 0 0 / .35);
+}
+/* un plegable que se pulsa conserva su triángulo */
+:root body summary.boton-casa { display: list-item; list-style-position: inside; width: fit-content; }
+/* las dos piezas que son botones y tienen otro tamaño por su sitio: la pestaña del borde y las tarjetas de paso */
+:root body .boton-casa.pestana { display: block; border-radius: 10px 0 0 10px; padding: 14px 8px; }
+:root body .cinco-pasos .boton-casa { flex-direction: column; padding: 8px 10px; }
