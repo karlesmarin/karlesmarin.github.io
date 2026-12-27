@@ -791,17 +791,17 @@
    "serie": "graph-walks-lean"
   },
   {
-   "rec": "20561832",
+   "rec": "25678161",
    "concepto": "20561831",
    "slug": "heilmann-lieb",
    "titulo": "Unfolding a Graph into a Tree: A Machine-Checked Proof of the Heilmann-Lieb Theorem in Lean 4 (Part II)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-05",
+   "fecha": "2026-12-27",
    "pdf": "heilmann-lieb-lean.pdf",
-   "md5": "b8a56f65dd35141404f37bb8dbe6016f",
-   "pdf_url": "https://zenodo.org/records/20561832/files/heilmann-lieb-lean.pdf?download=1",
+   "md5": "190bc6a6ca15ba61f1eb5cb4d00cf02e",
+   "pdf_url": "https://zenodo.org/records/25678161/files/heilmann-lieb-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"

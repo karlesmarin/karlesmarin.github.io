@@ -43,6 +43,7 @@
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-12-27 | 🕸️ [Unfolding a Graph into a Tree: A Machine-Checked Proof of the Heilmann-Lieb Theorem in Lean 4 (Part II)](https://karlesmarin.github.io/papers/heilmann-lieb/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25678161) |
 | 2026-12-26 | 🔄 [Ducci's last shift. What the divisors of 90 reveal. Part V](https://karlesmarin.github.io/papers/ducci-s-last-shift-what-the-divisors-of-90-reveal-part-v/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25666179) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-v/) |
 | 2026-12-25 | 🔄 [The shifts that survive. From closure at the divisors to Ducci's problem at full length. Part IV](https://karlesmarin.github.io/papers/ducci-iv/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25635961) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-iv/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-iv/lab/ducci-iv.html) |
 | 2026-12-25 | 🌀 [The Pentagon, Machine-Checked: Abel's five-term relation for the dilogarithm in Lean 4](https://karlesmarin.github.io/papers/dilogarithm-pentagon/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25635537) · [📘 blueprint](https://karlesmarin.github.io/blueprints/dilogarithm-pentagon/) |
@@ -101,7 +102,6 @@
 | 2026-06-09 | 🕸️ [When Walks Become a Spectrum: A Machine-Checked Proof of Godsil's Moment Theorem in Lean 4 (Part IV)](https://karlesmarin.github.io/papers/godsil-moment/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20617199) |
 | 2026-06-08 | 🕸️ [Walks that Forget the Cycles: A Machine-Checked Bijection between Tree-Like Walks and Godsil's Path Tree in Lean 4 (Part III)](https://karlesmarin.github.io/papers/path-tree-walks/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20600326) |
 | 2026-06-06 | 🔁 [Folding Edges into Vertices: A Machine-Checked Proof of Bass's Determinant Formula for the Ihara Zeta Function in Lean 4](https://karlesmarin.github.io/papers/bass-determinant/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20573120) |
-| 2026-06-05 | 🕸️ [Unfolding a Graph into a Tree: A Machine-Checked Proof of the Heilmann-Lieb Theorem in Lean 4 (Part II)](https://karlesmarin.github.io/papers/heilmann-lieb/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20561832) |
 | 2026-06-02 | 🕸️ [Random Signs into Matchings: A Godsil-Gutman Identity, Formalized in Lean 4 (Part I)](https://karlesmarin.github.io/papers/godsil-gutman/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20600948) |
 
 </details>
