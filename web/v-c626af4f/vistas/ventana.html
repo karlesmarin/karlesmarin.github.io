@@ -1,0 +1,35 @@
+<!-- La ventana flotante para leer ficheros. Solo forma: la rellena programas/ventana.js -->
+<template id="ventana">
+  <div class="velo"></div>
+  <div class="ventana" role="dialog" aria-label="File">
+    <header>
+      <span class="fuera">
+        <a data-atrib="href:enlace" data-texto="sitio" target="_blank" rel="noopener" title="Open in a new tab"></a>
+        <a class="github" target="_blank" rel="noopener" title="Open on GitHub" hidden>GitHub ↗</a>
+      </span>
+      <b data-texto="nombre"></b>
+      <span class="ventana-acciones" data-barra="ventana"></span>
+    </header>
+    <div class="fichero" data-hueco="fichero"></div>
+  </div>
+</template>
+
+<template id="visor-fichero">
+  <div class="visor-fichero">
+    <div class="herramientas" role="toolbar" aria-label="File tools">
+      <span class="ficha-fichero"><b data-texto="lenguaje"></b> · <span data-texto="cuantas"></span></span>
+      <span data-barra="fichero-marca"></span>
+      <span class="buscar">
+        <input type="search" placeholder="Search in file" aria-label="Search in file">
+        <span data-barra="fichero-buscar"></span>
+        <output></output>
+      </span>
+      <span data-barra="fichero"></span>
+    </div>
+    <ol data-hueco="lineas"></ol>
+  </div>
+</template>
+
+<template id="sin-fichero">
+  <p class="aviso">The file could not be read. <a data-atrib="href:enlace" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>
+</template>
