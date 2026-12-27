@@ -43,7 +43,7 @@
 
 | Date | Paper | Links |
 |---|---|---|
-| 2026-12-27 | 🕸️ [Unfolding a Graph into a Tree: A Machine-Checked Proof of the Heilmann-Lieb Theorem in Lean 4 (Part II)](https://karlesmarin.github.io/papers/heilmann-lieb/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25678161) |
+| 2026-12-27 | 🕸️ [Unfolding a Graph into a Tree: A Machine-Checked Proof of the Heilmann-Lieb Theorem in Lean 4 (Part II)](https://karlesmarin.github.io/papers/heilmann-lieb/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25678161) · [📘 blueprint](https://karlesmarin.github.io/blueprints/heilmann-lieb/) |
 | 2026-12-26 | 🔄 [Ducci's last shift. What the divisors of 90 reveal. Part V](https://karlesmarin.github.io/papers/ducci-s-last-shift-what-the-divisors-of-90-reveal-part-v/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25666179) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-v/) |
 | 2026-12-25 | 🔄 [The shifts that survive. From closure at the divisors to Ducci's problem at full length. Part IV](https://karlesmarin.github.io/papers/ducci-iv/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25635961) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ducci-iv/) · [🧪 labs](https://karlesmarin.github.io/blueprints/ducci-iv/lab/ducci-iv.html) |
 | 2026-12-25 | 🌀 [The Pentagon, Machine-Checked: Abel's five-term relation for the dilogarithm in Lean 4](https://karlesmarin.github.io/papers/dilogarithm-pentagon/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25635537) · [📘 blueprint](https://karlesmarin.github.io/blueprints/dilogarithm-pentagon/) |
