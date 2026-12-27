@@ -1,5 +1,0 @@
-/* El PDF ocupa todo el hueco: el visor trae sus propias herramientas */
-.visor-paper {display: block; width: 100%; height: 100%; border: 0}
-.vista-pdf {height: 100%; display: flex; flex-direction: column; background: #fff; border: 1px solid #d5dee8; border-radius: 10px; overflow: hidden}
-.vista-pdf .visor-paper {flex: 1; min-height: 0}
-.contenido:has(> .vista-pdf) {padding: 8px}
