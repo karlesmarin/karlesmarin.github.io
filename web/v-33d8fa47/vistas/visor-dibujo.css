@@ -1,0 +1,28 @@
+/* El visor de dibujos: barra, lienzo con desplazamiento propio y resaltado de dependencias */
+.vista-dibujo {height: 100%; display: flex; flex-direction: column; gap: 8px}
+.vista-dibujo h1 {margin: 0; font-size: 1.2rem; text-align: center}
+.dibujo-caja {flex: 1; min-height: 0; display: flex; flex-direction: column}
+.visor-dibujo {flex: 1; min-height: 360px; height: 100%; display: flex; flex-direction: column; background: #fff;
+  border: 1px solid #d5dee8; border-radius: 10px; overflow: hidden}
+.dibujo-barra {display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 7px 10px; background: #f4f7fb;
+  border-bottom: 1px solid #d5dee8; font: 13px var(--interfaz)}
+.dibujo-barra button {border: 1px solid #a9c0d8; border-radius: 999px; background: #fff; color: #1a4f8b; padding: 2px 11px;
+  cursor: pointer; font: inherit; box-shadow: 0 2px 0 rgba(20, 55, 92, .2); transition: transform .15s ease-out}
+.dibujo-barra button:hover {transform: translateY(-2px)}
+.dibujo-barra button:active {transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(20, 55, 92, .35)}
+.dibujo-ayuda {color: #52637a; margin-left: auto}
+.dibujo-leyenda {margin: 0; padding: 5px 12px; font: 12.5px/1.5 var(--interfaz); color: #52637a; border-bottom: 1px solid #e4eaf1}
+.lienzo {flex: 1; min-height: 0; overflow: auto; cursor: grab; padding: 10px; user-select: none}
+.lienzo.arrastra {cursor: grabbing}
+.lienzo g.node[data-tipo] :is(ellipse, polygon) {fill: var(--tipo-f); stroke: var(--tipo)}
+.lienzo g.node[data-tipo] text {fill: var(--tipo)}
+.lienzo svg {display: block; margin: 0 auto; max-width: none; height: auto}
+.lienzo .node, .lienzo a {cursor: pointer}
+.lienzo .node, .lienzo .edge {transition: opacity .12s}
+.lienzo .apagado {opacity: .16}
+.visor-dibujo:fullscreen {border-radius: 0}
+/* el mapa plegado dentro de At a glance */
+.mapa-plegable > summary {display: inline-block; cursor: pointer; margin-bottom: 8px}
+.mapa-plegable .visor-dibujo {height: min(70vh, 640px)}
+.mapa-plegable .visor-dibujo:fullscreen {height: 100%}
+@media (max-width: 700px) {.dibujo-ayuda {display: none}}

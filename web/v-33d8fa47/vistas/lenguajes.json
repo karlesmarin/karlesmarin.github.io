@@ -1,0 +1,162 @@
+{
+ "lean": {
+  "nombre": "Lean",
+  "extensiones": [
+   "lean"
+  ],
+  "linea": "--",
+  "bloque": [
+   "/-",
+   "-/"
+  ],
+  "cadenas": [
+   "\""
+  ],
+  "palabras": "abbrev alias axiom by calc class def deriving do else end example extends for forall fun have if import in inductive instance lemma let match mutual namespace noncomputable notation open opaque private protected public section set_option show structure suffices syntax macro module meta theorem then variable universe where with at exact intro apply rw simp obtain rcases refine induction cases",
+  "aviso": "sorry admit"
+ },
+ "isabelle": {
+  "nombre": "Isabelle",
+  "extensiones": [
+   "thy"
+  ],
+  "linea": "",
+  "bloque": [
+   "(*",
+   "*)"
+  ],
+  "cadenas": [
+   "\""
+  ],
+  "palabras": "theory imports begin end lemma theorem corollary proposition schematic_goal definition abbreviation fun function primrec datatype type_synonym record typedef locale class instantiation instance interpretation sublocale context fixes assumes shows obtains and where proof qed have show hence thus then moreover ultimately also finally fix assume obtain let case next by using unfolding apply done declare notation syntax translations inductive termination value export_code section subsection text chapter",
+  "aviso": "sorry oops",
+  "simbolos": {
+   "Rightarrow": "⇒",
+   "Longrightarrow": "⟹",
+   "longrightarrow": "⟶",
+   "rightarrow": "→",
+   "leftarrow": "←",
+   "Longleftrightarrow": "⟺",
+   "longleftrightarrow": "⟷",
+   "leftrightarrow": "↔",
+   "mapsto": "↦",
+   "And": "⋀",
+   "and": "∧",
+   "or": "∨",
+   "not": "¬",
+   "forall": "∀",
+   "exists": "∃",
+   "nexists": "∄",
+   "lambda": "λ",
+   "equiv": "≡",
+   "noteq": "≠",
+   "le": "≤",
+   "ge": "≥",
+   "in": "∈",
+   "notin": "∉",
+   "subset": "⊂",
+   "subseteq": "⊆",
+   "supseteq": "⊇",
+   "union": "∪",
+   "inter": "∩",
+   "Union": "⋃",
+   "Inter": "⋂",
+   "times": "×",
+   "cdot": "⋅",
+   "circ": "∘",
+   "otimes": "⊗",
+   "oplus": "⊕",
+   "Sum": "∑",
+   "Prod": "∏",
+   "sqrt": "√",
+   "infinity": "∞",
+   "open": "‹",
+   "close": "›",
+   "comment": "—",
+   "dots": "…",
+   "nat": "ℕ",
+   "int": "ℤ",
+   "rat": "ℚ",
+   "real": "ℝ",
+   "complex": "ℂ",
+   "alpha": "α",
+   "beta": "β",
+   "gamma": "γ",
+   "delta": "δ",
+   "epsilon": "ε",
+   "zeta": "ζ",
+   "eta": "η",
+   "theta": "θ",
+   "kappa": "κ",
+   "mu": "μ",
+   "nu": "ν",
+   "xi": "ξ",
+   "pi": "π",
+   "rho": "ρ",
+   "sigma": "σ",
+   "tau": "τ",
+   "phi": "φ",
+   "chi": "χ",
+   "psi": "ψ",
+   "omega": "ω",
+   "Gamma": "Γ",
+   "Delta": "Δ",
+   "Lambda": "Λ",
+   "Sigma": "Σ",
+   "Phi": "Φ",
+   "Omega": "Ω",
+   "langle": "⟨",
+   "rangle": "⟩",
+   "lfloor": "⌊",
+   "rfloor": "⌋",
+   "lceil": "⌈",
+   "rceil": "⌉",
+   "bar": "∣",
+   "parallel": "∥",
+   "midarrow": "─",
+   "bullet": "∙",
+   "inverse": "¯",
+   "Turnstile": "⊨",
+   "turnstile": "⊢",
+   "bottom": "⊥",
+   "top": "⊤",
+   "propto": "∝",
+   "approx": "≈",
+   "sim": "∼",
+   "cong": "≅",
+   "lbrakk": "⟦",
+   "rbrakk": "⟧",
+   "emptyset": "∅",
+   "setminus": "∖",
+   "div": "÷",
+   "pm": "±"
+  }
+ },
+ "python": {
+  "nombre": "Python",
+  "extensiones": [
+   "py",
+   "sage"
+  ],
+  "linea": "#",
+  "bloque": [
+   "\"\"\"",
+   "\"\"\""
+  ],
+  "cadenas": [
+   "\"",
+   "'"
+  ],
+  "palabras": "and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield",
+  "aviso": ""
+ },
+ "texto": {
+  "nombre": "Text",
+  "extensiones": [],
+  "linea": "",
+  "bloque": [],
+  "cadenas": [],
+  "palabras": "",
+  "aviso": ""
+ }
+}
