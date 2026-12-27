@@ -1,0 +1,12 @@
+<!-- Bloque con pestañas, estilo fichas de archivador: las lengüetas arriba y una hoja debajo por pestaña. Solo forma: lo rellena
+     programas/bloque-pestanas.js. Vale para cualquier página; el color de cada ficha (--ficha) lo pone la hoja de estilo de esa página. -->
+<template id="bloque-pestanas">
+  <section class="bloque-pestanas">
+    <div class="bloque-lenguetas" role="tablist" aria-label="Parts of this page"></div>
+    <div data-hueco="hojas"></div>
+  </section>
+</template>
+
+<template id="bloque-lengueta"><button type="button" class="bloque-lengueta" role="tab" data-atrib="id:lengueta, aria-controls:hoja, data-ficha:clave, title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span> <b data-texto="n"></b></button></template>
+
+<template id="bloque-hoja"><div class="bloque-hoja" role="tabpanel" data-atrib="id:hoja, aria-labelledby:lengueta, data-ficha:clave"></div></template>
