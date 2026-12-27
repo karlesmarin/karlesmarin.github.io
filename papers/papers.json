@@ -182,17 +182,17 @@
    "serie": "bsr"
   },
   {
-   "rec": "20736143",
+   "rec": "25689809",
    "concepto": "20736142",
    "slug": "budan-fourier",
    "titulo": "Counting with the Derivative Tower: the Budan-Fourier Theorem, Machine-Checked in Lean 4",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-17",
+   "fecha": "2026-12-27",
    "pdf": "budan-fourier-lean.pdf",
-   "md5": "e7c3f034b6ed5d6070c884689624e61e",
-   "pdf_url": "https://zenodo.org/records/20736143/files/budan-fourier-lean.pdf?download=1",
+   "md5": "5c947c3fe5b1cbc4e9c15e030d73f10c",
+   "pdf_url": "https://zenodo.org/records/25689809/files/budan-fourier-lean.pdf?download=1",
    "areas": [
     "mathematics",
     "proof"
