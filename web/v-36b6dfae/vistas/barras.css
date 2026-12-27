@@ -1,0 +1,10 @@
+/* LA BARRA DE BOTONES: cada lado, a su sitio. Qué botón va a cada lado se dice en botones.json. Hereda huecos y saltos de su zona. */
+[data-barra] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+[data-barra]:empty { display: none; }
+.lado { display: flex; flex-wrap: inherit; align-items: center; gap: inherit; min-width: 0; }
+/* las pastillas son una lista: el aire de arriba y abajo lo pone la barra, que sí se funde con el del párrafo vecino */
+[data-barra]:has(> ul.lado) { display: block; margin-block: 1em; }
+ul.lado { margin-block: 0; }
+.lado[data-lado=izq] { margin-right: auto; }
+.lado[data-lado=centro] { margin-inline: auto; justify-content: center; }
+.lado[data-lado=der] { margin-left: auto; justify-content: flex-end; }
