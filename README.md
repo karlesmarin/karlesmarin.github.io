@@ -102,7 +102,7 @@
 | 2026-06-17 | 📉 [Roots That Are Always There: the Virtual Roots of a Real Polynomial, Machine-Checked in Lean 4](https://karlesmarin.github.io/papers/virtual-roots/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20736336) · [📘 blueprint](https://karlesmarin.github.io/blueprints/virtual-roots/) |
 | 2026-06-11 | 🪟 [The Walks That Remember the Cycles: a machine-checked sharp gap law between the matching polynomial and the non-backtracking spectrum in Lean 4 (Part VI)](https://karlesmarin.github.io/papers/walks-remember-cycles/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20648853) · [📘 blueprint](https://karlesmarin.github.io/blueprints/walks-remember-cycles/) |
 | 2026-06-09 | 🕸️ [When Walks Become a Spectrum: A Machine-Checked Proof of Godsil's Moment Theorem in Lean 4 (Part IV)](https://karlesmarin.github.io/papers/godsil-moment/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20617199) · [📘 blueprint](https://karlesmarin.github.io/blueprints/godsil-moment/) |
-| 2026-06-06 | 🔁 [Folding Edges into Vertices: A Machine-Checked Proof of Bass's Determinant Formula for the Ihara Zeta Function in Lean 4](https://karlesmarin.github.io/papers/bass-determinant/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20573120) |
+| 2026-06-06 | 🔁 [Folding Edges into Vertices: A Machine-Checked Proof of Bass's Determinant Formula for the Ihara Zeta Function in Lean 4](https://karlesmarin.github.io/papers/bass-determinant/) | [🔗 DOI](https://doi.org/10.5281/zenodo.20573120) · [📘 blueprint](https://karlesmarin.github.io/blueprints/bass-determinant/) |
 
 </details>
 
