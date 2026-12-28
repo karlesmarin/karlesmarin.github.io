@@ -8,19 +8,19 @@
 <link rel="canonical" href="https://karlesmarin.github.io/papers/airy-function/">
 <meta name="citation_title" content="How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4">
 <meta name="citation_author" content="Carles Marín Muñoz">
-<meta name="citation_publication_date" content="2026/06/21">
-<meta name="citation_online_date" content="2026/06/21">
-<meta name="citation_pdf_url" content="https://zenodo.org/records/20787671/files/airy-bouncer-lean.pdf?download=1">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_online_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25706087/files/airy-bouncer-lean.pdf?download=1">
 <meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/airy-function/">
-<meta name="citation_doi" content="10.5281/zenodo.20787671">
+<meta name="citation_doi" content="10.5281/zenodo.25706087">
 <meta name="citation_publisher" content="Zenodo">
 <meta name="citation_technical_report_institution" content="Zenodo">
-<meta name="citation_technical_report_number" content="10.5281/zenodo.20787671">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.25706087">
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="Airy function; quantum bouncer; qBounce; GRANIT; Sturm oscillation; entire function; recessive solution; ordinary differential equations; Lean 4; Mathlib; formal verification">
 <meta name="DC.title" content="How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4">
 <meta name="DC.creator" content="Carles Marín Muñoz">
-<meta name="DC.identifier" content="doi:10.5281/zenodo.20787671">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.25706087">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4">
 <meta property="og:url" content="https://karlesmarin.github.io/papers/airy-function/">
@@ -49,35 +49,35 @@
     <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Mathematics" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12.00,2.80 17.91,4.95 21.06,10.40 19.97,16.60 15.15,20.65 8.85,20.65 4.03,16.60 2.94,10.40 6.09,4.95" stroke-width="1.5"/><path d="M12.00 2.80L21.06 10.40M12.00 2.80L19.97 16.60M12.00 2.80L15.15 20.65M12.00 2.80L8.85 20.65M12.00 2.80L4.03 16.60M12.00 2.80L2.94 10.40" stroke-width="1" opacity=".85"/></svg></span>Mathematics</p>
     <h1>How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4</h1>
     <p class="authors">Carles Marín Muñoz</p>
-    <p class="facts"><time datetime="2026-06-21">2026-06-21</time><span></span><span>DOI <a href="https://doi.org/10.5281/zenodo.20787671">10.5281/zenodo.20787671</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="facts"><time datetime="2026-12-28">2026-12-28</time><span>Version 2</span><span>DOI <a href="https://doi.org/10.5281/zenodo.25706087">10.5281/zenodo.25706087</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
     <p class="tags"><span class="tag" style="--h:186"><span class="te" aria-hidden="true">📉</span> Analysis &amp; real roots</span><span class="tag" style="--h:148"><span class="te" aria-hidden="true">🔬</span> Lean 4</span></p>
-    <nav class="pills" aria-label="Links"><a class="pill pill-pdf boton-casa" href="leer/" title="PDF on Zenodo, 599 kB" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi boton-casa" href="https://doi.org/10.5281/zenodo.20787671" rel="noopener" title="10.5281/zenodo.20787671"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo boton-casa" href="https://zenodo.org/records/20787671" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a></nav>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf boton-casa" href="leer/" title="PDF on Zenodo, 617 kB" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi boton-casa" href="https://doi.org/10.5281/zenodo.25706087" rel="noopener" title="10.5281/zenodo.25706087"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo boton-casa" href="https://zenodo.org/records/25706087" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a></nav>
   </div>
 </header>
 <main class="paper-main">
   <section id="abstract" class="abstract">
     <h2>Abstract</h2>
-    <p>A sorry-free Lean 4 development of the Airy function from a three-line recurrence to the quantum-bouncer spectrum, depending only on the three standard axioms of classical Mathlib (propext, Classical.choice, Quot.sound). From c_{k+3}=c_k/((k+2)(k+3)), c_2=0: the generated power series is entire; its sum F satisfies the Airy ODE F''(x)=x F(x) as functions on all of R; on the negative axis F oscillates (infinitely many zeros, by a Sturm comparison built from Rolle and the intermediate value theorem, since Mathlib has no Sturm–Liouville theory); on the positive axis the dominant solutions escape and the recessive (decaying) solution is constructed by reduction of order, Ai_rec(x)=f(x) * integral_x^inf f(t)^-2 dt, with no DLMF asymptotics, then extended to an entire Airy function; and the quantum bouncer (a neutron above a mirror in gravity, GRANIT / qBounce) has its energy spectrum at the negatives of the Airy zeros, with infinitely many levels. The attached archive contains the self-contained Lean source (Airy.lean, AiryReal.lean) and a mpmath/SageMath cross-check. A large language model was used as a coding assistant; every statement was independently checked by the Lean kernel, and all mathematical decisions and claims are the author's.</p>
+    <p>A sorry-free Lean 4 development of the Airy function from a three-line recurrence to the quantum-bouncer spectrum, depending only on the three standard axioms of classical Mathlib (propext, Classical.choice, Quot.sound). From c_{k+3}=c_k/((k+2)(k+3)), c_2=0: the generated power series is entire; its sum F satisfies the Airy ODE F''(x)=x F(x) as functions on all of R; on the negative axis F oscillates (infinitely many zeros, by a Sturm comparison built from Rolle and the intermediate value theorem, since Mathlib has no Sturm–Liouville theory); on the positive axis the dominant solutions escape and the recessive (decaying) solution is constructed by reduction of order, Ai_rec(x)=f(x) * integral_x^inf f(t)^-2 dt, with no DLMF asymptotics, then extended to an entire Airy function; and the quantum bouncer (a neutron above a mirror in gravity, GRANIT / qBounce) has its energy spectrum at the negatives of the Airy zeros, with infinitely many levels. The attached archive contains the self-contained Lean source (Airy.lean, AiryReal.lean) and a mpmath/SageMath cross-check.</p><p><strong>Changes in version 2.</strong> v2: Section 1 called 13.7 μm the peak of the ground-state probability; it is the classical turning height of the ground state (the density peak is at about 7.7 μm). Restored the factor M = max(|c₀|,|c₁|) in the tail bound of Section 3. The title of Section 6 now matches its content (the wall is crossed). Section 8 now states the hypothesis of Theorem 4 in full (positive with non-negative slope). The Spanish edition prints its statement headings in Spanish. Theorems, Lean formalization and numerical checks unchanged. All figures and tables are redrawn in relief from the same data. In the Spanish edition, Figure 1 and a few words left in English (in Figure 4 and in three formulas) are now in Spanish, and table captions read «Tabla». The reference to the GRANIT/qBounce experiments merged two articles and now lists both; so did the reference to Voros. English and Spanish editions.</p>
   </section>
   <section class="fulltext">
     <h2>Full text</h2>
-    <p class="pills"><a class="pill pill-pdf big boton-casa" href="leer/" target="_blank" rel="noopener" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>Read the PDF (599 kB)</a><a class="pill pill-dl boton-casa" href="https://zenodo.org/records/20787671/files/airy-bouncer-lean.pdf?download=1" download type="application/pdf" rel="noopener"><span class="pi" aria-hidden="true">⬇</span>Download PDF (599 kB)</a></p>
+    <p class="pills"><a class="pill pill-pdf big boton-casa" href="leer/" target="_blank" rel="noopener" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>Read the PDF (617 kB)</a><a class="pill pill-dl boton-casa" href="https://zenodo.org/records/25706087/files/airy-bouncer-lean.pdf?download=1" download type="application/pdf" rel="noopener"><span class="pi" aria-hidden="true">⬇</span>Download PDF (617 kB)</a></p>
     <p class="note">The PDF is served by Zenodo.</p>
   </section>
   <section class="cite">
     <h2>Cite</h2>
-    <p>Carles Marín Muñoz, How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4. Zenodo, 2026. doi:10.5281/zenodo.20787671</p>
+    <p>Carles Marín Muñoz, How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4. Zenodo, 2026. doi:10.5281/zenodo.25706087</p>
     <details><summary>BibTeX</summary><pre>@misc{Carles2026how,
   author    = {Carles Marín Muñoz},
   title     = {How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y&#x27;&#x27;=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.20787671},
-  url       = {https://doi.org/10.5281/zenodo.20787671}
+  doi       = {10.5281/zenodo.25706087},
+  url       = {https://doi.org/10.5281/zenodo.25706087}
 }</pre></details>
   </section>
-  <nav class="pager" aria-label="More papers"><a class="pager-prev" href="../tritone-self-duality/" rel="prev"><span class="pager-dir">← Previous paper</span><span class="pager-title">A tritone-centered self-duality: the set class 6-30 and its order-12 neo-Riemannian dual</span></a><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../virtual-roots/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">Roots That Are Always There: the Virtual Roots of a Real Polynomial, Machine-Checked in Lean 4</span></a></nav>
+  <nav class="pager" aria-label="More papers"><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../separation-canon/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">When Separation Fails, a Canon Appears: One counting identity behind separation, synchronization, and symmetry-breaking in permutation groups, formalized in Lean 4 (Part I)</span></a></nav>
 </main>
-<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/20787671">Zenodo</a></p></footer>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/25706087">Zenodo</a></p></footer>
 </body>
 </html>
