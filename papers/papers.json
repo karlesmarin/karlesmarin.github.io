@@ -51,7 +51,7 @@
    ],
    "fecha": "2026-12-28",
    "pdf": "airy-bouncer-lean.pdf",
-   "md5": "77187150ce04be43a736a0f742bc54e8",
+   "md5": "b7db49b79f6a271a2f43cb70ad617e55",
    "pdf_url": "https://zenodo.org/records/25706087/files/airy-bouncer-lean.pdf?download=1",
    "areas": [
     "mathematics",
@@ -656,17 +656,17 @@
    "serie": "rooted-trees"
   },
   {
-   "rec": "21466370",
+   "rec": "25709563",
    "concepto": "21438226",
    "slug": "ghu-centre-charge",
    "titulo": "A Centre-Charge Selection Rule for the Wilson-Line Potential: The Fundamental Domain of Gauge-Higgs Unification Is Representation-Dependent (Part III)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-07-21",
+   "fecha": "2026-12-28",
    "pdf": "ghu_notch.pdf",
-   "md5": "b4f5ca978f580771649b04b6ba47f005",
-   "pdf_url": "https://zenodo.org/records/21466370/files/ghu_notch.pdf?download=1",
+   "md5": "af084c700f9a8f41d1fc2b66d2a4b516",
+   "pdf_url": "https://zenodo.org/records/25709563/files/ghu_notch.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -679,17 +679,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "21466367",
+   "rec": "25709543",
    "concepto": "21432625",
    "slug": "ghu-fermion-completion",
    "titulo": "Anomaly- and Tadpole-Compatible Fermion Completion of Six-Dimensional SU(4) Gauge-Higgs Unification (Part I)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-07-21",
+   "fecha": "2026-12-28",
    "pdf": "ghu_completion.pdf",
-   "md5": "f51ffb8e9b6a6b717774db75f7b173b6",
-   "pdf_url": "https://zenodo.org/records/21466367/files/ghu_completion.pdf?download=1",
+   "md5": "5d7959b4343f8713f6d257b842fa6bfe",
+   "pdf_url": "https://zenodo.org/records/25709543/files/ghu_completion.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -702,17 +702,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "21727095",
+   "rec": "25709546",
    "concepto": "21727094",
    "slug": "ghu-higgs-cannot-see",
    "titulo": "What the Higgs Potential Cannot See: Bulk Matter That Cannot Help Select a Boundary Condition (Part V)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-07-31",
+   "fecha": "2026-12-28",
    "pdf": "ghu_observability.pdf",
-   "md5": "5bc689a71571d7a5255671049140251a",
-   "pdf_url": "https://zenodo.org/records/21727095/files/ghu_observability.pdf?download=1",
+   "md5": "bf4b5660ae4f35fac82e6099673ee2f2",
+   "pdf_url": "https://zenodo.org/records/25709546/files/ghu_observability.pdf?download=1",
    "areas": [
     "physics",
     "proof"
@@ -725,17 +725,17 @@
    "serie": "ghu"
   },
   {
-   "rec": "21466369",
+   "rec": "25709557",
    "concepto": "21432627",
    "slug": "ghu-quark-generation",
    "titulo": "Three Gates to a Quark Generation: An Exact Criterion for Which SU(4) Representations Contain the Standard Model (Part II)",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-07-21",
+   "fecha": "2026-12-28",
    "pdf": "ghu_cell.pdf",
-   "md5": "b68f4ab49421a8cf9b7bd6f295db756a",
-   "pdf_url": "https://zenodo.org/records/21466369/files/ghu_cell.pdf?download=1",
+   "md5": "725919542f513825099f0340cc7ee430",
+   "pdf_url": "https://zenodo.org/records/25709557/files/ghu_cell.pdf?download=1",
    "areas": [
     "physics",
     "proof"
