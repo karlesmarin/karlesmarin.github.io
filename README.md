@@ -43,7 +43,7 @@
 
 | Date | Paper | Links |
 |---|---|---|
-| 2026-12-28 | 🪂 [How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y''=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4](https://karlesmarin.github.io/papers/airy-function/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25706087) |
+| 2026-12-28 | 🪂 [How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y''=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4](https://karlesmarin.github.io/papers/airy-function/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25706087) · [📘 blueprint](https://karlesmarin.github.io/blueprints/airy-function/) |
 | 2026-12-28 | 🎼 [When Separation Fails, a Canon Appears: One counting identity behind separation, synchronization, and symmetry-breaking in permutation groups, formalized in Lean 4 (Part I)](https://karlesmarin.github.io/papers/separation-canon/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25700423) · [📘 blueprint](https://karlesmarin.github.io/blueprints/separation-canon/) |
 | 2026-12-28 | 🕸️ [Counting Trees Without Listing Them: A Machine-Checked Proof of Kirchhoff's Matrix-Tree Theorem in Lean 4 (Part V)](https://karlesmarin.github.io/papers/matrix-tree/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25700422) · [📘 blueprint](https://karlesmarin.github.io/blueprints/matrix-tree/) |
 | 2026-12-28 | 🕸️ [Walks that Forget the Cycles: A Machine-Checked Bijection between Tree-Like Walks and Godsil's Path Tree in Lean 4 (Part III)](https://karlesmarin.github.io/papers/path-tree-walks/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25700421) · [📘 blueprint](https://karlesmarin.github.io/blueprints/path-tree-walks/) |
