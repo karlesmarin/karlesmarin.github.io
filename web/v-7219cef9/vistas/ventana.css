@@ -1,0 +1,42 @@
+/* la ventana flotante: centrada, con el blueprint visible detrás (como la de los blueprints publicados) */
+.velo {position: fixed; inset: 0; background: rgba(240, 244, 248, .55); backdrop-filter: blur(2px); z-index: 90}
+.ventana {position: fixed; inset: 6vh 7vw; z-index: 91; background: #fff; border: 1px solid #c9d3de; border-radius: 10px;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, .35); display: flex; flex-direction: column; overflow: hidden}
+.ventana header {background: linear-gradient(180deg, #f3f7fc, #dde7f3); border-bottom: 1px solid #b9c8da; padding: .55rem .9rem;
+  display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; gap: .9rem; align-items: center; font: 14px Arial, sans-serif}
+.ventana header b {grid-column: 2; grid-row: 1; font: 600 17px/1.2 "Cascadia Code", Consolas, Menlo, monospace; color: #163f6e;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.ventana header .fuera {grid-column: 1; grid-row: 1; justify-self: start; display: flex; gap: 1rem}
+.ventana header .fuera a {color: #1a4f8b; font-weight: 600; text-decoration: none}
+.ventana header .ventana-acciones {grid-column: 3; grid-row: 1; justify-self: end}
+.ventana header button {border: 0; background: #1a4f8b; color: #fff;
+  border-radius: 999px; padding: .15rem .7rem; cursor: pointer; font: inherit}
+.ventana .fichero {flex: 1; min-height: 0; display: flex; flex-direction: column}
+.ventana.lab {inset: 3vh 3vw}
+.marco-lab {flex: 1; min-height: 0; width: 100%; border: 0}
+.visor-fichero {flex: 1; min-height: 0; display: flex; flex-direction: column}
+.visor-fichero .herramientas {display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .4rem .7rem;
+  border-bottom: 1px solid #d5dee8; background: #f7f9fc; font: 13px Arial, sans-serif}
+.visor-fichero .ficha-fichero {margin-right: auto; color: #52637a}
+.visor-fichero button {border: 1px solid #c2cfde; background: #fff; color: #1a4f8b; border-radius: 6px; padding: .2rem .6rem;
+  cursor: pointer; font: inherit}
+.visor-fichero button:hover {border-color: #1a4f8b}
+.visor-fichero button[aria-pressed=true] {background: #1a4f8b; color: #fff}
+.visor-fichero .buscar {display: flex; align-items: center; gap: .25rem}
+.visor-fichero input {border: 1px solid #c2cfde; border-radius: 6px; padding: .22rem .5rem; font: inherit; width: 14rem}
+.visor-fichero output {min-width: 4.5rem; color: #52637a}
+.visor-fichero ol {flex: 1; overflow: auto; margin: 0; padding: .6rem 0 .6rem 4.4rem; line-height: 1.55;
+  font-family: "Cascadia Code", Consolas, Menlo, monospace; color: #1d2a3a}
+.visor-fichero li {white-space: pre; padding: 0 1rem 0 .6rem}
+.visor-fichero ol.envuelve li {white-space: pre-wrap; overflow-wrap: anywhere}
+.visor-fichero li::marker {color: #8595a8}
+.visor-fichero li.marcada {background: #fff1c2}
+.visor-fichero li.hallada {background: #e3eefc}
+.visor-fichero li.aqui {background: #bfd8fb}
+.visor-fichero .cla {color: #7b2d8e; font-weight: 600}
+.visor-fichero .com {color: #5f7a5f; font-style: italic}
+.visor-fichero .cad {color: #9a4d0f}
+.visor-fichero .num {color: #0b6e6e}
+.visor-fichero .ojo {color: #fff; background: #b3261e; border-radius: 3px}
+.ventana .aviso {margin: 1.5rem}
+@media (max-width: 700px) {.ventana {inset: 2vh 2vw} .ventana header b {font-size: 14px} .visor-fichero input {width: 9rem}}
