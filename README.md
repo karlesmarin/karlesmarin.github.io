@@ -111,7 +111,7 @@
 
 | Date | Paper | Links |
 |---|---|---|
-| 2026-12-28 | ⚛️ [A Centre-Charge Selection Rule for the Wilson-Line Potential: The Fundamental Domain of Gauge-Higgs Unification Is Representation-Dependent (Part III)](https://karlesmarin.github.io/papers/ghu-centre-charge/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25709563) |
+| 2026-12-28 | ⚛️ [A Centre-Charge Selection Rule for the Wilson-Line Potential: The Fundamental Domain of Gauge-Higgs Unification Is Representation-Dependent (Part III)](https://karlesmarin.github.io/papers/ghu-centre-charge/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25709563) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ghu-centre-charge/) |
 | 2026-12-28 | ⚛️ [Three Gates to a Quark Generation: An Exact Criterion for Which SU(4) Representations Contain the Standard Model (Part II)](https://karlesmarin.github.io/papers/ghu-quark-generation/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25709557) |
 | 2026-12-28 | ⚛️ [What the Higgs Potential Cannot See: Bulk Matter That Cannot Help Select a Boundary Condition (Part V)](https://karlesmarin.github.io/papers/ghu-higgs-cannot-see/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25709546) |
 | 2026-12-28 | ⚛️ [Anomaly- and Tadpole-Compatible Fermion Completion of Six-Dimensional SU(4) Gauge-Higgs Unification (Part I)](https://karlesmarin.github.io/papers/ghu-fermion-completion/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25709543) · [📘 blueprint](https://karlesmarin.github.io/blueprints/ghu-fermion-completion/) |
