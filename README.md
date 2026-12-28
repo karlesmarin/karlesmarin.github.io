@@ -137,6 +137,7 @@
 
 | Date | Paper | Links |
 |---|---|---|
+| 2026-12-28 | 🧠 [Universal Specialization-Coordination Structure in Language Model Training](https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25716184) |
 | 2026-12-28 | 📈 [Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study](https://karlesmarin.github.io/papers/inter-layer-alignment-re-rise-predicts-grokking-in/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25715749) |
 | 2026-12-28 | 📡 [Certified Short-Cycle Counts for the IEEE 802.11n (WiFi) LDPC Codes](https://karlesmarin.github.io/papers/certified-short-cycle-counts-for-the-ieee-802-11n-wifi-ldpc/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25714291) |
 | 2026-12-27 | 🤖 [Predicting How Transformers Attend, Part II: A Six-Axis Decomposition with the Learned Imprint ν = -1/(2π), Sink-Dominated Precision Boundaries, Bimodal Phase Structure, and Honest Revisions](https://karlesmarin.github.io/papers/transformers-attend-II/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25678398) · [📘 blueprint](https://karlesmarin.github.io/blueprints/transformers-attend-II/) |
@@ -145,7 +146,6 @@
 | 2026-07-10 | 🤖 [A Machine-Checked Backbone for the Thermodynamic Attention Framework: Lean/Mathlib Identities, Zero Sorries, and the Errata the Prover Caught](https://karlesmarin.github.io/papers/attention-lean-backbone/) | [🔗 DOI](https://doi.org/10.5281/zenodo.21299266) · [📘 blueprint](https://karlesmarin.github.io/blueprints/attention-lean-backbone/) |
 | 2026-07-10 | 🤖 [Predicting How Transformers Attend, Part III: From Attention to Residual Computation — Separating Transport, Writing, and Commitment](https://karlesmarin.github.io/papers/transformers-attend-III/) | [🔗 DOI](https://doi.org/10.5281/zenodo.21288264) · [📘 blueprint](https://karlesmarin.github.io/blueprints/transformers-attend-III/) |
 | 2026-05-02 | 📄 [Erratum: Predicting How Transformers Attend §5.2 Theorem 5.2 — Heat capacity coefficient at γ=1](https://karlesmarin.github.io/papers/erratum-predicting-how-transformers-attend-5-2-theorem-5-2/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19986818) |
-| 2026-03-24 | 🧠 [Universal Specialization-Coordination Structure in Language Model Training](https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19199838) |
 
 </details>
 

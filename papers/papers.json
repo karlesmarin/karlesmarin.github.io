@@ -1812,17 +1812,17 @@
    "serie": "music"
   },
   {
-   "rec": "19199838",
+   "rec": "25716184",
    "concepto": "19199837",
    "slug": "universal-specialization-coordination-structure-in-language",
    "titulo": "Universal Specialization-Coordination Structure in Language Model Training",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-03-24",
+   "fecha": "2026-12-28",
    "pdf": "main.pdf",
-   "md5": "a198c1414a81d886e181822aa8286f09",
-   "pdf_url": "https://zenodo.org/records/19199838/files/main.pdf?download=1",
+   "md5": "7b3ca0d4caa276f24322d10b83d6095a",
+   "pdf_url": "https://zenodo.org/records/25716184/files/main.pdf?download=1",
    "areas": [
     "computing"
    ],

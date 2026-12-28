@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Universal Specialization-Coordination Structure in Language Model Training</title>
-<meta name="description" content="We report a universal organizational structure governing how transformer language models train: outer layers specialize while inner layers coordinate, and this reorganization follows a strict temporal order that precedes any measurable change in model performance. Across Pythia-70M, 160M, and 410M …">
+<meta name="description" content="We report a universal organizational structure governing how transformer language models train: outer layers specialize while inner layers coordinate, and in Pythia-70M an informational signal peaks before any measurable change in model performance. Across Pythia-70M, 160M, and 410M (6, 12, and 24 …">
 <link rel="canonical" href="https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/">
 <meta name="citation_title" content="Universal Specialization-Coordination Structure in Language Model Training">
 <meta name="citation_author" content="Carles Marín Muñoz">
-<meta name="citation_publication_date" content="2026/03/24">
-<meta name="citation_online_date" content="2026/03/24">
-<meta name="citation_pdf_url" content="https://zenodo.org/records/19199838/files/main.pdf?download=1">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_online_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25716184/files/main.pdf?download=1">
 <meta name="citation_abstract_html_url" content="https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/">
-<meta name="citation_doi" content="10.5281/zenodo.19199838">
+<meta name="citation_doi" content="10.5281/zenodo.25716184">
 <meta name="citation_publisher" content="Zenodo">
 <meta name="citation_technical_report_institution" content="Zenodo">
-<meta name="citation_technical_report_number" content="10.5281/zenodo.19199838">
+<meta name="citation_technical_report_number" content="10.5281/zenodo.25716184">
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="transformer; CKA; grokking; scaling law; coordination zone; Markov blanket; information bottleneck; mechanistic interpretability; free energy principle; layer specialization">
 <meta name="DC.title" content="Universal Specialization-Coordination Structure in Language Model Training">
 <meta name="DC.creator" content="Carles Marín Muñoz">
-<meta name="DC.identifier" content="doi:10.5281/zenodo.19199838">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.25716184">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Universal Specialization-Coordination Structure in Language Model Training">
 <meta property="og:url" content="https://karlesmarin.github.io/papers/universal-specialization-coordination-structure-in-language/">
@@ -49,38 +49,38 @@
     <p class="area"><span class="area-emoji"><svg class="ai" viewBox="0 0 24 24" role="img" aria-label="Computing · AI-LLM" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="1"><rect x="3.0" y="3.0" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="6.7" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="6.7" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="10.4" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="10.4" width="3.1" height="3.1" rx=".5" /><rect x="10.4" y="10.4" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="14.1" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="14.1" width="3.1" height="3.1" rx=".5" /><rect x="10.4" y="14.1" width="3.1" height="3.1" rx=".5" /><rect x="14.1" y="14.1" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/><rect x="3.0" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="6.7" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="10.4" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="14.1" y="17.8" width="3.1" height="3.1" rx=".5" /><rect x="17.8" y="17.8" width="3.1" height="3.1" rx=".5" fill="currentColor" fill-opacity=".55"/></g></svg></span>Computing · AI-LLM</p>
     <h1>Universal Specialization-Coordination Structure in Language Model Training</h1>
     <p class="authors">Carles Marín Muñoz</p>
-    <p class="facts"><time datetime="2026-03-24">2026-03-24</time><span></span><span>DOI <a href="https://doi.org/10.5281/zenodo.19199838">10.5281/zenodo.19199838</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
+    <p class="facts"><time datetime="2026-12-28">2026-12-28</time><span>Version 2</span><span>DOI <a href="https://doi.org/10.5281/zenodo.25716184">10.5281/zenodo.25716184</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span></p>
     <p class="tags"><span class="tag" style="--h:268"><span class="te" aria-hidden="true">🤖</span> Transformers &amp; LLM</span></p>
-    <nav class="pills" aria-label="Links"><a class="pill pill-pdf boton-casa" href="leer/" title="PDF on Zenodo, 955 kB" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi boton-casa" href="https://doi.org/10.5281/zenodo.19199838" rel="noopener" title="10.5281/zenodo.19199838"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo boton-casa" href="https://zenodo.org/records/19199838" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a></nav>
+    <nav class="pills" aria-label="Links"><a class="pill pill-pdf boton-casa" href="leer/" title="PDF on Zenodo, 1.2 MB" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>PDF</a><a class="pill pill-doi boton-casa" href="https://doi.org/10.5281/zenodo.25716184" rel="noopener" title="10.5281/zenodo.25716184"><span class="pi" aria-hidden="true">🔗</span>DOI</a><a class="pill pill-zenodo boton-casa" href="https://zenodo.org/records/25716184" rel="noopener"><span class="pi" aria-hidden="true">🗄️</span>Zenodo</a></nav>
   </div>
 </header>
 <main class="paper-main">
   <section id="abstract" class="abstract">
     <h2>Abstract</h2>
-    <p>  We report a universal organizational structure governing how transformer<br>  language models train: outer layers specialize while inner layers coordinate,<br>  and this reorganization follows a strict temporal order that precedes any<br>  measurable change in model performance.</p>
-<p>  Across Pythia-70M, 160M, and 410M (6, 12, and 24 layers; 35 checkpoints<br>  each, up to step 143K), we show: (1) outer layer pairs develop increasingly<br>  distinct representations as capabilities emerge (inter-layer CKA falls<br>  monotonically, r = −0.93 to −0.96 with LAMBADA accuracy); (2) inner layer<br>  pairs converge to CKA ≈ 1.0, forming a permanent coordination zone whose<br>  fractional depth scales as 1−2/N (33% → 58% → 67% for N = 6, 12, 24);<br>  (3) an informational leading indicator Ob = I(X;Y)/H(Y), estimated via<br>  Gaussian MI with PCA reduction, peaks 500–1000 steps before the CKA<br>  transition, which precedes benchmark improvement — establishing the temporal<br>  chain Ob-peak → CKA reorganization → capability.</p>
-<p>  This same chain was previously observed in 2-layer transformers during<br>  grokking on modular arithmetic [Marín, 2026]. Its replication in large<br>  language models suggests it is a fundamental property of transformer<br>  training, not an artifact of small-scale tasks.</p>
-<p>  Practical implication: Ob provides a leading diagnostic for capability<br>  emergence that requires no benchmarks, no knowledge of the learned<br>  algorithm, and only forward passes through the model. A 72-configuration<br>  hyperparameter sweep (6 values of β2, 6 warmup fractions, 2 learning rates)<br>  confirms that the filter based on early Ob onset correctly identifies all 5<br>  non-grokking configurations (5/5, 100% precision) before 5% of the training<br>  budget is spent.</p>
+    <p>  We report a universal organizational structure governing how transformer<br>  language models train: outer layers specialize while inner layers coordinate,<br>  and in Pythia-70M an informational signal peaks before any<br>  measurable change in model performance.</p>
+<p>  Across Pythia-70M, 160M, and 410M (6, 12, and 24 layers; 35 checkpoints<br>  each, up to step 143K), we show: (1) outer layer pairs develop increasingly<br>  distinct representations as capabilities emerge (inter-layer CKA falls<br>  monotonically, r = −0.93 to −0.96 with LAMBADA accuracy); (2) inner layer<br>  pairs converge to CKA ≈ 1.0, forming a permanent coordination zone whose<br>  fraction grows with depth (33% → 58% → 71% for N = 6, 12, 24);<br>  (3) in Pythia-70M, an informational indicator Ô = I(X;Y)/H(Y), estimated via<br>  Gaussian MI with PCA reduction, peaks in the middle layers at step 64,<br>  before LAMBADA accuracy first rises (step 1000) and before the inner-layer CKA<br>  locks (steps 2000–4000); the CKA lock and the main LAMBADA jump (step 2000)<br>  are not strictly ordered.</p>
+<p>  The chain Ô-peak → CKA reorganization → capability was previously observed<br>  in 2-layer transformers during grokking on modular arithmetic [Marín, 2026];<br>  in Pythia-70M its first step, the early Ô peak, is observed, and the order of<br>  the other two is not strict.</p>
+<p>  Practical implication: Ô provides a leading diagnostic for capability<br>  emergence that requires no benchmarks, no knowledge of the learned<br>  algorithm, and only forward passes through the model. A 72-configuration<br>  hyperparameter sweep (6 values of β2, 6 warmup fractions, 2 learning rates)<br>  confirms that the filter based on early Ô onset flags all 6<br>  non-grokking configurations before 5% of the training budget is spent;<br>  it also flags 16 of the 66 runs that grokked.</p><p><strong>Changes in version 2.</strong> v2: corrects the coordination-zone scaling (the expression 1 − 2/N does not fit the measured fractions; the 410M zone has 17 of 24 pairs, 71 %, not 16; one specialized pair on the output side, not two per side), restricts the temporal chain to Pythia-70M and states its steps from the checkpoints (Ô peaks at step 64; LAMBADA first rises at step 1000, before the CKA lock at 2000–4000, so the order of the last two is not strict), corrects the hyperparameter filter (6 failures, all flagged, and 16 of the 66 grokking runs also flagged), and fixes minor points (N defined in T_thr; the τ_rr formula is not tested by this sweep; Γ_core defined; output-layer CKA not monotonic; Friston et al. 2017; no repository link). The companion note gets the same two corrections: the scaling law fits the fraction of all adjacent-layer pairs with final CKA &gt; 0.95, and the temporal ordering is stated for Pythia-70M only and is not strict.</p><p>Blueprint: <a href="https://karlesmarin.github.io/blueprints/specialization-coordination/" rel="noopener">karlesmarin.github.io/blueprints/specialization-coordination</a>.</p>
   </section>
   <section class="fulltext">
     <h2>Full text</h2>
-    <p class="pills"><a class="pill pill-pdf big boton-casa" href="leer/" target="_blank" rel="noopener" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>Read the PDF (955 kB)</a><a class="pill pill-dl boton-casa" href="https://zenodo.org/records/19199838/files/main.pdf?download=1" download type="application/pdf" rel="noopener"><span class="pi" aria-hidden="true">⬇</span>Download PDF (955 kB)</a></p>
+    <p class="pills"><a class="pill pill-pdf big boton-casa" href="leer/" target="_blank" rel="noopener" data-es="leer/es/"><span class="pi" aria-hidden="true">📕</span>Read the PDF (1.2 MB)</a><a class="pill pill-dl boton-casa" href="https://zenodo.org/records/25716184/files/main.pdf?download=1" download type="application/pdf" rel="noopener"><span class="pi" aria-hidden="true">⬇</span>Download PDF (1.2 MB)</a></p>
     <p class="note">The PDF is served by Zenodo.</p>
   </section>
   <section class="cite">
     <h2>Cite</h2>
-    <p>Carles Marín Muñoz, Universal Specialization-Coordination Structure in Language Model Training. Zenodo, 2026. doi:10.5281/zenodo.19199838</p>
+    <p>Carles Marín Muñoz, Universal Specialization-Coordination Structure in Language Model Training. Zenodo, 2026. doi:10.5281/zenodo.25716184</p>
     <details><summary>BibTeX</summary><pre>@misc{Carles2026universal,
   author    = {Carles Marín Muñoz},
   title     = {Universal Specialization-Coordination Structure in Language Model Training},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.19199838},
-  url       = {https://doi.org/10.5281/zenodo.19199838}
+  doi       = {10.5281/zenodo.25716184},
+  url       = {https://doi.org/10.5281/zenodo.25716184}
 }</pre></details>
   </section>
-  <nav class="pager" aria-label="More papers"><a class="pager-prev" href="../erratum-predicting-how-transformers-attend-5-2-theorem-5-2/" rel="prev"><span class="pager-dir">← Previous paper</span><span class="pager-title">Erratum: Predicting How Transformers Attend §5.2 Theorem 5.2 — Heat capacity coefficient at γ=1</span></a><a class="pager-all" href="../">All papers</a></nav>
+  <nav class="pager" aria-label="More papers"><a class="pager-prev" href="../self-similar-blowup/" rel="prev"><span class="pager-dir">← Previous paper</span><span class="pager-title">Instability order and the selection mechanism of self-similar blowup in the Sabra shell model, and a family-type dichotomy of blowup universality</span></a><a class="pager-all" href="../">All papers</a><a class="pager-next" href="../inter-layer-alignment-re-rise-predicts-grokking-in/" rel="next"><span class="pager-dir">Next paper →</span><span class="pager-title">Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study</span></a></nav>
 </main>
-<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/19199838">Zenodo</a></p></footer>
+<footer class="foot"><p><img class="mark" src="../assets/diamante.svg" width="22" height="22" alt=""> <a href="../">All papers</a> · <a href="https://karlesmarin.github.io/blueprints/">Atlas of blueprints</a> · Record on <a href="https://zenodo.org/records/25716184">Zenodo</a></p></footer>
 </body>
 </html>
