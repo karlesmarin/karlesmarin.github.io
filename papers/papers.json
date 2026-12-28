@@ -204,17 +204,17 @@
    "serie": "real-roots-lean"
   },
   {
-   "rec": "20649056",
+   "rec": "25714291",
    "concepto": "20649055",
    "slug": "certified-short-cycle-counts-for-the-ieee-802-11n-wifi-ldpc",
    "titulo": "Certified Short-Cycle Counts for the IEEE 802.11n (WiFi) LDPC Codes",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-06-11",
+   "fecha": "2026-12-28",
    "pdf": "ldpc-census.pdf",
-   "md5": "df92f3283643086c6349aba651443085",
-   "pdf_url": "https://zenodo.org/records/20649056/files/ldpc-census.pdf?download=1",
+   "md5": "ad7a7be613d6b72b038f228e855e017b",
+   "pdf_url": "https://zenodo.org/records/25714291/files/ldpc-census.pdf?download=1",
    "areas": [
     "computing",
     "mathematics",
@@ -863,17 +863,17 @@
    "serie": ""
   },
   {
-   "rec": "19194911",
+   "rec": "25715749",
    "concepto": "19177450",
    "slug": "inter-layer-alignment-re-rise-predicts-grokking-in",
    "titulo": "Inter-Layer Alignment Re-Rise Predicts Grokking in Transformers: A Pilot Study",
    "autores": [
     "Carles Marín Muñoz"
    ],
-   "fecha": "2026-03-23",
+   "fecha": "2026-12-28",
    "pdf": "main.pdf",
-   "md5": "fb995e81efd2deaef935f0a19d813fd0",
-   "pdf_url": "https://zenodo.org/records/19194911/files/main.pdf?download=1",
+   "md5": "13de9360d3c45e9c3e3d2c589f535d04",
+   "pdf_url": "https://zenodo.org/records/25715749/files/main.pdf?download=1",
    "areas": [
     "computing"
    ],
