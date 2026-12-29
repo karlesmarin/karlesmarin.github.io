@@ -1,0 +1,214 @@
+<!-- La vista «Investigación». Solo forma: la rellena programas/vista-investigacion.js con datos/<paper>/investigacion.json -->
+<template id="investigacion">
+  <div class="vista-investigacion">
+    <div class="con-ayuda" tabindex="0" aria-describedby="investigacion-ayuda">
+      <h1>🔬 Research</h1>
+      <span class="ayuda-marca" aria-hidden="true">i</span>
+      <div class="ayuda texto" role="tooltip" id="investigacion-ayuda"><p data-tramos="entrada"></p></div>
+    </div>
+    <p class="investigacion-paper" data-texto="titulo"></p>
+    <div data-hueco="filtro"></div>
+    <div data-hueco="apartados"></div>
+  </div>
+</template>
+
+<!-- lo de una pestaña (sus botones de filtro o sus apartados): se enseña o se esconde entero -->
+<template id="investigacion-parte"><div></div></template>
+
+<template id="investigacion-apartado">
+  <section class="tarjeta" data-atrib="id:id">
+    <h2 data-texto="titulo" data-info-de="ayuda"></h2>
+    <div data-hueco="fichas"></div>
+  </section>
+</template>
+
+<template id="investigacion-ficha">
+  <article class="ficha-casa investigacion-ficha" data-atrib="id:id, data-estado:estado">
+    <h3><span data-hueco="estado"></span> <span data-texto="titulo"></span></h3>
+    <div class="texto">
+      <div data-bloques="cuerpo"></div>
+      <dl class="investigacion-idea">
+        <div data-si="origen"><dt>Origin</dt><dd data-tramos="origen"></dd></div>
+        <div data-si="motivo"><dt>Why</dt><dd data-tramos="motivo"></dd></div>
+        <div data-si="retomar"><dt>To resume</dt><dd data-tramos="retomar"></dd></div>
+      </dl>
+      <ul data-si="resultados" data-lista="resultados:portada-principal"></ul>
+      <p class="investigacion-programa" data-si="programa">💻 <code data-texto="programa"></code></p>
+    </div>
+  </article>
+</template>
+
+<template id="investigacion-estado"><span class="investigacion-estado" data-atrib="data-estado:clave, title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></span></template>
+
+<!-- La pestaña «Lean» de Investigación: un resultado formalizado por ficha y, al final, lo que no lo está. Datos: datos/<paper>/verificacion.json
+     (blueprints_web.verificacion, de la caja «Evidence and scope» de cada resultado). programas/vista-investigacion.js -->
+<template id="investigacion-lean">
+  <div class="investigacion-verificacion">
+    <p class="investigacion-cruces-entrada">Each result with a Lean statement: the declarations, their file and line at a fixed commit, the part of the statement they cover and the axioms they use. At the end, the results that are not formalized.</p>
+    <div data-lista="lean:investigacion-lean-ficha"></div>
+    <section class="tarjeta investigacion-sin" data-si="sin">
+      <h2 data-info="The results of this paper with no Lean statement in this version, and what supports them instead">Not formalized</h2>
+      <ul data-lista="sin:investigacion-sin-formalizar"></ul>
+    </section>
+  </div>
+</template>
+
+<template id="investigacion-lean-ficha">
+  <section class="ficha-casa investigacion-lean" data-atrib="id:ancla, data-alcance:alcance">
+    <h3><a data-atrib="href:enlace" data-texto="nombre"></a><span data-si="titulo"> · <span data-tramos="titulo"></span></span></h3>
+    <p><span class="investigacion-alcance" data-atrib="data-alcance:alcance" data-texto="etiqueta"></span></p>
+    <div class="texto">
+      <p data-si="cubre" data-tramos="cubre"></p>
+      <ul class="investigacion-decl" data-lista="decl:investigacion-lean-decl"></ul>
+    </div>
+  </section>
+</template>
+
+<template id="investigacion-lean-decl">
+  <li>
+    <p><a data-si="atlas" data-atrib="href:atlas"><code data-texto="nombre"></code></a><code data-si="sinAtlas" data-texto="nombre"></code></p>
+    <dl class="investigacion-idea">
+      <div data-si="modulo"><dt>Module</dt><dd><code data-texto="modulo"></code><span data-si="linea"> · L<span data-texto="linea"></span></span><span data-si="lean"> · <span data-texto="lean"></span></span></dd></div>
+      <div data-si="url"><dt>Fixed commit</dt><dd><a data-atrib="href:url"><code data-texto="corto"></code> ↗</a></dd></div>
+      <div data-si="que"><dt>What it proves</dt><dd data-tramos="que"></dd></div>
+      <div data-si="estandar"><dt>Axioms</dt><dd>Only the standard ones: <span data-texto="axiomas"></span></dd></div>
+      <div data-si="otros"><dt>Axioms</dt><dd data-texto="otros"></dd></div>
+    </dl>
+  </li>
+</template>
+
+<template id="investigacion-sin-formalizar">
+  <li><a data-atrib="href:enlace" data-texto="nombre"></a><span data-si="titulo"> · <span data-tramos="titulo"></span></span><span data-si="motivo">: <span data-tramos="motivo"></span></span></li>
+</template>
+
+<!-- La pestaña «Programs» de Investigación: un programa del suplemento por ficha. Datos: datos/<paper>/verificacion.json (blueprints_web.verificacion,
+     de la ficha de excovery.suplemento, su ZIP y su caché). programas/vista-investigacion.js -->
+<template id="investigacion-programas">
+  <div class="investigacion-verificacion">
+    <p class="investigacion-cruces-entrada">The programs of the supplement. Each one runs with the standard Python; the expected output is the last line it prints, and the time is that of the run recorded when the supplement was built.</p>
+    <p class="cruces-pie">Supplement: <a data-si="zenodo" data-atrib="href:zenodo"><code data-texto="zip"></code> ↗</a><code data-si="sinZenodo" data-texto="zip"></code> · SHA-256 <code data-texto="sha256"></code></p>
+    <div data-lista="programas:investigacion-programa-ficha"></div>
+  </div>
+</template>
+
+<template id="investigacion-programa-ficha">
+  <section class="ficha-casa investigacion-prog" data-atrib="id:ancla">
+    <h3><code data-texto="fichero"></code></h3>
+    <div class="texto">
+      <p data-texto="calcula"></p>
+      <dl class="investigacion-idea">
+        <div data-si="donde"><dt>In the paper</dt><dd data-texto="donde"></dd></div>
+        <div><dt>Command</dt><dd><code data-texto="orden"></code></dd></div>
+        <div><dt>Expected output</dt><dd><code data-texto="salida"></code></dd></div>
+        <div><dt>Exit code</dt><dd data-texto="codigo"></dd></div>
+        <div><dt>Time</dt><dd><span data-texto="segundos"></span> s</dd></div>
+        <div><dt>SHA-256</dt><dd><code data-texto="sha256"></code></dd></div>
+      </dl>
+    </div>
+  </section>
+</template>
+
+<!-- La pestaña «Crossings» de Investigación: por cada rama, los otros papers que la comparten y lo que tienen abierto. programas/vista-investigacion.js -->
+<template id="investigacion-cruces">
+  <div class="cruces investigacion-cruces">
+    <p class="investigacion-cruces-entrada">The branches this paper meets, the papers that share them and what those leave open. A shared branch is a lead to check, not a result.</p>
+    <div data-lista="suyas:investigacion-cruce"></div>
+  </div>
+</template>
+
+<template id="investigacion-cruce">
+  <section class="ficha-casa cruces-ficha" data-atrib="data-tono:tono, id:ancla">
+    <h3 data-texto="nombre"></h3>
+    <div class="texto"><p data-tramos="texto"></p></div>
+    <div data-lista="otros:investigacion-cruce-otro"></div>
+    <p class="cruces-pie" data-si="solo">No other paper meets this branch yet.</p>
+  </section>
+</template>
+
+<template id="investigacion-cruce-otro">
+  <details class="plegable-casa rama-otro">
+    <summary title="What that paper shares with this branch, and what it leaves open"><span class="punta-casa" aria-hidden="true">›</span> <span data-texto="titulo"></span></summary>
+    <div class="texto"><p data-tramos="texto"></p></div>
+    <div data-si="abiertas"><p class="rama-otros"><b>What it leaves open</b></p><ul class="cruce-abiertas" data-lista="abiertas:cruce-abierta"></ul></div>
+    <p class="cruces-pie"><a data-atrib="href:investigacion">Open its research</a></p>
+  </details>
+</template>
+
+<template id="cruce-abierta"><li data-texto="titulo"></li></template>
+
+<!-- La pestaña «Formulas» de Investigación: una fórmula del paper por ficha y, dentro, las fórmulas con las que se une. Datos: datos/formulas.json
+     (blueprints_web.cruces_formulas, de excovery.formulario). programas/vista-investigacion.js -->
+<template id="investigacion-formulas">
+  <div class="cruces investigacion-cruces">
+    <p class="investigacion-cruces-entrada">The formulas of this paper that join another formula, in their shortest form. Each join says how one leads to the other and on which cases a program checked it. Those cases support the join; they do not replace a proof.</p>
+    <div data-lista="formulas:investigacion-formula"></div>
+  </div>
+</template>
+
+<template id="investigacion-formula">
+  <section class="ficha-casa cruces-ficha investigacion-formula" data-atrib="id:ancla">
+    <h3><span data-texto="nombre"></span> <span class="formula-origen" data-texto="origen"></span></h3>
+    <p class="formula-caja" data-texto="latex"></p>
+    <p class="formula-llano" data-texto="llano"></p>
+    <p class="formula-alcance" data-si="vale">Valid for <span data-texto="vale"></span></p>
+    <p class="formula-alcance" data-si="falla">Limit: <span data-texto="falla"></span></p>
+    <div class="formula-grupo" data-si="nuestras"><h4 data-info="Formulas of our own papers that join this one">With our papers</h4><div data-lista="nuestras:investigacion-formula-union"></div></div>
+    <div class="formula-grupo" data-si="ajenas"><h4 data-info="Formulas published by other authors that join this one; each names its source">With other authors</h4><div data-lista="ajenas:investigacion-formula-union"></div></div>
+  </section>
+</template>
+
+<template id="investigacion-formula-union">
+  <div class="formula-union" data-atrib="data-tipo:tipo">
+    <p class="formula-paso"><span class="investigacion-estado" data-atrib="title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></span> <b data-texto="nombre"></b> <span class="formula-origen" data-texto="origen"></span></p>
+    <p class="formula-caja" data-texto="latex"></p>
+    <p class="formula-llano" data-texto="llano"></p>
+    <p class="formula-alcance" data-si="vale">Valid for <span data-texto="vale"></span></p>
+    <p class="formula-alcance" data-si="falla">Limit: <span data-texto="falla"></span></p>
+    <dl class="investigacion-idea">
+      <div><dt>How</dt><dd data-texto="como"></dd></div>
+      <div><dt>Checked</dt><dd data-texto="medida"></dd></div>
+      <div data-si="enlace"><dt>Source</dt><dd><a data-atrib="href:enlace" data-texto="titulo"></a></dd></div>
+      <div data-si="fuente"><dt>Source</dt><dd data-texto="fuente"></dd></div>
+    </dl>
+  </div>
+</template>
+
+<!-- La pestaña «References» de Investigación: el bloque general de vistas/bloque-cruces.html. programas/citas-obras.js -->
+<template id="investigacion-citas">
+  <div class="investigacion-citas">
+    <p class="investigacion-cruces-entrada">Each line joins a result, or the text of a section, with a work it cites. Choose one of them to read the sentences where it is cited; the citation opens the work at its exact point.</p>
+    <div data-hueco="grafo"></div>
+  </div>
+</template>
+
+<!-- La pestaña «Our papers» de Investigación: un paper por ficha; si se citan y dónde, qué nexos comparten y qué deja abierto. programas/vista-investigacion.js -->
+<template id="investigacion-papers">
+  <div class="cruces investigacion-cruces">
+    <p class="investigacion-cruces-entrada">Our papers connected with this one, because one cites the other or because they share a branch. First, the ones that cite each other.</p>
+    <div data-lista="papers:investigacion-paper"></div>
+  </div>
+</template>
+
+<template id="investigacion-paper">
+  <section class="ficha-casa cruces-ficha" data-atrib="id:ancla">
+    <h3 data-texto="titulo"></h3>
+    <div data-lista="cita:investigacion-paper-cita"></div>
+    <div data-lista="citado:investigacion-paper-citado"></div>
+    <div data-si="hayNexos"><p class="rama-otros"><b>Connections in common</b></p><div data-lista="nexos:investigacion-paper-nexo"></div></div>
+    <details class="plegable-casa rama-otro" data-si="hayAbiertas">
+      <summary title="Open questions and conjectures of that paper"><span class="punta-casa" aria-hidden="true">›</span> <span>What it leaves open</span></summary>
+      <ul class="cruce-abiertas" data-lista="abiertas:cruce-abierta"></ul>
+    </details>
+    <p class="cruces-pie"><a data-si="blueprint" data-atrib="href:blueprint">Open its blueprint</a> <span data-si="blueprint">·</span> <a data-si="investigacion" data-atrib="href:investigacion">Open its research</a><a data-si="pagina" data-atrib="href:pagina">Open its page</a></p>
+  </section>
+</template>
+
+<template id="investigacion-paper-cita"><p class="cruces-propio"><b>This paper cites it</b><span data-si="puntos">: <span data-texto="puntos"></span></span></p></template>
+<template id="investigacion-paper-citado"><p class="cruces-propio"><b>It cites this paper</b><span data-si="puntos">: <span data-texto="puntos"></span></span></p></template>
+
+<template id="investigacion-paper-nexo">
+  <details class="plegable-casa rama-otro">
+    <summary title="What that paper shares with this branch"><span class="punta-casa" aria-hidden="true">›</span> <span data-texto="nombre"></span></summary>
+    <div class="texto"><p data-tramos="texto"></p></div>
+  </details>
+</template>
