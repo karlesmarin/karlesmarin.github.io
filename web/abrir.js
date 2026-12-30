@@ -2,7 +2,7 @@
 // prueban páginas en Python; ninguno abre el programa común en el navegador. Aquí está, una sola vez, lo que repetía cada página de entrada.
 // Se publica en web/abrir.js. Una página solo dice qué quiere:
 //   <script type="module" src="/web/abrir.js" data-paper="ghu-x" data-vista="mapa"></script>
-// data-que="lab" abre el laboratorio; data-que="atlas" viste la portada de todos los blueprints, que ya está escrita en su página; data-que="inicio" y "papers" ponen el idioma en la portada del sitio y en las páginas de artículos. Sin data-paper, el paper va en la dirección (?p=).
+// data-que="lab" abre el laboratorio; data-que="taller", el taller de fórmulas, con los datos que lleva la página en su propia carpeta (su repositorio); data-que="atlas" viste la portada de todos los blueprints, que ya está escrita en su página; data-que="inicio" y "papers" ponen el idioma en la portada del sitio y en las páginas de artículos. Sin data-paper, el paper va en la dirección (?p=).
 const {paper, vista, que} = document.querySelector('script[src*="abrir.js"]').dataset;
 const datos = new URL('datos/', import.meta.url).href;
 
@@ -20,6 +20,7 @@ else {
     const casa = new URL(`${(await r.text()).trim()}/`, import.meta.url);
     if (que === 'lab') await (await import(new URL('lab.js', casa))).montarLab({datos, paper});
     else if (que === 'inicio' || que === 'papers') await (await import(new URL('inicio.js', casa))).montarInicio({datos, que});
+    else if (que === 'taller') await (await import(new URL('taller.js', casa))).montarTaller({datos: new URL('datos/', location.href).href});
     else if (que === 'atlas') await (await import(new URL('atlas.js', casa))).montarAtlas({datos});
     else await (await import(new URL('blueprint.js', casa))).montar({datos, paper, vista});
     sessionStorage.removeItem('abrir-otra-vez');

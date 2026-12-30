@@ -1,0 +1,56 @@
+{
+  "formulas": {
+    "signo": "∑",
+    "titulo": "Fórmulas",
+    "para": "Las fórmulas de este artículo: las que él enuncia, cómo se unen con otras y un dibujo de esas uniones.",
+    "vista": "investigacion",
+    "donde": ".bloque-vistas",
+    "mandos": [
+      {"sel": ".bloque-lengueta[data-ficha]", "que": "Cambiar de apartado", "como": "Estas pestañas pasan por resultados, Lean, conexiones, fórmulas, nuestros artículos y referencias."},
+      {"sel": "[data-modo=principales]", "que": "Leer las fórmulas principales", "como": "Las fórmulas tal como las enuncia el artículo."},
+      {"sel": "[data-modo=fichas]", "que": "Leer cada fórmula unida", "como": "Una ficha por fórmula: qué dice con palabras, dónde vale, dónde deja de valer y de dónde sale."},
+      {"sel": "[data-modo=grafo]", "que": "Ver cómo se unen", "como": "Las mismas fórmulas en un solo dibujo."},
+      {"sel": ".grafo-clase", "que": "Elegir la clase de unión", "como": "En el grafo, cada botón enciende o apaga una clase de conexión."},
+      {"sel": ".grafo-nodo", "que": "Abrir una fórmula desde el grafo", "como": "Púlsala: su ficha y todas sus uniones salen debajo del dibujo."},
+      {"sel": ".visor-dibujo [data-hacer=mas]", "que": "Acercar", "como": "Agranda el dibujo. Ctrl y la rueda hacen lo mismo."},
+      {"sel": ".visor-dibujo [data-hacer=menos]", "que": "Alejar", "como": "Lo hace más pequeño."},
+      {"sel": ".visor-dibujo [data-hacer=todo]", "que": "Encajar el dibujo", "como": "Vuelve a enseñar el dibujo entero."},
+      {"sel": ".visor-dibujo [data-hacer=pantalla]", "que": "Pantalla completa", "como": "El dibujo ocupa toda la pantalla. Esc para salir."},
+      {"sel": ".visor-dibujo [data-hacer=bajar]", "que": "Bajar como SVG", "como": "Guarda el dibujo como imagen que no pierde calidad a ningún tamaño."},
+      {"sel": ".visor-dibujo [data-hacer=imprimir]", "que": "Imprimir el dibujo", "como": "Lo imprime en una hoja, o lo guarda en PDF."}
+    ],
+    "pasos": [
+      {"sel": "[data-modo=principales]", "pulsa": true, "que": "Empieza aquí", "como": "Estas son las fórmulas que enuncia el artículo."},
+      {"sel": "[data-modo=fichas]", "pulsa": true, "que": "Luego el detalle", "como": "Cada fórmula unida tiene una ficha con lo que significa, su alcance y su fuente."},
+      {"sel": "[data-modo=grafo]", "pulsa": true, "que": "Ahora el dibujo", "como": "Te he abierto el grafo."},
+      {"sel": ".grafo-clases", "que": "Filtra las uniones", "como": "Apaga una clase de conexión para ver mejor las demás."},
+      {"sel": ".grafo-dibujo", "que": "Pulsa una fórmula", "como": "Debajo sale su ficha, con cada unión y cómo se comprobó."}
+    ]
+  },
+  "lab": {
+    "signo": "🧪",
+    "titulo": "Laboratorio",
+    "para": "Cambia los valores de una construcción del artículo y vuelve a calcularla en tu navegador.",
+    "vista": "lab",
+    "donde": ".lab-escena:not([hidden])",
+    "solo_presentes": true,
+    "mandos": [
+      {"sel": ".lab-variables input[data-name], .lab-variables select[data-name]", "que": "Cambiar un valor", "como": "Escribe el valor que quieras y pulsa Calcular."},
+      {"sel": ".lab-paso", "que": "Subir o bajar un valor", "como": "Las dos flechas cambian el número de uno en uno."},
+      {"sel": ".lm-run", "que": "Calcular", "como": "El programa vuelve a ejecutarse en tu navegador con los valores que ves."},
+      {"sel": ".lm-dice", "que": "Probar valores al azar", "como": "Pone valores al azar y los calcula."},
+      {"sel": ".lab-romper", "que": "Intentar romperlo", "como": "Calcula muchos casos al azar buscando uno en que el enunciado falle. Que pasen todos no es una demostración."},
+      {"sel": ".l3-play, .l3-zin, .l3-zout, .l3-reset, .lab-escena .l3 input", "que": "Mover una figura 3D", "como": "Arrastra para girarla. Los botones la hacen girar, la acercan, la alejan y la devuelven a su sitio."},
+      {"sel": ".lab-imprimir", "que": "Imprimir una figura", "como": "Imprime la figura con sus valores y el nombre del artículo, o la guarda en PDF."},
+      {"sel": ".panel-asa .pestana, button.pestana", "que": "Leer el resultado", "como": "El panel lateral dice qué ha encontrado el cálculo para esos valores."},
+      {"sel": ".lab-asa button", "que": "Elegir otro laboratorio", "como": "Abre la galería con todos los laboratorios de este artículo."}
+    ],
+    "pasos": [
+      {"sel": ".lab-variables", "que": "Los valores", "como": "Son las variables de esta figura. Se quedan a la vista mientras bajas."},
+      {"sel": ".lm-run", "pulsa": true, "que": "Calcular", "como": "Lo he pulsado: el programa se ha vuelto a ejecutar en tu navegador."},
+      {"sel": ".lm-figs", "que": "Las figuras", "como": "Se dibujan con los números que se acaban de calcular."},
+      {"sel": "button.pestana", "que": "El resultado con palabras", "como": "Abre este panel para leer lo que dice el cálculo."},
+      {"sel": ".lab-asa button", "que": "Más laboratorios", "como": "Las demás construcciones del artículo están en esta galería."}
+    ]
+  }
+}

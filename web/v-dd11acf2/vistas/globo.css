@@ -1,0 +1,6 @@
+/* LA FICHA QUE SIGUE AL RATÓN: los datos de lo que hay debajo. Vale para cualquier página; la mueve programas/globo.js */
+.globo { position: fixed; z-index: 40; left: 0; top: 0; max-width: min(320px, 80vw); padding: 7px 11px; border: 1px solid var(--marco); border-radius: 9px; background: rgb(255 255 255 / .97); color: var(--tinta);
+  font: 13px/1.4 var(--interfaz); box-shadow: 0 6px 20px rgb(20 45 75 / .3); pointer-events: none; }
+.globo p { margin: 0; }
+.globo p + p { margin-top: 3px; color: var(--tinta-2); }
+.globo p:first-child { font-weight: 600; }
