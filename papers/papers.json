@@ -656,6 +656,29 @@
    "serie": "rooted-trees"
   },
   {
+   "rec": "25831721",
+   "concepto": "25831720",
+   "slug": "fewer-marks",
+   "titulo": "Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: tables with a unique Gram matrix and how far they reach",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2026-12-31",
+   "pdf": "fewer_marks.pdf",
+   "md5": "09b060a9350fc8fb0cdb6eeb9342a215",
+   "pdf_url": "https://zenodo.org/records/25831721/files/fewer_marks.pdf?download=1",
+   "areas": [
+    "mathematics",
+    "proof"
+   ],
+   "subareas": [
+    "mathematics/real-algebraic-geometry",
+    "mathematics/combinatorics",
+    "proof/isabelle"
+   ],
+   "serie": "bsr"
+  },
+  {
    "rec": "25709563",
    "concepto": "21438226",
    "slug": "ghu-centre-charge",
