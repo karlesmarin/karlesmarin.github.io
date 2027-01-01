@@ -1699,6 +1699,28 @@
    "serie": ""
   },
   {
+   "rec": "25868274",
+   "concepto": "25868273",
+   "slug": "the-predicates-on-a-universe-have-no-small-copy-without",
+   "titulo": "The predicates on a universe have no small copy without resizing: small probes and chosen logical codes",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2027-01-01",
+   "pdf": "small_probes.pdf",
+   "md5": "4ed5ddfb91a20ccad5c308c72e2e2f96",
+   "pdf_url": "https://zenodo.org/records/25868274/files/small_probes.pdf?download=1",
+   "areas": [
+    "mathematics",
+    "proof"
+   ],
+   "subareas": [
+    "mathematics/logic",
+    "proof/agda"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "25687454",
    "concepto": "20862821",
    "slug": "tonnetz-spectrum",

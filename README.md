@@ -34,15 +34,16 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (88)
+## 📚 All papers (89)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
 <details open>
-<summary><b>🔷 Mathematics</b> · 61</summary>
+<summary><b>🔷 Mathematics</b> · 62</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2027-01-01 | 📄 [The predicates on a universe have no small copy without resizing: small probes and chosen logical codes](https://karlesmarin.github.io/papers/the-predicates-on-a-universe-have-no-small-copy-without/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25868274) · [📘 blueprint](https://karlesmarin.github.io/blueprints/small-probes/) |
 | 2026-12-31 | 🧮 [Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: tables with a unique Gram matrix and how far they reach](https://karlesmarin.github.io/papers/fewer-marks/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25831721) · [📘 blueprint](https://karlesmarin.github.io/blueprints/fewer-marks/) |
 | 2026-12-28 | 🔢 [A divisor-sum criterion for Kassel--Reutenauer polynomial divisibility modulo odd primes](https://karlesmarin.github.io/papers/a-divisor-sum-criterion-for-kassel-reutenauer-polynomial/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25713559) · [📘 blueprint](https://karlesmarin.github.io/blueprints/kassel-reutenauer-divisors/) |
 | 2026-12-28 | 🪂 [How a Falling Particle Counts Its Floors: the Airy function as a verified entire solution of y''=xy, its oscillation, and the quantum-bouncer spectrum, machine-checked in Lean 4](https://karlesmarin.github.io/papers/airy-function/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25706087) · [📘 blueprint](https://karlesmarin.github.io/blueprints/airy-function/) |
