@@ -1,0 +1,56 @@
+{
+  "formulas": {
+    "signo": "∑",
+    "titulo": "Formulas",
+    "para": "The formulas of this article: the ones it states, how they link to other formulas, and a drawing of those links.",
+    "vista": "investigacion",
+    "donde": ".bloque-vistas",
+    "mandos": [
+      {"sel": ".bloque-lengueta[data-ficha]", "que": "Change section", "como": "These tabs move between results, Lean, connections, formulas, our papers and references."},
+      {"sel": "[data-modo=principales]", "que": "Read the main formulas", "como": "The formulas as the article itself states them."},
+      {"sel": "[data-modo=fichas]", "que": "Read each linked formula", "como": "One card per formula: what it says in words, where it holds, where it stops and where it comes from."},
+      {"sel": "[data-modo=grafo]", "que": "See how they connect", "como": "The same formulas in one drawing."},
+      {"sel": ".grafo-clase", "que": "Choose the kind of link", "como": "In the graph, each button switches one kind of connection on or off."},
+      {"sel": ".grafo-nodo", "que": "Open one formula from the graph", "como": "Press it: its card and all its connections appear under the drawing."},
+      {"sel": ".visor-dibujo [data-hacer=mas]", "que": "Zoom in", "como": "Makes the drawing bigger. Ctrl and the wheel do the same."},
+      {"sel": ".visor-dibujo [data-hacer=menos]", "que": "Zoom out", "como": "Makes the drawing smaller."},
+      {"sel": ".visor-dibujo [data-hacer=todo]", "que": "Fit the drawing", "como": "Shows the whole drawing again."},
+      {"sel": ".visor-dibujo [data-hacer=pantalla]", "que": "Full screen", "como": "The drawing takes the whole screen. Press Esc to leave."},
+      {"sel": ".visor-dibujo [data-hacer=bajar]", "que": "Download as SVG", "como": "Saves the drawing as an image file that keeps its quality at any size."},
+      {"sel": ".visor-dibujo [data-hacer=imprimir]", "que": "Print the drawing", "como": "Prints it on one sheet, or saves it as PDF."}
+    ],
+    "pasos": [
+      {"sel": "[data-modo=principales]", "pulsa": true, "que": "Start here", "como": "These are the formulas the article states."},
+      {"sel": "[data-modo=fichas]", "pulsa": true, "que": "Then the details", "como": "Each linked formula has a card with its meaning, its range and its source."},
+      {"sel": "[data-modo=grafo]", "pulsa": true, "que": "Now the drawing", "como": "I have opened the graph for you."},
+      {"sel": ".grafo-clases", "que": "Filter the links", "como": "Switch a kind of connection off to see the others more clearly."},
+      {"sel": ".grafo-dibujo", "que": "Press any formula", "como": "Its card appears below, with every link and how it was checked."}
+    ]
+  },
+  "lab": {
+    "signo": "🧪",
+    "titulo": "Laboratory",
+    "para": "Change the values of a construction of the article and compute it again in your browser.",
+    "vista": "lab",
+    "donde": ".lab-escena:not([hidden])",
+    "solo_presentes": true,
+    "mandos": [
+      {"sel": ".lab-variables input[data-name], .lab-variables select[data-name]", "que": "Change a value", "como": "Type the value you want, then press Compute."},
+      {"sel": ".lab-paso", "que": "Step a value up or down", "como": "The two arrows change the number by one."},
+      {"sel": ".lm-run", "que": "Compute", "como": "The program runs again in your browser with the values on screen."},
+      {"sel": ".lm-dice", "que": "Try random values", "como": "Fills in values at random and computes them."},
+      {"sel": ".lab-romper", "que": "Try to break it", "como": "Computes many random cases, looking for one where the statement fails. Passing them is not a proof."},
+      {"sel": ".l3-play, .l3-zin, .l3-zout, .l3-reset, .lab-escena .l3 input", "que": "Move a 3D figure", "como": "Drag to turn it. The buttons spin it, zoom in or out and put it back."},
+      {"sel": ".lab-imprimir", "que": "Print a figure", "como": "Prints the figure with its values and the name of the article, or saves it as PDF."},
+      {"sel": ".panel-asa .pestana, button.pestana", "que": "Read the result", "como": "The side panel says what the computation found for those values."},
+      {"sel": ".lab-asa button", "que": "Choose another laboratory", "como": "Opens the gallery with all the laboratories of this article."}
+    ],
+    "pasos": [
+      {"sel": ".lab-variables", "que": "The values", "como": "These are the variables of this figure. They stay on screen while you scroll."},
+      {"sel": ".lm-run", "pulsa": true, "que": "Compute", "como": "I have pressed it: the program has run again in your browser."},
+      {"sel": ".lm-figs", "que": "The figures", "como": "They are drawn from the numbers just computed."},
+      {"sel": "button.pestana", "que": "The result in words", "como": "Open this panel to read what the computation says."},
+      {"sel": ".lab-asa button", "que": "More laboratories", "como": "The other constructions of the article are in this gallery."}
+    ]
+  }
+}

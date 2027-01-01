@@ -1,0 +1,85 @@
+{
+  "casillas": {
+    "si": {"signo": "✓", "texto": "hold", "ayuda": "Cases where the claim follows from what is known"},
+    "?": {"signo": "?", "texto": "open", "ayuda": "Cases that nothing in the records decides"},
+    "no": {"signo": "✕", "texto": "fail", "ayuda": "Cases where the claim contradicts what is known"}
+  },
+  "estados": {
+    "puede": {"signo": "?", "texto": "may hold", "ayuda": "No case contradicts it and some are open: a question, not a result"},
+    "parte": {"signo": "◐", "texto": "in part", "ayuda": "It fails in some cases and not in others"},
+    "relación": {"signo": "↔", "texto": "relation", "ayuda": "The difference of two formulas follows a rule"},
+    "falla": {"signo": "✕", "texto": "fails", "ayuda": "Every case looked at contradicts it"},
+    "funciona": {"signo": "✓", "texto": "known", "ayuda": "It follows from what is known here: nothing new"}
+  },
+  "clases": {
+    "número": {"texto": "Change a number", "ayuda": "The same formula with one number made sharper"},
+    "igualdad": {"texto": "Is it exact?", "ayuda": "Where the bound is attained"},
+    "condición": {"texto": "Drop a condition", "ayuda": "Does it also hold where it is not claimed?"},
+    "tamaño": {"texto": "Another width", "ayuda": "The same formula one column or one row away"},
+    "concepto": {"texto": "Another quantity", "ayuda": "The same formula for something else"},
+    "resta": {"texto": "Compare two", "ayuda": "The difference of two formulas"},
+    "cadena": {"texto": "What follows by chaining", "ayuda": "If A ≤ B and B ≤ C are proved, so is A ≤ C: what this formula says of other quantities"}
+  },
+  "cambios": {
+    "quitar": {"texto": "Drop the condition {de}"},
+    "numero": {"texto": "Change {de} into {a}"},
+    "columnas": {"texto": "From {de} to {a} columns"},
+    "filas": {"texto": "From {de} to {a} rows"},
+    "igualdad": {"texto": "Is the bound attained?"},
+    "uno": {"texto": "One unit sharper"},
+    "concepto": {"texto": "The same formula for {mag}"},
+    "resta": {"texto": "Compare with: {otra}"},
+    "cadena": {"texto": "It bounds {mag}"}
+  },
+  "veredictos": {
+    "la misma": {"r": "si", "signo": "=", "texto": "the same formula", "ayuda": "Both formulas say exactly the same"},
+    "unidas": {"r": "une", "signo": "→", "texto": "joined", "ayuda": "One is a bound and the other says that it is attained"},
+    "explicado": {"r": "si", "signo": "✓", "texto": "explained", "ayuda": "The reason of the coincidence is known"},
+    "casualidad": {"r": "azar", "signo": "×", "texto": "accident", "ayuda": "They give the same numbers and no law is known behind it"},
+    "abierta": {"r": "?", "signo": "?", "texto": "open question", "ayuda": "It is not known whether the two quantities are always equal"},
+    "por mirar": {"r": "?", "signo": "…", "texto": "to be examined", "ayuda": "Nobody has looked at it yet"}
+  },
+  "marcas": {
+    "interesa": {"signo": "★", "ayuda": "This one interests me"},
+    "relacion": {"signo": "↔", "ayuda": "It has some relation"},
+    "descartada": {"signo": "✕", "ayuda": "Discarded"}
+  },
+  "frases": {
+    "objeto": {"texto": "{o}: {sabe}."},
+    "exacto": {"texto": "{mag} = {v}"},
+    "entre": {"texto": "{mag} is between {a} and {b}"},
+    "desde": {"texto": "{mag} is at least {a}"},
+    "hasta": {"texto": "{mag} is at most {b}"},
+    "nada": {"texto": "nothing is known about {mag}"},
+    "formula": {"texto": "The formula says {rel} {v}: {r}."},
+    "si": {"texto": "it holds"}, "no": {"texto": "it fails"}, "?": {"texto": "still open"},
+    "abajo": {"texto": "Lower bound from {f}"}, "arriba": {"texto": "Upper bound from {f}"}, "ambas": {"texto": "Both bounds from {f}"},
+    "pasos": {"texto": "{f}, in {k} steps"}, "paso": {"texto": "{f}, in 1 step"},
+    "mejor": {"texto": "Most useful case to compute: {o}. Depending on its value, it would rule out from {k0} to {k1} of the {vivas} open formulas that really differ."},
+    "vivas": {"texto": "{k} open: they may hold"}, "sabidas": {"texto": "{k} already known"}, "muertas": {"texto": "{k} contradicted"},
+    "sinnumeros": {"texto": "This formula has no numbers to move"},
+    "cuentas": {"texto": "{si} cases hold, {duda} open, {no} fail"},
+    "error": {"texto": "I cannot read “{x}” in the formula or its condition"},
+    "vacio": {"texto": "No case here meets the condition"},
+    "propias": {"texto": "Our papers"}, "ajenas": {"texto": "Other authors"},
+    "todo": {"texto": "nothing"},
+    "pierde": {"texto": "Without this work, {k} bounds of this quantity get worse."},
+    "numero": {"texto": "Number {v} of the formula"},
+    "numerosi": {"texto": "Number {v} of the condition"},
+    "cubo": {"texto": "{k} possible formulas in the cube. Layers of {v} shown up to {c}"},
+    "mueve": {"texto": "number {v}"},
+    "sin3d": {"texto": "This browser cannot draw the cube: the map says the same with two numbers"},
+    "ymas": {"texto": "and {k} more"},
+    "bit": {"texto": "A yes or no is enough: is {mag} at most {t} at {o}? Yes would rule out {si}; no, {no}."},
+    "cruce": {"texto": "{a} and {b}: equal in {si} cases, different in {no}, not known in {duda}."},
+    "difieren": {"texto": "Smallest case where they differ: {o}."},
+    "letras": {"texto": "Other quantities can be used too, by name: {xs}"},
+    "contra": {"texto": "It fails at {xs}"},
+    "mismos": {"texto": "{k} cases here: {xs}"},
+    "rareza": {"texto": "How special is it? There are {n} formulas ({x}·a + b) // c as simple as this one or simpler. In this section, {k} of them say at least as much and nothing known contradicts them. The fewer, the less it looks like chance. It is a count, not a proof."},
+    "azar": {"texto": "Rarity: of {iguales} formulas as simple as {forma}, {coincidirian} would coincide as well. Among the {miradas} compared with it, about {azar} are expected by chance."},
+    "sinmedir": {"texto": "Rarity not measured: it is not of the kind that can be counted."},
+    "eje_formula": {"texto": "the formula says"},
+    "escribe": {"texto": "Write your own, with {xs}. Also + - * // (division rounded down), ** (power), comb, sqrt, min, max"}
+  }
+}

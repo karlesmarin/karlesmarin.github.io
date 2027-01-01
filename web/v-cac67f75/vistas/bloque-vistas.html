@@ -1,0 +1,56 @@
+<!-- Bloque general: lo mismo visto de dos formas, fichas y grafo, con un botón para cada una. Solo forma: lo rellena programas/bloque-vistas.js -->
+<template id="bloque-vistas">
+  <div class="bloque-vistas">
+    <div class="filtro-estados bloque-vistas-mandos" role="group" aria-label="Two ways to see the same">
+      <button type="button" class="boton-panel" data-modo="principales" aria-pressed="false" hidden title="The main formulas of this article, as it states them"><span aria-hidden="true">∑</span> <span>Main formulas</span> <b data-cuenta></b></button>
+      <button type="button" class="boton-panel" data-modo="fichas" aria-pressed="true" title="Every formula with its details, one under another"><span aria-hidden="true">▤</span> <span>Linked formulas</span> <b data-cuenta></b></button>
+      <button type="button" class="boton-panel" data-modo="grafo" aria-pressed="false" title="The same formulas and how they are connected, in one drawing"><span aria-hidden="true">🕸️</span> <span>Graph</span></button>
+    </div>
+    <div data-hueco="principales" hidden></div>
+    <div data-hueco="fichas"></div>
+    <div data-hueco="grafo" hidden></div>
+  </div>
+</template>
+
+<!-- El grafo de fórmulas: arriba las clases de conexión (se encienden y se apagan), en medio el dibujo y debajo la fórmula elegida. programas/grafo-formulas.js -->
+<template id="grafo-formulas">
+  <div class="grafo-formulas">
+    <div class="filtro-estados grafo-clases" role="group" aria-label="Connections" data-lista="clases:grafo-clase"></div>
+    <p class="grafo-claves"><span class="grafo-clave" data-de="este">of this paper</span> <span class="grafo-clave" data-de="nuestra">of another paper of ours</span> <span class="grafo-clave" data-de="ajena">of other authors, or classical</span></p>
+    <div class="grafo-dibujo" data-hueco="dibujo"><p>Drawing…</p></div>
+    <div data-hueco="elegida" aria-live="polite"><p class="grafo-pista">Press a formula to read it here, with all its connections.</p></div>
+  </div>
+</template>
+
+<template id="grafo-clase"><button type="button" class="boton-panel grafo-clase" data-atrib="data-tipo:clave, title:ayuda, aria-pressed:puesta"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span> <b data-texto="n"></b></button></template>
+
+<template id="grafo-nodo">
+  <div class="grafo-nodo" data-atrib="data-de:de"><p class="grafo-nombre" data-texto="nombre"></p><p class="grafo-formula" data-texto="latex"></p></div>
+</template>
+
+<template id="grafo-concepto"><div class="grafo-concepto" data-texto="nombre"></div></template>
+
+<!-- Al pasar por una línea: qué une y cómo se comprobó -->
+<template id="grafo-leyenda">
+  <div class="ayuda ayuda-boton ayuda-rica formula-union" role="tooltip" data-atrib="data-tipo:tipo">
+    <p class="grafo-leyenda-titulo"><b data-texto="de"></b> <span data-texto="signo"></span> <span data-texto="texto"></span> <b data-texto="a"></b></p>
+    <p data-si="como" data-texto="como"></p>
+    <p data-si="medida"><span>Checked</span>: <span data-texto="medida"></span></p>
+    <p data-si="ayuda" data-texto="ayuda"></p>
+  </div>
+</template>
+
+<template id="grafo-elegida">
+  <section class="ficha-casa cruces-ficha grafo-elegida">
+    <h3><span data-texto="nombre"></span> <span class="formula-origen" data-texto="origen"></span></h3>
+    <p class="formula-caja" data-si="latex" data-texto="latex"></p>
+    <p class="formula-llano" data-si="llano" data-texto="llano"></p>
+    <p class="formula-alcance" data-si="vale">Valid for <span data-texto="vale"></span></p>
+    <p class="formula-alcance" data-si="falla">Limit: <span data-texto="falla"></span></p>
+    <p class="formula-alcance" data-si="enlace"><a data-atrib="href:enlace" data-texto="titulo"></a></p>
+    <p class="formula-alcance" data-si="fuente" data-texto="fuente"></p>
+    <ul class="grafo-uniones" data-lista="uniones:grafo-union"></ul>
+  </section>
+</template>
+
+<template id="grafo-union"><li class="formula-union" data-atrib="data-tipo:tipo"><span class="investigacion-estado" data-atrib="title:ayuda"><span aria-hidden="true" data-texto="signo"></span> <span data-texto="texto"></span></span> <b data-texto="nombre"></b> <span class="formula-origen" data-si="como" data-texto="como"></span></li></template>
