@@ -4,11 +4,12 @@
 const PDFJS = new URL('pdfjs-6.5.438/', import.meta.url).href;
 const ANCHO = 1600, ANCHO_MINI = 200;
 
-// El fichero de una versión de Zenodo no cambia nunca: se guarda en el navegador del lector y no se vuelve a pedir.
+// Se guarda en el navegador del lector ligado a su md5: un registro admite sustituir el fichero SIN cambiar de dirección
+// (2-ene-2027, Carles: «desde el enlace de mathstodon esta cogiendo uno antiguo»).
 // Zenodo limita las peticiones por minuto: si está ocupado (o la red falla), se espera y se reintenta.
 const ALMACEN = 'pdf-zenodo-1';
 
-const PLAZO = 12000;      // ms sin respuesta de Zenodo antes de ir a la copia
+const RELEVO = 3000;      // si en 3 s Zenodo no ha entregado el fichero ENTERO, se pide además la copia
 const COPIA = 'https://huggingface.co/datasets/karlexmarin/pdf-viewer/resolve/main/';
 
 export function respaldo(url) {
@@ -18,47 +19,103 @@ export function respaldo(url) {
   return idiomas.map(i => COPIA + i + '/' + m[1] + '/' + m[2]);
 }
 
-// el plazo es solo para que EMPIECE a responder: una descarga lenta que avanza no se corta
-async function pedir(url, plazo) {
-  const corte = new AbortController(), t = plazo ? setTimeout(() => corte.abort(), plazo) : 0;
-  try { return await fetch(url, { signal: corte.signal }); } finally { clearTimeout(t); }
+async function entero(url, alAvanzar, senal) {
+  const r = await fetch(url, { signal: senal, cache: 'no-cache' });
+  if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { r });
+  const total = +r.headers.get('content-length') || 0, lector = r.body.getReader(), trozos = [];
+  let hecho = 0;
+  for (;;) {
+    const { done, value } = await lector.read();
+    if (done) break;
+    trozos.push(value); hecho += value.length;
+    if (alAvanzar) alAvanzar(hecho, total);
+  }
+  return new Uint8Array(await new Blob(trozos).arrayBuffer());
+}
+
+// el primero que llegue entero gana y el otro se corta; si uno falla, el siguiente sale sin esperar
+function primero(urls, alAvanzar, tam, fecha) {
+  return new Promise((ok, ko) => {
+    const cortes = [];
+    let vivas = 0, mayor = 0, reloj = 0, fallo = null, hecho = false;
+    const avance = (h, t) => { if (h > mayor) { mayor = h; if (alAvanzar) alAvanzar(h, t); } };
+    function otra() {
+      clearTimeout(reloj);
+      const i = cortes.length, c = new AbortController();
+      cortes.push(c); vivas++;
+      entero(urls[i], avance, c.signal).then(datos => {
+        // la copia puede ser de antes de sustituir el fichero en Zenodo (2-ene: las seis lo eran)
+        const mala = new Error('la copia no es el fichero de Zenodo');
+        if (i && tam && datos.length !== tam) throw mala;
+        if (!i || !fecha) return datos;
+        return fechaCopia(urls[i]).then(h => { if (h <= fecha) throw mala; return datos; });
+      }).then(datos => {
+        if (hecho) return;
+        hecho = true; clearTimeout(reloj); cortes.forEach(x => x !== c && x.abort());
+        if (i) { console.info('visor: Zenodo va lento o no responde; se lee la copia'); datos.deCopia = true; }
+        ok(datos);
+      }, e => {
+        vivas--;
+        if (hecho) return;
+        if (i === 0 || !fallo) fallo = e;            // el error que manda es el de Zenodo
+        if (cortes.length < urls.length) otra(); else if (!vivas) ko(fallo);
+      });
+      if (cortes.length < urls.length) reloj = setTimeout(otra, RELEVO);
+    }
+    otra();
+  });
+}
+
+// el md5 actual del fichero; vacío si no es de Zenodo o si no contesta en 5 s (entonces vale la copia que haya)
+async function huella(url) {
+  const m = /^(https:\/\/zenodo\.org\/api\/records\/\d+\/files\/[^?#]+?)\/content/.exec(url);
+  if (!m) return {};
+  try {
+    const r = await fetch(m[1], { cache: 'no-cache', signal: AbortSignal.timeout(5000) });
+    const f = r.ok ? await r.json() : {};
+    return { v: f.checksum, tam: f.size, fecha: Date.parse(f.updated) };
+  } catch { return {}; }
+}
+
+// fecha y hora (Carles, 2-ene) de la copia; sin respuesta no se sabe y la copia no vale
+async function fechaCopia(copia) {
+  const m = /^https:\/\/huggingface\.co\/datasets\/([^/]+\/[^/]+)\/resolve\/main\/(.+)\/([^/]+)$/.exec(copia);
+  if (!m) return 0;
+  try {
+    const r = await fetch(`https://huggingface.co/api/datasets/${m[1]}/tree/main/${m[2]}?expand=true`, { signal: AbortSignal.timeout(8000) });
+    const f = (await r.json()).find(x => x.path === `${m[2]}/${m[3]}`);
+    return Date.parse(f.lastCommit.date) || 0;
+  } catch { return 0; }
 }
 
 async function bajar(url, alAvanzar, alEsperar) {
   let caja = null;
+  const { v, tam, fecha } = await huella(url), clave = v ? url + '?v=' + v : url;
   try {
     caja = await caches.open(ALMACEN);
-    const guardado = await caja.match(url);
+    const guardado = await caja.match(clave, { ignoreSearch: !v });
     if (guardado) return new Uint8Array(await guardado.arrayBuffer());
   } catch (e) { console.info('visor: sin almacén local', e && e.message); }
-  const otras = respaldo(url);
+  const urls = [url, ...respaldo(url)];
   for (let intento = 0; ; intento++) {
-    let r = null, fallo = null;
-    r = await pedir(url, otras.length ? PLAZO : 0).catch(e => { fallo = e; return null; });
-    // Zenodo no responde o está ocupado: la copia del mismo fichero en Hugging Face; si tampoco, se espera a Zenodo
-    for (const otra of r && r.ok ? [] : otras) {
-      const b = await pedir(otra, 0).catch(() => null);
-      if (b && b.ok) { console.info('visor: Zenodo no responde; se lee la copia'); r = b; fallo = null; break; }
-    }
-    if (r && r.ok) {
-      const total = +r.headers.get('content-length') || 0, lector = r.body.getReader(), trozos = [];
-      let hecho = 0;
-      for (;;) {
-        const { done, value } = await lector.read();
-        if (done) break;
-        trozos.push(value); hecho += value.length;
-        if (alAvanzar) alAvanzar(hecho, total);
+    try {
+      const datos = await primero(urls, alAvanzar, tam, fecha);
+      try {
+        if (caja && !datos.deCopia) {
+          await caja.delete(url, { ignoreSearch: true });
+          await caja.put(clave, new Response(datos.slice(), { headers: { 'content-type': 'application/pdf' } }));
+        }
       }
-      const datos = new Uint8Array(await new Blob(trozos).arrayBuffer());
-      try { if (caja) await caja.put(url, new Response(datos.slice(), { headers: { 'content-type': 'application/pdf' } })); }
       catch (e) { console.info('visor: no se pudo guardar', e && e.message); }
       return datos;
+    } catch (e) {
+      const r = e && e.r;
+      if (intento >= 4 || (r && r.status < 500 && r.status !== 429)) throw e;
+      const reinicio = r ? +r.headers.get('x-ratelimit-reset') - Date.now() / 1000 : 0;
+      const espera = Math.round(Math.min(90, Math.max(5 * (intento + 1), reinicio || 0)));
+      if (alEsperar) alEsperar(espera);
+      await new Promise(ok => setTimeout(ok, espera * 1000));
     }
-    if (intento >= 4 || (r && r.status < 500 && r.status !== 429)) throw fallo || new Error('HTTP ' + r.status);
-    const reinicio = r ? +r.headers.get('x-ratelimit-reset') - Date.now() / 1000 : 0;
-    const espera = Math.round(Math.min(90, Math.max(5 * (intento + 1), reinicio || 0)));
-    if (alEsperar) alEsperar(espera);
-    await new Promise(ok => setTimeout(ok, espera * 1000));
   }
 }
 
