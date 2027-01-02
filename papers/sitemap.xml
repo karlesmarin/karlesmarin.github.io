@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://karlesmarin.github.io/papers/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/a-closed-form-ring-identity-for-the-smeft-higgs-trilinear/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/a-divisor-sum-criterion-for-kassel-reutenauer-polynomial/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/acciones-finitas/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/airy-function/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/attention-lean-backbone/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/bass-determinant/</loc><lastmod>2026-11-21</lastmod></url>
@@ -10,7 +11,7 @@
   <url><loc>https://karlesmarin.github.io/papers/bsr-m-four/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/bsr-width-three/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/budan-fourier/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://karlesmarin.github.io/papers/certified-short-cycle-counts-for-the-ieee-802-11n-wifi-ldpc/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/certified-short-cycle-counts-for-the-ieee-802-11n-wifi-ldpc/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/character-ring-segment/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/characters-at-aP/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/conductor-rho-line/</loc><lastmod>2026-11-26</lastmod></url>
@@ -54,6 +55,7 @@
   <url><loc>https://karlesmarin.github.io/papers/path-tree-walks/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/per-voice-fourier/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/phase-taxonomy/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://karlesmarin.github.io/papers/predicting-the-signal-does-not-identify-the-mechanism/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/prescribed-moments-I/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/prescribed-moments-II/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://karlesmarin.github.io/papers/qsl-diagnostics/</loc><lastmod>2026-12-26</lastmod></url>

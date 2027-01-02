@@ -42,6 +42,27 @@
    "serie": ""
   },
   {
+   "rec": "25891434",
+   "concepto": "25891433",
+   "slug": "acciones-finitas",
+   "titulo": "Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2027-01-02",
+   "pdf": "acciones.pdf",
+   "md5": "3c3e0855dd86b0c5bf6991c6621d8f2d",
+   "pdf_url": "https://zenodo.org/records/25891434/files/acciones.pdf?download=1",
+   "areas": [
+    "proof"
+   ],
+   "subareas": [
+    "proof/lean",
+    "proof/isabelle"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "25706087",
    "concepto": "20787670",
    "slug": "airy-function",
@@ -1229,6 +1250,26 @@
     "proof/lean"
    ],
    "serie": "music"
+  },
+  {
+   "rec": "25891986",
+   "concepto": "25891985",
+   "slug": "predicting-the-signal-does-not-identify-the-mechanism",
+   "titulo": "Predicting the Signal Does Not Identify the Mechanism",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2027-01-02",
+   "pdf": "ensayo_I.pdf",
+   "md5": "57dc3b6f05b4f7a21c43c55724b82552",
+   "pdf_url": "https://zenodo.org/records/25891986/files/ensayo_I.pdf?download=1",
+   "areas": [
+    "proof"
+   ],
+   "subareas": [
+    "proof/lean"
+   ],
+   "serie": ""
   },
   {
    "rec": "22886541",

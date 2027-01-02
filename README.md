@@ -34,7 +34,7 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (89)
+## 📚 All papers (91)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
@@ -148,6 +148,16 @@
 | 2026-07-10 | 🤖 [A Machine-Checked Backbone for the Thermodynamic Attention Framework: Lean/Mathlib Identities, Zero Sorries, and the Errata the Prover Caught](https://karlesmarin.github.io/papers/attention-lean-backbone/) | [🔗 DOI](https://doi.org/10.5281/zenodo.21299266) · [📘 blueprint](https://karlesmarin.github.io/blueprints/attention-lean-backbone/) |
 | 2026-07-10 | 🤖 [Predicting How Transformers Attend, Part III: From Attention to Residual Computation — Separating Transport, Writing, and Commitment](https://karlesmarin.github.io/papers/transformers-attend-III/) | [🔗 DOI](https://doi.org/10.5281/zenodo.21288264) · [📘 blueprint](https://karlesmarin.github.io/blueprints/transformers-attend-III/) |
 | 2026-05-02 | 📄 [Erratum: Predicting How Transformers Attend §5.2 Theorem 5.2 — Heat capacity coefficient at γ=1](https://karlesmarin.github.io/papers/erratum-predicting-how-transformers-attend-5-2-theorem-5-2/) | [🔗 DOI](https://doi.org/10.5281/zenodo.19986818) |
+
+</details>
+
+<details>
+<summary><b>✅ Proof · Formalizations</b> · 2</summary>
+
+| Date | Paper | Links |
+|---|---|---|
+| 2027-01-02 | 📄 [Predicting the Signal Does Not Identify the Mechanism](https://karlesmarin.github.io/papers/predicting-the-signal-does-not-identify-the-mechanism/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891986) |
+| 2027-01-02 | 🎛️ [Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean](https://karlesmarin.github.io/papers/acciones-finitas/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891434) · [📘 blueprint](https://karlesmarin.github.io/blueprints/acciones-finitas/) |
 
 </details>
 
