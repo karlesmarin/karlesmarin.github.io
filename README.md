@@ -157,8 +157,8 @@
 
 | Date | Paper | Links |
 |---|---|---|
-| 2027-01-02 | 📄 [Distinguishing Every Pair Does Not Guarantee a Single Identifying Test](https://karlesmarin.github.io/papers/distinguishing-every-pair-does-not-guarantee-a-single/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891988) |
-| 2027-01-02 | 📄 [Predicting the Signal Does Not Identify the Mechanism](https://karlesmarin.github.io/papers/predicting-the-signal-does-not-identify-the-mechanism/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891986) |
+| 2027-01-02 | 📄 [Distinguishing Every Pair Does Not Guarantee a Single Identifying Test](https://karlesmarin.github.io/papers/distinguishing-every-pair-does-not-guarantee-a-single/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891988) · [🧪 labs](https://karlesmarin.github.io/web/lab.html?p=acciones-finitas) |
+| 2027-01-02 | 📄 [Predicting the Signal Does Not Identify the Mechanism](https://karlesmarin.github.io/papers/predicting-the-signal-does-not-identify-the-mechanism/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891986) · [🧪 labs](https://karlesmarin.github.io/web/lab.html?p=acciones-finitas) |
 
 </details>
 
