@@ -39,10 +39,11 @@
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
 <details open>
-<summary><b>🔷 Mathematics</b> · 62</summary>
+<summary><b>🔷 Mathematics</b> · 63</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2027-01-02 | 🎛️ [Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean](https://karlesmarin.github.io/papers/acciones-finitas/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891434) · [📘 blueprint](https://karlesmarin.github.io/blueprints/acciones-finitas/) |
 | 2027-01-01 | 📄 [The predicates on a universe have no small copy without resizing: small probes and chosen logical codes](https://karlesmarin.github.io/papers/the-predicates-on-a-universe-have-no-small-copy-without/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25868274) · [📘 blueprint](https://karlesmarin.github.io/blueprints/small-probes/) |
 | 2026-12-31 | 🧮 [Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: tables with a unique Gram matrix and how far they reach](https://karlesmarin.github.io/papers/fewer-marks/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25831721) · [📘 blueprint](https://karlesmarin.github.io/blueprints/fewer-marks/) |
 | 2026-12-28 | 🔢 [A divisor-sum criterion for Kassel--Reutenauer polynomial divisibility modulo odd primes](https://karlesmarin.github.io/papers/a-divisor-sum-criterion-for-kassel-reutenauer-polynomial/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25713559) · [📘 blueprint](https://karlesmarin.github.io/blueprints/kassel-reutenauer-divisors/) |
@@ -152,13 +153,12 @@
 </details>
 
 <details>
-<summary><b>✅ Proof · Formalizations</b> · 3</summary>
+<summary><b>🖋️ Essays</b> · 2</summary>
 
 | Date | Paper | Links |
 |---|---|---|
 | 2027-01-02 | 📄 [Distinguishing Every Pair Does Not Guarantee a Single Identifying Test](https://karlesmarin.github.io/papers/distinguishing-every-pair-does-not-guarantee-a-single/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891988) |
 | 2027-01-02 | 📄 [Predicting the Signal Does Not Identify the Mechanism](https://karlesmarin.github.io/papers/predicting-the-signal-does-not-identify-the-mechanism/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891986) |
-| 2027-01-02 | 🎛️ [Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean](https://karlesmarin.github.io/papers/acciones-finitas/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891434) · [📘 blueprint](https://karlesmarin.github.io/blueprints/acciones-finitas/) |
 
 </details>
 
