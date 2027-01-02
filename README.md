@@ -34,7 +34,7 @@
 
 <!-- PAPERS:START (generado por excovery.publicaciones; no editar a mano) -->
 
-## 📚 All papers (91)
+## 📚 All papers (92)
 
 <sub>Updated automatically from Zenodo and arXiv. Newest first within each area.</sub>
 
@@ -152,10 +152,11 @@
 </details>
 
 <details>
-<summary><b>✅ Proof · Formalizations</b> · 2</summary>
+<summary><b>✅ Proof · Formalizations</b> · 3</summary>
 
 | Date | Paper | Links |
 |---|---|---|
+| 2027-01-02 | 📄 [Distinguishing Every Pair Does Not Guarantee a Single Identifying Test](https://karlesmarin.github.io/papers/distinguishing-every-pair-does-not-guarantee-a-single/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891988) |
 | 2027-01-02 | 📄 [Predicting the Signal Does Not Identify the Mechanism](https://karlesmarin.github.io/papers/predicting-the-signal-does-not-identify-the-mechanism/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891986) |
 | 2027-01-02 | 🎛️ [Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean](https://karlesmarin.github.io/papers/acciones-finitas/) | [🔗 DOI](https://doi.org/10.5281/zenodo.25891434) · [📘 blueprint](https://karlesmarin.github.io/blueprints/acciones-finitas/) |
 

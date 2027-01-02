@@ -415,6 +415,26 @@
    "serie": "dilogarithm"
   },
   {
+   "rec": "25891988",
+   "concepto": "25891987",
+   "slug": "distinguishing-every-pair-does-not-guarantee-a-single",
+   "titulo": "Distinguishing Every Pair Does Not Guarantee a Single Identifying Test",
+   "autores": [
+    "Carles Marín Muñoz"
+   ],
+   "fecha": "2027-01-02",
+   "pdf": "ensayo_II.pdf",
+   "md5": "8d6ea54ccd0a301cd8651fc561901c17",
+   "pdf_url": "https://zenodo.org/records/25891988/files/ensayo_II.pdf?download=1",
+   "areas": [
+    "proof"
+   ],
+   "subareas": [
+    "proof/lean"
+   ],
+   "serie": ""
+  },
+  {
    "rec": "25168975",
    "concepto": "25168974",
    "slug": "ducci-h-closed",
