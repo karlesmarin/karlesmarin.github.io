@@ -1,0 +1,225 @@
+/* EL TALLER DE FÓRMULAS. Todo cabe en la ventana: lo que sobra se reparte entre los dibujos. Los colores de los dibujos (--t-…) están aquí y los programas los leen de aquí. */
+:root {
+  --t-si: #1f9560; --t-no: #c8452f; --t-duda: #e0a419; --t-fuera: #a9bccd; --t-hueco: #f2d58c; --t-formula: #17365a; --t-otra: #7a3fc0; --t-eje: #40566c; --t-elegida: #0b63c4;
+}
+body:has(> .taller) { overflow: hidden; }
+.taller-cabecera { flex: none; padding: 4px 13px 6px; }
+.cabecera.taller-cabecera .marca { flex: 1; font-size: 26px; }
+.taller { flex: 1; min-height: 0; display: grid; gap: 7px; padding: 7px; font: 14px/1.35 var(--interfaz);
+  grid-template: "lista mandos mandos" auto "lista terreno corte" minmax(0, 1fr) "lista terreno mapa" minmax(0, 1fr) "lista pie pie" auto / 238px minmax(0, 1.25fr) minmax(0, 1fr); }
+.taller[data-lista=no] { grid-template-columns: 0 minmax(0, 1.25fr) minmax(0, 1fr); }
+.taller[data-lista=no] .taller-lista { display: none; }
+.taller-caras { display: none; }
+.taller :is(select, input[type=text]) { min-width: 0; font: 600 14px/1.3 var(--interfaz); }
+
+.taller-lista { grid-area: lista; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 9px; color: #fff; background: linear-gradient(180deg, var(--indice), var(--indice-2)); }
+.taller-elige { font-weight: 600; }
+.taller-elige select { width: 100%; padding: 5px; border: 0; border-radius: 6px; }
+.taller-llano { margin: 0; font-size: 13px; }
+.taller-llano a { color: #fff; }
+.taller-filtro { display: flex; flex-wrap: wrap; gap: 4px; }
+.taller-filtro .taller-chapa { cursor: pointer; font-size: 12px; padding: 1px 7px; }
+.taller-filtro .taller-chapa[aria-pressed=true] { outline: 2px solid #fff; outline-offset: 1px; }
+.taller-pruebas { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; scrollbar-width: thin; }
+.taller-clase > summary { display: flex; gap: 6px; align-items: baseline; padding: 3px 6px; border-radius: 6px; background: rgb(255 255 255 / .16); font-weight: 600; cursor: pointer; list-style: none; }
+.taller-clase > summary:hover { background: rgb(255 255 255 / .28); }
+.taller-clase > summary span:nth-of-type(2) { flex: 1; }
+.taller-clase .punta-casa { color: #fff; }
+.taller-clase[open] .punta-casa { transform: rotate(90deg); }
+.taller-dentro { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+.taller-prueba { display: flex; gap: 6px; align-items: baseline; padding: 4px 7px; border: 0; border-left: 4px solid var(--t); border-radius: 6px; background: #fff; color: var(--tinta); font: 13px/1.3 var(--interfaz); text-align: left; cursor: pointer; }
+.taller-prueba span { flex: 1; }
+.taller-prueba i { color: var(--t); font-style: normal; font-weight: 700; }
+.taller-prueba:hover { background: #eef5fc; }
+.taller-prueba[aria-pressed=true] { background: #d5e6f6; box-shadow: inset 0 0 0 2px var(--t-elegida); }
+
+.taller-chapa { --t: var(--t-fuera); display: inline-flex; gap: 4px; align-items: baseline; padding: 3px 10px; border: 1px solid var(--t); border-radius: 999px; background: #fff; color: var(--tinta); font: 13px/1.4 var(--interfaz); white-space: nowrap; }
+.taller-chapa i { color: var(--t); font-style: normal; font-weight: 700; }
+.taller :is([data-r=si], [data-estado=funciona]) { --t: var(--t-si); }
+.taller :is([data-r=no], [data-estado=falla]) { --t: var(--t-no); }
+.taller :is([data-r="?"], [data-estado=puede]) { --t: var(--t-duda); }
+.taller [data-estado=parte] { --t: #c9762b; }
+.taller [data-estado=relación] { --t: var(--t-otra); }
+
+.taller-mandos { grid-area: mandos; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 7px 10px; border-radius: 9px; background: var(--papel); box-shadow: 0 2px 8px rgb(20 55 92 / .14); }
+.taller-escrita, .taller-numeros { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.taller-escrita input { flex: 1 1 130px; padding: 5px 9px; border: 1px solid var(--marco); border-radius: 7px; font-family: ui-monospace, Consolas, monospace !important; }
+.taller-escrita input[aria-invalid=true] { border-color: var(--t-no); box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-no) 30%, #fff); }
+.taller-escrita select.boton-casa { width: auto; max-width: 210px; background-color: #e4eef8; border-color: var(--marco); color: var(--azul); padding: 3px 8px; }
+.taller-si { color: var(--tinta-2); }
+.taller-tex { flex: 1.5 1 200px; min-width: 0; min-height: 34px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 15px; color: var(--t-formula); }
+.taller-deslizan { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.taller-numero { flex: 0 1 150px; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.taller-numero input[type=number] { flex: none; width: 3.4em; height: 21px; padding: 0 3px; border: 1px solid transparent; border-radius: 5px; background: none; text-align: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t-formula); appearance: textfield; }
+.taller-numero input[type=number]:hover, .taller-numero input[type=number]:focus { border-color: var(--marco); }
+.taller-numero input[type=range] { width: 100%; min-width: 0; height: 15px; margin: 0; accent-color: var(--t-elegida); }
+.taller-de-si { flex: none; display: flex; align-items: center; gap: 4px; color: var(--tinta-2); }
+.taller-de-si[hidden] { display: none; }
+.taller-de-si > span { display: flex; gap: 4px; }
+.taller-de-si .taller-numero { flex: none; min-width: 0; }
+.taller-de-si .taller-numero input[type=number] { width: 3.2em; height: 27px; border-color: var(--marco); appearance: auto; }
+.taller-cuenta { display: flex; gap: 5px; }
+
+.taller-cara { min-width: 0; min-height: 0; margin: 0; display: flex; flex-direction: column; border-radius: 9px; background: var(--papel); box-shadow: 0 2px 8px rgb(20 55 92 / .14); overflow: hidden; }
+:is(.taller-cara, .taller-cubo) figcaption { display: flex; align-items: center; gap: 9px; padding: 4px 10px; font-weight: 700; color: var(--azul); background: linear-gradient(#fff, #eaf2fa); border-bottom: 1px solid var(--linea); white-space: nowrap; }
+:is(.taller-cara, .taller-cubo) figcaption :is(small, label) { font-size: 12.5px; font-weight: 400; color: var(--tinta-2); }
+:is(.taller-cara, .taller-cubo) figcaption small { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+:is(.taller-cara, .taller-cubo) figcaption select { font-size: 12.5px; }
+.taller-opciones { display: flex; gap: 10px; }
+.taller-lienzo { flex: 1; min-height: 0; position: relative; }
+.taller-terreno { grid-area: terreno; }
+.taller-corte { grid-area: corte; }
+.taller-mapa { grid-area: mapa; }
+.taller-nube { grid-area: terreno; }
+@media (min-width: 821px) { .taller[data-forma=linea] > .taller-corte { grid-area: terreno; } }
+.taller-fase { grid-area: corte; }
+.taller label[hidden] { display: none; }
+
+/* el terreno: el motor 3D de los labs, con sus botones encima del dibujo */
+.taller-terreno .taller-lienzo > .l3 { position: absolute; inset: 0; margin: 0; }
+.taller-terreno .l3 canvas { border: 0; border-radius: 0; background: linear-gradient(#f3f8fd, #fff 60%); touch-action: none; }
+.taller-terreno :is(.l3-title, .l3-hint, .l3-legend) { display: none; }
+.taller-terreno .l3-bar { position: absolute; right: 8px; bottom: 4px; margin: 0; }
+
+/* el terreno desde arriba, como una tabla */
+.taller-lienzo[hidden] { display: none; }
+.taller-lienzo .casilla { fill: var(--t, var(--t-fuera)); stroke: color-mix(in srgb, var(--t, var(--t-fuera)) 70%, #000); stroke-width: .6; cursor: pointer; }
+.taller-lienzo .casilla:not([data-r]) { fill-opacity: .45; }
+.taller-lienzo .casilla[data-r].abierta { fill-opacity: .6; }
+.taller-lienzo .casilla:hover { stroke: var(--t-elegida); stroke-width: 2; }
+.taller-lienzo .casilla.elegida { stroke: var(--t-elegida); stroke-width: 3.5; }
+.taller-lienzo text.dentro { pointer-events: none; font-size: 12px; }
+.taller-lienzo text.dentro.suya { fill: var(--tinta); font-weight: 700; }
+
+/* los cruces: un cuadro por pareja de magnitudes, repartido en iguales, sin saber y distintas */
+.taller-cruces { break-inside: avoid; margin-bottom: 8px; }
+.taller-cruces table { border-collapse: separate; border-spacing: 2px; }
+.taller-cruces th { padding: 0 3px; font: 700 12px/1.2 var(--interfaz); color: var(--azul); }
+.taller-cruces th[scope=row] { text-align: right; }
+.taller-cruces td { padding: 0; }
+.taller-cruce { --si: 0%; --no: 0%; display: block; width: 25px; height: 21px; padding: 0; border: 1px solid rgb(20 55 92 / .35); border-radius: 4px; cursor: pointer; box-shadow: 0 1px 2px rgb(23 37 63 / .35);
+  background: linear-gradient(to top, var(--t-si) var(--si), var(--t-duda) var(--si) calc(100% - var(--no)), var(--t-no) calc(100% - var(--no))); }
+.taller-cruce:hover { transform: scale(1.3); }
+
+/* las coincidencias: el recuento, a la vista; la lista, plegada */
+.taller-cruzadas { break-inside: avoid; margin-bottom: 8px; font-size: 13px; }
+.taller-cruzadas p { margin: 3px 0; }
+.taller-cruzadas summary { color: var(--enlace); cursor: pointer; }
+.taller-cruzadas details > div { max-height: 108px; overflow-y: auto; scrollbar-width: thin; }
+.taller-cruzadas .taller-chapa { font-size: 12px; padding: 1px 7px; }
+.taller [data-r=azar] { --t: var(--t-eje); }
+.taller [data-r=une] { --t: var(--t-otra); }
+.taller-coincide { display: flex; gap: 6px; width: 100%; padding: 2px 4px; border: 0; border-left: 4px solid var(--t); background: none; color: var(--tinta); font: 13px/1.4 var(--interfaz); text-align: left; cursor: pointer; }
+.taller-coincide:hover { background: #eef5fc; }
+.taller-coincide i { color: var(--t); font-style: normal; font-weight: 700; }
+.taller-coincide span { flex: 1; }
+.taller-coincide small { white-space: nowrap; }
+.taller-rareza { --t: var(--marco); padding: 0 8px; font-size: 12.5px; cursor: help; }
+.taller-eslabones { margin: 0 0 8px; padding-left: 20px; }
+
+/* el corte, la fase y la nube */
+.taller-cara .taller-lienzo > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.taller-lienzo text { fill: var(--t-eje); font: 11px var(--interfaz); }
+.taller-lienzo .raya { stroke: var(--linea); stroke-width: 1; }
+.taller-lienzo .banda { fill: var(--t, var(--t-fuera)); stroke: color-mix(in srgb, var(--t, var(--t-fuera)) 70%, #000); stroke-width: .6; }
+.taller-lienzo .banda.abierta { fill-opacity: .5; }
+.taller-lienzo .formula { fill: none; stroke: var(--t-formula); stroke-width: 2.4; }
+.taller-lienzo .otra { fill: none; stroke: var(--t-otra); stroke-width: 2; stroke-dasharray: 5 3; }
+.taller-lienzo .toca { fill: transparent; cursor: pointer; }
+.taller-lienzo .toca:hover { fill: rgb(11 99 196 / .1); }
+.taller-lienzo .toca.elegida { fill: rgb(11 99 196 / .14); }
+
+.taller-lienzo .raya.cero { stroke: var(--t-eje); }
+.taller-lienzo .punto { fill: var(--t, var(--t-fuera)); fill-opacity: .82; stroke: color-mix(in srgb, var(--t, var(--t-fuera)) 65%, #000); stroke-width: 1; cursor: pointer; filter: drop-shadow(0 2px 2px rgb(23 37 63 / .35)); }
+.taller-lienzo .punto:hover { fill-opacity: 1; }
+.taller-lienzo .punto.elegida { stroke: var(--t-elegida); stroke-width: 3; }
+.taller-lienzo text.cuantos { fill: #fff; font-weight: 700; pointer-events: none; }
+.taller-lienzo text.que-eje { font-size: 13px; }
+
+/* el cubo: encima del dibujo grande, con el mapa plano al lado */
+.taller-cubo { grid-area: terreno; z-index: 2; display: none; flex-direction: column; min-width: 0; min-height: 0; margin: 0; overflow: hidden; border-radius: 9px; background: var(--papel); box-shadow: 0 2px 8px rgb(20 55 92 / .14); }
+.taller[data-cubo=si] > .taller-cubo { display: flex; }
+.taller[data-panorama=si] > .taller-cubo { visibility: hidden; }
+.taller-cubo .taller-lienzo { background: linear-gradient(#f3f8fd, #fff 60%); }
+.taller-cubo canvas { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.taller-cubo-pie { display: flex; align-items: center; gap: 7px; padding: 5px 10px; font-size: 12.5px; }
+.taller-cubo-pie label { display: flex; align-items: center; gap: 5px; }
+.taller-cubo-pie input { width: 90px; accent-color: var(--t-elegida); }
+.taller :is(.taller-cubo-pie, .taller-mapa figcaption) .boton-casa { min-height: 24px; padding: 0 8px; background-color: #fff; border-color: var(--marco); color: var(--azul); font-size: 12.5px; }
+.taller .taller-mapa figcaption .boton-casa[aria-pressed=true] { background-color: var(--azul); color: #fff; }
+
+/* el mapa: el lienzo a la izquierda y lo que se lee en él, a la derecha */
+.taller-mapa .taller-lienzo { display: flex; gap: 10px; padding: 6px 10px; }
+.taller-mapa canvas { height: 100%; aspect-ratio: 1; min-width: 0; cursor: crosshair; image-rendering: pixelated; }
+.taller-lee { flex: 1; min-width: 0; overflow: auto; font-size: 13px; scrollbar-width: thin; }
+.taller-lee p { margin: 0 0 5px; }
+.taller-lee i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; background: var(--t, transparent); vertical-align: -1px; }
+.taller-lee p:not([data-r]) i { display: none; }
+
+.taller-pie { grid-area: pie; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 5px 10px; border-radius: 9px; background: var(--papel); box-shadow: 0 2px 8px rgb(20 55 92 / .14); }
+.taller-pie > p { flex: 1; margin: 0; max-height: 2.8em; overflow: auto; scrollbar-width: thin; }
+/* de dónde sale: se abre hacia arriba, encima de los dibujos */
+.taller-origen { position: relative; }
+.taller-origen summary { color: var(--enlace); cursor: pointer; white-space: nowrap; }
+.taller-origen > div { position: absolute; z-index: 6; right: 0; bottom: 30px; width: min(460px, 82vw); padding: 10px 14px; border: 1px solid var(--marco); border-radius: 9px; background: #fff; box-shadow: 0 8px 26px rgb(20 45 75 / .35); }
+.taller-origen > div p { margin: 0 0 6px; }
+.taller-pie select { max-width: 190px; padding: 3px; }
+.taller-marcas { display: inline-flex; gap: 4px; margin-right: 8px; }
+.taller-marcas .boton-casa { min-height: 24px; padding: 0 8px; background-color: #fff; border-color: var(--marco); color: var(--tinta-2); }
+.taller-marcas .boton-casa[aria-pressed=true] { background-color: #cfe3f6; border-color: var(--t-elegida); color: var(--t-elegida); }
+
+/* el panorama: tapa los tres dibujos; en columnas, para que quepa entero */
+.taller-panorama { position: relative; z-index: 3; display: none; grid-column: 2 / 4; grid-row: 2 / 4; min-height: 0; flex-direction: column; gap: 6px; padding: 9px 12px; border-radius: 9px; background: var(--papel); box-shadow: 0 2px 8px rgb(20 55 92 / .14); }
+.taller[data-panorama=si] > .taller-panorama { display: flex; }
+.taller[data-panorama=si] > .taller-cara { visibility: hidden; }
+.taller-panorama .taller-chapa[aria-pressed=true] { outline-color: var(--t-elegida); }
+.taller-telar { flex: 1; min-height: 0; columns: 3 290px; column-gap: 22px; overflow: auto; scrollbar-width: thin; }
+.taller-telar h3 { margin: 7px 0 2px; font: 700 13px/1.3 var(--interfaz); color: var(--azul); border-bottom: 1px solid var(--linea); break-after: avoid; }
+.taller-telar h3:first-child { margin-top: 0; }
+.taller-fila { display: flex; align-items: center; gap: 6px; padding: 2px 0; break-inside: avoid; }
+.taller-fila > button { flex: 0 0 46%; overflow: hidden; padding: 0; border: 0; background: none; color: var(--tinta); font: 13px/1.5 var(--interfaz); text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.taller-fila > button:hover { color: var(--enlace); text-decoration: underline; }
+.taller-fila > span { flex: 1; display: flex; flex-wrap: wrap; gap: 2px; }
+.taller-punto { display: grid; place-items: center; width: 15px; height: 17px; padding: 0; border: 0; border-radius: 3px; background: linear-gradient(145deg, color-mix(in srgb, var(--t) 72%, #fff), var(--t)); box-shadow: 0 1px 1px rgb(23 37 63 / .35); color: #fff; font: 700 10px/1 var(--interfaz); cursor: pointer; }
+.taller-punto:hover { transform: scale(1.35); }
+.taller-punto.apagado { opacity: .13; }
+.taller-punto[aria-pressed=true] { outline: 2px solid var(--t-elegida); outline-offset: 1px; }
+
+/* en el móvil, un dibujo cada vez y las lengüetas arriba */
+@media (max-width: 820px) {
+  .taller, .taller[data-lista=no] { grid-template: "caras" auto "mandos" auto "cara" minmax(0, 1fr) "pie" auto / minmax(0, 1fr); gap: 5px; padding: 5px; }
+  .taller-caras { grid-area: caras; display: flex; gap: 4px; }
+  .taller-caras .boton-casa { flex: 1; min-width: 0; padding: 4px 3px; font-size: 13px !important; background-color: #fff; border-color: var(--marco); color: var(--azul); white-space: nowrap; }
+  .taller-caras .boton-casa[aria-current] { background-color: var(--azul); color: #fff; }
+  .taller-cara, .taller-lista { grid-area: cara; }
+  .taller .taller-cara, .taller .taller-lista, .taller[data-lista=no] .taller-lista { display: none; }
+  .taller[data-cara=terreno] > .taller-terreno, .taller[data-cara=corte] > .taller-corte, .taller[data-cara=nube] > .taller-nube, .taller[data-cara=fase] > .taller-fase, .taller[data-cara=mapa] > .taller-mapa, .taller[data-cara=lista] > .taller-lista { display: flex; }
+  .taller[data-cubo=si] > .taller-cubo { grid-area: cara; display: none; }
+  .taller[data-cubo=si][data-cara=mapa] > .taller-cubo { display: flex; }
+  .taller-cubo-pie { flex-wrap: wrap; }
+  .taller-mandos { padding: 5px 7px; gap: 3px; }
+  .taller-escrita { flex-wrap: wrap; gap: 5px; }
+  .taller-escrita input { flex: 1 1 90px; font-size: 16px !important; }
+  .taller-tex { flex: 1 0 100%; font-size: 14px; }
+  .taller-numeros { flex-wrap: wrap; gap: 4px 6px; }
+  .taller-deslizan { flex: 1 0 100%; }
+  .taller-cuenta { flex: 1; }
+  .taller-numeros .largo { display: none; }
+  .taller-cuenta .taller-chapa { padding: 2px 7px; }
+  .taller-opciones { margin-left: auto; }
+  .taller-mapa .taller-lienzo { flex-direction: column; align-items: center; }
+  .taller-mapa canvas { flex: none; height: auto; width: min(100%, 42dvh); }
+  .taller-lee { width: 100%; }
+  .taller-pie { padding: 4px 8px; }
+  .taller-pie { flex-wrap: wrap; gap: 3px 12px; }
+  .taller-pie > p { flex: 1 0 100%; max-height: 4.1em; font-size: 13px; }
+  .taller-origen > div { right: auto; left: 0; }
+  .taller-pie select { max-width: 96px; }
+  .taller-panorama { grid-column: 1; grid-row: 2 / 4; }
+  .taller-telar { columns: auto; }
+  .taller-cruzadas details > div { max-height: 40dvh; }
+  .taller-punto { width: 18px; height: 18px; }
+  .taller-cabecera .menu { display: none; }
+  .cabecera.taller-cabecera .marca { font-size: 20px; }
+  .cabecera.taller-cabecera .menor { flex: 0 1 auto; padding: 2px; }
+}
